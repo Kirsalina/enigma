@@ -2205,7 +2205,6 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame .nb-none2 .art{width:64px;height:64px}
 #frame .nb-none2 b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--title)}
 #frame .nb-none2 p{margin:2px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
-#frame .nb-none2 .btn{height:36px}
 #frame .nb-faq.nb-faq2{max-width:880px!important}
 /* 30.11 (4): «Как работает» — отдельные карточки, не купоны */
 #frame .nb-how2{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -2215,10 +2214,93 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame .nb-how2 .hw-n{width:20px;height:20px;line-height:20px;font-size:11px;right:-4px;top:-4px}
 #frame .nb-how2 .hw-t b{font-size:15px;line-height:20px}
 @container av (max-width:1100px){#frame .nb-how2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@container av (max-width:620px){#frame .nb-how2{grid-template-columns:minmax(0,1fr);gap:8px}#frame .nb-how2 .hw{padding:14px 16px!important}}
+@container av (max-width:519px){#frame .nb-how2{grid-template-columns:minmax(0,1fr);gap:8px}#frame .nb-how2 .hw{padding:14px 16px!important}}
 /* 30.11: приветственный пакет отдельной секцией */
 #frame .nb-wel{margin-bottom:40px}
 #frame .nb-welg{grid-template-columns:repeat(auto-fill,minmax(268px,1fr))}
+
+/* ===== 30.11 аудит перед передачей: правки без новых решений ===== */
+/* поле промокода одинаковое везде (страница, касса, регистрация, профиль) */
+#frame .pw2 .pf input,#dlg .pw2 .pf input{font-size:14px;font-weight:500;background:rgba(233,233,237,.04)!important;box-shadow:inset 0 0 0 1px rgba(150,144,171,.32)}
+#frame .pw2.err .pf input,#dlg .pw2.err .pf input{box-shadow:inset 0 0 0 1px #F28D92}
+#frame .pw2.good .pf input,#dlg .pw2.good .pf input{box-shadow:inset 0 0 0 1px #4EC98A}
+/* расстояния между секциями: 48 ПК, 40 телефон */
+#frame .nb-wel{margin-bottom:48px}
+@container nbw (max-width:739px){#frame .nb-wel{margin-bottom:40px}#frame .nb-how,#frame .nb-fq{margin-top:40px}}
+/* внутренние отступы панелей левой колонки: 20 ПК, 16 телефон */
+#frame .nb-promo,#frame .nb-q{padding:20px!important}
+@container nbw (max-width:739px){#frame .nb-act,#frame .nb-promo,#frame .nb-q{padding:16px!important}}
+/* M-кнопки 44/14 */
+#frame .nb-btns .btn{font-size:14px}
+/* «Как работает» по шкале */
+#frame .nb-how2 .hw-t b{font-size:17px!important;line-height:24px!important;font-weight:500}
+#frame .nb-how2 .hw-t p{line-height:20px}
+#frame .nb-how2 .hw{padding:20px!important}
+@container av (max-width:620px){#frame .nb-how2 .hw{padding:16px!important}}
+/* строки 20, иконка 16, отступ 8 */
+#frame .pmsg{line-height:20px;margin-top:8px}#frame .pmsg svg{width:16px;height:16px}
+#frame .nb-q .nx small{line-height:20px}
+/* телефон: кнопка в пустом состоянии 44 */
+@container nbw (max-width:739px){#frame .nb-none2 .btn{height:44px}}
+@container av (min-width:520px) and (max-width:620px){#frame .nb-how2{grid-template-columns:repeat(2,minmax(0,1fr))!important}#frame .nb-how2 .hw{grid-template-columns:56px minmax(0,1fr)!important;justify-items:start!important;text-align:left!important;padding:16px!important}#frame .nb-how2 .hw-a{width:56px!important;height:56px!important}#frame .nb-how2 .hw+.hw::before{display:none!important}}
+
+/* ===== Вариант B (30.11): лента сверху вниз, ряды из карточек. Включается классом .lb на <html> (страница /v2/) ===== */
+.lb #frame .nb{display:grid!important;grid-template-columns:minmax(0,1fr)!important;row-gap:48px!important;column-gap:0!important}
+.lb #frame .nb-me>.nb-hd,.lb #frame .nb-av>.nb-hd{min-height:0!important}
+.lb #frame .nb-me{container:nbr/inline-size}
+.lb #frame .nb-st{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(268px,1fr))!important;gap:12px!important;align-items:stretch!important}
+.lb #frame .nb-st>*{grid-row:auto!important;grid-column:auto!important;min-width:0}
+.lb #frame .nb-st>.nb-act{grid-column:span 2!important;order:1}
+.lb #frame .nb-st>.nb-q{order:2}
+.lb #frame .nb-st>.nb-promo{order:3;display:flex;flex-direction:column;justify-content:center}
+@container nbr (min-width:1680px){.lb #frame .nb-st>.nb-q,.lb #frame .nb-st>.nb-promo{grid-column:span 2!important}}
+@container nbr (max-width:839px){.lb #frame .nb-st>.nb-act{grid-column:1/-1!important}}
+@container nbr (max-width:559px){.lb #frame .nb-st{grid-template-columns:minmax(0,1fr)!important}}
+.lb #frame .nb-q{align-self:stretch}
+.lb #frame .nb-gc,.lb #frame .nb-guest2{grid-column:span 2!important}
+.lb #frame .nb-wel{margin-bottom:48px}
+/* B: раскладка ряда «Мои бонусы» по ширине */
+#frame .nb-promo .pe{display:none}
+.lb #frame .nb-promo .pe{display:block;margin-bottom:12px}
+.lb #frame .nb-st>.nb-promo{justify-content:flex-start}
+@container nbr (min-width:1100px) and (max-width:1679px){
+  .lb #frame .nb-st>.nb-act{grid-column:1/span 2!important;grid-row:1/span 2!important}
+  .lb #frame .nb-st>.nb-promo{grid-column:3/span 2!important;grid-row:1!important}
+  .lb #frame .nb-st>.nb-q{grid-column:3/span 2!important;grid-row:2!important}
+  .lb #frame .nb-st:not(:has(.nb-q))>.nb-act{grid-row:1!important}
+}
+@container nbr (min-width:840px) and (max-width:1099px){
+  .lb #frame .nb-st>.nb-act{grid-column:1/-1!important;grid-row:1!important}
+  .lb #frame .nb-st>.nb-promo{grid-column:1!important;grid-row:2!important}
+  .lb #frame .nb-st>.nb-q{grid-column:2/-1!important;grid-row:2/span 2!important}
+}
+@container nbr (min-width:560px) and (max-width:839px){
+  .lb #frame .nb-st{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .lb #frame .nb-st>.nb-act{grid-column:1!important;grid-row:1/span 2!important}
+  .lb #frame .nb-st>.nb-promo{grid-column:2!important;grid-row:1!important}
+  .lb #frame .nb-st>.nb-q{grid-column:2!important;grid-row:2!important}
+  .lb #frame .nb-st:not(:has(.nb-q))>.nb-act{grid-row:1!important}
+}
+.lb #frame .nb-st>.nb-promo{align-self:start}
+@container nbr (min-width:840px) and (max-width:1099px){
+  .lb #frame .nb-st>.nb-act{grid-column:1/span 2!important;grid-row:1/span 2!important}
+  .lb #frame .nb-st>.nb-promo{grid-column:3!important;grid-row:1!important}
+  .lb #frame .nb-st>.nb-q{grid-column:3!important;grid-row:2!important}
+  .lb #frame .nb-st:not(:has(.nb-q))>.nb-act{grid-row:1!important}
+}
+/* B, финал раскладки «Мои бонусы»: активный и очередь рядом (близкая высота), промокод под активным */
+.lb #frame .nb-st{align-items:start!important}
+@container nbr (min-width:1100px) and (max-width:1679px){
+  .lb #frame .nb-st>.nb-act{grid-column:1/span 2!important;grid-row:1!important}
+  .lb #frame .nb-st>.nb-q{grid-column:3/span 2!important;grid-row:1!important}
+  .lb #frame .nb-st>.nb-promo{grid-column:1/span 2!important;grid-row:2!important}
+  .lb #frame .nb-st:not(:has(.nb-q))>.nb-promo{grid-column:3/span 2!important;grid-row:1!important}
+}
+@container nbr (min-width:840px) and (max-width:1099px){
+  .lb #frame .nb-st>.nb-act{grid-column:1/span 2!important;grid-row:1!important}
+  .lb #frame .nb-st>.nb-promo{grid-column:3!important;grid-row:1!important}
+  .lb #frame .nb-st>.nb-q{grid-column:1/span 2!important;grid-row:2!important}
+}
 </style>
 </head>
 <body>
@@ -2417,12 +2499,13 @@ const promoBox=(where="page")=>{const ok=PROMO.st==="ok"||PROMO.st==="inst",err=
   /* 30.11 (2): ответ строкой под полем (обычное место для ответа формы). Ошибка красным, успех зелёным */
   const ck=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>`;
   const st=err?`<p class="pmsg bad" role="status">Промокод не действует</p>`:(ok&&where==="reg")?`<p class="pmsg good" role="status">${ck}Бонус начислится после регистрации</p>`:PROMO.st==="ok"?`<p class="pmsg good" role="status">${ck}Бонус добавлен в доступные</p>`:PROMO.st==="inst"?`<p class="pmsg good" role="status">${ck}${ST.act==="promo10"?"Бонус начислен":"Бонус в очереди"}</p>`:"";
-  return `<div class="pw2 ${where==="reg"?"rgf":where} ${err?"err":""} ${ok?"good":""}" data-f="Промокод (новое поле админки: код → шаблон бонуса)"><div class="pw2-r"><div class="pf"><input id="pc-${where}" aria-label="Промокод" placeholder="Промокод" value="${PROMO.v}" maxlength="20" autocomplete="off" spellcheck="false" oninput="PROMO.v=this.value.toUpperCase();this.value=PROMO.v;if(PROMO.st){PROMO.st='';const w=this.closest('.pw2');w.classList.remove('err','good');w.querySelector('.pmsg')?.remove()}" onkeydown="if(event.key==='Enter')applyPromo('${where}')"></div><button class="btn p" onclick="applyPromo('${where}')">Активировать</button></div>${st}</div>`};
+  return `<div class="pw2 ${where==="reg"?"rgf":where} ${err?"err":""} ${ok?"good":""}" data-f="Промокод (новое поле админки: код → шаблон бонуса)"><div class="pw2-r"><div class="pf"><input id="pc-${where}" aria-label="Промокод" placeholder="Промокод" value="${PROMO.v}" maxlength="20" name="pc-${where}-nofill" autocomplete="off" autocorrect="off" autocapitalize="characters" data-lpignore="true" data-1p-ignore spellcheck="false" oninput="PROMO.v=this.value.toUpperCase();this.value=PROMO.v;if(PROMO.st){PROMO.st='';const w=this.closest('.pw2');w.classList.remove('err','good');w.querySelector('.pmsg')?.remove()}" onkeydown="if(event.key==='Enter')applyPromo('${where}')"></div><button class="btn p" onclick="applyPromo('${where}')">Активировать</button></div>${st}</div>`};
 function applyPromo(where){const c=(PROMO.v||"").trim();if(!c){document.getElementById("pc-"+where)?.focus();return}
   if(where==="reg"){PROMO.st=(c==="WELCOME30"||c==="FREE10")?"ok":"bad";draw();return} /* регистрация: только проверка кода */
   if(c==="FREE10"&&(ST.act==="promo10"||ST.queue.includes("promo10"))){PROMO.st="used";draw();if(where==="dlg")openPromoDlg();return}
   const map={OLD:"exp",USED:"used",VIP:"lvl",BTCONLY:"cur"};
-  if(c==="WELCOME30"){PROMO.st="ok";if(!ST.extra)ST.extra=[];if(!ST.extra.includes("promo"))ST.extra.unshift("promo");if(where==="cash")CASH.sel="promo";}
+  if(c==="WELCOME30"&&(ST.extra||[]).includes("promo")){PROMO.st="used"}
+  else if(c==="WELCOME30"){PROMO.st="ok";if(!ST.extra)ST.extra=[];if(!ST.extra.includes("promo"))ST.extra.unshift("promo");if(where==="cash")CASH.sel="promo";}
   else if(c==="FREE10"){PROMO.st="inst";if(!ST.act)ST.act="promo10";else if(!ST.queue.includes("promo10"))ST.queue.push("promo10")}
   else PROMO.st=map[c]||"bad";
   const el0=document.getElementById("pc-"+where), y0=el0?el0.getBoundingClientRect().top:0;
@@ -2976,11 +3059,11 @@ function nbPage(o={},cols){const fw=+document.getElementById("frame").dataset.w,
   const rg=B.reg, guestC=`<section class="panel nb-act nb-guest2"><div class="nb-ah"><div class="nb-art">${art(rg)}</div><div class="nb-ai"><div class="tb-amt" data-fit>${mh(rg.val,"+")}</div><div class="tb-name">${rg.name}</div><div class="nb-pr">Без депозита</div></div></div>
     <div class="nb-btns">${ibtn("reg","guest","")}<button class="btn p" onclick="go('reg','reg')">Зарегистрироваться</button></div></section>`;
   const me=o.guest?`<div class="nb-me">${hd("Бонус за регистрацию")}<div class="nb-st">${guestC}</div></div>`
-    :`<div class="nb-me">${hd("Мои бонусы")}<div class="nb-st">${act||emptyC}<div class="nb-promo panel">${promoBox("page")}</div>${qz}</div></div>`;
+    :`<div class="nb-me">${hd("Мои бонусы")}<div class="nb-st">${act||emptyC}<div class="nb-promo panel"><span class="eyebrow pe">Промокод</span>${promoBox("page")}</div>${qz}</div></div>`;
   CUR=curNow();
   const n=rc*2, cut=cards.length>n+1&&!NBC;
   /* нет бонусов в валюте: карточка размером с купон в сетке (аудит №12) */
-  const none=`<div class="nb-none2"><img class="art" src="${ASSET.empty}" alt=""><div><b>Для ${code(PF)} бонусов пока нет</b><p>Бонусы есть в других валютах</p></div><button class="btn s" onclick="PF='all';draw()">Показать все</button></div>`; /* 30.11 */
+  const none=`<div class="nb-none2"><img class="art" src="${ASSET.empty}" alt=""><div><b>Для ${code(PF)} бонусов пока нет</b><p>Бонусы есть в других валютах</p></div><button class="btn s sm" onclick="PF='all';draw()">Показать все</button></div>`; /* 30.11 */
   /* 30.11: «Как работает» — не купоны: одна панель-степпер, номер, картинка, глагол, пояснение */
   const howH=hd("Как работает бонус")+`<div class="panel nb-how2">${HOW.map(([a,t,d],i)=>`<div class="hw"><div class="hw-a"><img class="art" src="${ASSET[a]}" alt=""><span class="hw-n">${i+1}</span></div><div class="hw-t"><b>${t}</b><p>${d}</p></div></div>`).join("")}</div>`;
   const fi=([q,a])=>`<div class="fi"><button class="q" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">${q}<i aria-hidden="true"></i></button><div class="a">${a}</div></div>`, FQ=FAQ(), half=Math.ceil(FQ.length/2);
