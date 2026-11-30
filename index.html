@@ -2407,6 +2407,7 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .lb #frame .nb-q .qh{margin-bottom:4px}
 .lb #frame .nb-q.cut .nx{display:grid}
 .lb #frame .nb-q.cut .nx:nth-of-type(n+5){display:none!important}
+.lb #frame .nb-q.cut .nx:nth-of-type(n+4){display:none!important}.lb #frame .nb-q.cut .nx:nth-of-type(-n+3){display:grid!important}
 </style>
 </head>
 <body>
@@ -3154,7 +3155,7 @@ function nbPage(o={},cols){const fw=+document.getElementById("frame").dataset.w,
     <div class="nb-btns"><button class="btn p" onclick="go('main')">Играть</button><button class="btn s" onclick="openCancel('${k}')">Отменить</button>${ibtn(k,"view","")}</div></section>`;
   const LB=document.documentElement.classList.contains("lb");
   /* B (30.11): длинная очередь не раскрывается на странице — 3 строки и «Показать все» открывает выпадашку со всем списком */
-  const qz=q.length?(LB?`<section class="panel nb-q ${q.length>3?"cut":""}"><div class="qh"><span class="eyebrow">Следующие${q.length>3?` <i class="qn">${q.length}</i>`:""}</span>${q.length>3?`<button class="qall-b" onclick="openQueueDlg()" aria-haspopup="dialog">Все<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>`:""}</div>${q.map(nxRow).join("")}</section>`:`<section class="panel nb-q ${q.length>3&&!NBQ?"cut":""}"><span class="eyebrow">Следующие</span>${q.map(nxRow).join("")}${q.length>3?moreBtn("NBQ=!NBQ;const s=this.closest('.nb-q');s.classList.toggle('cut',!NBQ);this.textContent=NBQ?'Свернуть':'Показать ещё'").replace(">Показать ещё<",`>${NBQ?"Свернуть":"Показать ещё"}<`):""}</section>`):"";
+  const qz=q.length?(LB?`<section class="panel nb-q ${q.length>3?"cut":""}"><span class="eyebrow">Следующие</span>${q.map(nxRow).join("")}${q.length>3?`<div class="more"><button class="btn s more-b" onclick="openQueueDlg()" aria-haspopup="dialog">Открыть всю очередь</button></div>`:""}</section>`:`<section class="panel nb-q ${q.length>3&&!NBQ?"cut":""}"><span class="eyebrow">Следующие</span>${q.map(nxRow).join("")}${q.length>3?moreBtn("NBQ=!NBQ;const s=this.closest('.nb-q');s.classList.toggle('cut',!NBQ);this.textContent=NBQ?'Свернуть':'Показать ещё'").replace(">Показать ещё<",`>${NBQ?"Свернуть":"Показать ещё"}<`):""}</section>`):"";
   CUR=curNow();
   const all=[...(ST.extra||[]).map(k=>B[k]),...sortBonuses(o.keys||ALL)], dep=all.filter(x=>!x.lvl||fits(x)), ks=welLeft(), wel=forCur(B.w1,walletCur())&&ks.length>0;
   const ex=(ST.extra||[]).map(k=>B[k]), dep2=dep.filter(x=>!ex.includes(x));
