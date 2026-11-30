@@ -2151,6 +2151,62 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame .pmsg svg{flex:none;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #frame .nb-empty .nb-btns{grid-template-columns:minmax(0,1fr)!important}
 #frame .nb-empty .tb-name{color:var(--title)!important;font-weight:600!important}
+/* касса: промокод шириной одной плитки (та же сетка) */
+#frame .tiles.ptl{margin-bottom:12px}
+#frame .tiles.ptl .pw2.cash{max-width:none;margin:0}
+#frame .fld-pc{margin:6px 0 16px}
+#frame .fld-pc .pw2 .pf input{height:44px}
+#frame .fld-pc{margin:-6px 0 16px}
+#frame .pw2.rgf .pf input{background:rgba(13,12,22,.55)!important}
+
+/* ===== 30.11 (3) ===== */
+/* «Бонуса нет»: промежуточный размер */
+#frame .nb-empty .tb-amt{font-size:28px!important;line-height:34px!important;letter-spacing:-.4px}
+#frame .nb-empty .tb-name{font-size:14px!important;line-height:20px!important;font-weight:500!important;color:var(--muted)!important;margin-top:4px}
+/* гость и «нет активного» не тянутся по высоте на телефоне и iPad */
+@container nbw (max-width:899px){#frame .nb-empty,#frame .nb-guest2{min-height:0!important}}
+#frame .nb-guest2{min-height:0!important}
+#frame .nb-guest2 .nb-btns{grid-template-columns:auto minmax(0,1fr)!important;display:grid;gap:8px}
+
+/* FAQ как на живом сайте: без панели, строки с линиями, одна колонка до 880 */
+#frame .nb-faq2{background:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important;max-width:880px;display:block!important;border-top:1px solid rgba(233,233,237,.1)!important;border-bottom:1px solid rgba(233,233,237,.1)!important}
+#frame .nb-faq2 .fc{display:block!important}
+#frame .nb-faq2 .fi{border-bottom:0!important;border-top:1px solid rgba(233,233,237,.1)!important}
+#frame .nb-faq2 .fi:first-child{border-top:0!important}
+#frame .nb-faq2 .fc .fi:last-child{border-bottom:0!important}
+#frame .nb-faq2 .q{min-height:56px;padding:16px 0!important;font-size:14px!important;line-height:20px!important;font-weight:500!important;color:#F5F4FF}
+#frame .nb-faq2 .q[aria-expanded=true]{color:#F5F4FF}
+#frame .nb-faq2 .q i{width:22px;height:22px}
+#frame .nb-faq2 .q i::before,#frame .nb-faq2 .q i::after{width:12px;margin-left:-6px;height:1.5px;background:#9690AB!important}
+#frame .nb-faq2 .q[aria-expanded=true] i::after{display:block!important}
+#frame .nb-faq2 .q[aria-expanded=true] i{transform:rotate(45deg)!important}
+#frame .nb-faq2 .a{padding:0 0 18px!important;font-size:14px;line-height:22px;color:#9690AB}
+
+/* «Как работает»: панель-степпер */
+#frame .nb-how2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:24px 8px!important}
+#frame .nb-how2 .hw{position:relative;display:grid;justify-items:center;text-align:center;gap:14px;padding:0 16px}
+#frame .nb-how2 .hw+.hw::before{content:"";position:absolute;left:calc(-50% + 52px);right:calc(50% + 52px);top:40px;border-top:1px dashed rgba(233,233,237,.16)}
+#frame .nb-how2 .hw-a{position:relative;width:80px;height:80px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(163,132,217,.22),rgba(163,132,217,.04) 68%),#1F1B2B}
+#frame .nb-how2 .hw-a .art{width:56px;height:56px}
+#frame .nb-how2 .hw-n{position:absolute;right:-2px;top:-2px;width:24px;height:24px;border-radius:50%;background:#2A2536;box-shadow:inset 0 0 0 1px rgba(198,171,252,.35);font-size:12px;line-height:24px;font-weight:600;color:var(--selected);text-align:center}
+#frame .nb-how2 .hw-t b{display:block;font-size:16px;line-height:22px;font-weight:600;color:var(--title)}
+#frame .nb-how2 .hw-t p{margin:4px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
+@container av (max-width:620px){
+  #frame .nb-how2{grid-template-columns:minmax(0,1fr);padding:8px 16px!important}
+  #frame .nb-how2 .hw{grid-template-columns:56px minmax(0,1fr);justify-items:start;text-align:left;align-items:center;gap:14px;padding:12px 0}
+  #frame .nb-how2 .hw+.hw::before{left:28px;right:auto;top:-12px;height:24px;border-top:0;border-left:1px dashed rgba(233,233,237,.16)}
+  #frame .nb-how2 .hw-a{width:56px;height:56px}#frame .nb-how2 .hw-a .art{width:40px;height:40px}
+  #frame .nb-how2 .hw-n{width:20px;height:20px;line-height:20px;font-size:11px;right:-4px;top:-4px}
+  #frame .nb-how2 .hw-t b{font-size:15px;line-height:20px}
+}
+
+/* Нет бонусов в валюте: одна строка-заглушка, содержимое по центру */
+#frame .nb-none2{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px 20px;padding:24px;border-radius:16px;box-shadow:inset 0 0 0 1px rgba(233,233,237,.1);background:rgba(233,233,237,.02);text-align:left}
+#frame .nb-none2 .art{width:64px;height:64px}
+#frame .nb-none2 b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--title)}
+#frame .nb-none2 p{margin:2px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
+#frame .nb-none2 .btn{height:36px}
+#frame .nb-faq.nb-faq2{max-width:880px!important}
 </style>
 </head>
 <body>
@@ -2348,9 +2404,10 @@ const promoBox=(where="page")=>{const ok=PROMO.st==="ok"||PROMO.st==="inst",err=
      ошибка «Не действует» (одна на все случаи), успех — что именно произошло. Высота блока постоянная, тостов нет */
   /* 30.11 (2): ответ строкой под полем (обычное место для ответа формы). Ошибка красным, успех зелёным */
   const ck=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>`;
-  const st=err?`<p class="pmsg bad" role="status">Промокод не действует</p>`:PROMO.st==="ok"?`<p class="pmsg good" role="status">${ck}Бонус добавлен в доступные</p>`:PROMO.st==="inst"?`<p class="pmsg good" role="status">${ck}${ST.act==="promo10"?"Бонус начислен":"Бонус в очереди"}</p>`:"";
-  return `<div class="pw2 ${where} ${err?"err":""} ${ok?"good":""}" data-f="Промокод (новое поле админки: код → шаблон бонуса)"><div class="pw2-r"><div class="pf"><input id="pc-${where}" aria-label="Промокод" placeholder="Промокод" value="${PROMO.v}" maxlength="20" autocomplete="off" spellcheck="false" oninput="PROMO.v=this.value.toUpperCase();this.value=PROMO.v;if(PROMO.st){PROMO.st='';const w=this.closest('.pw2');w.classList.remove('err','good');w.querySelector('.pmsg')?.remove()}" onkeydown="if(event.key==='Enter')applyPromo('${where}')"></div><button class="btn p" onclick="applyPromo('${where}')">Активировать</button></div>${st}</div>`};
+  const st=err?`<p class="pmsg bad" role="status">Промокод не действует</p>`:(ok&&where==="reg")?`<p class="pmsg good" role="status">${ck}Бонус начислится после регистрации</p>`:PROMO.st==="ok"?`<p class="pmsg good" role="status">${ck}Бонус добавлен в доступные</p>`:PROMO.st==="inst"?`<p class="pmsg good" role="status">${ck}${ST.act==="promo10"?"Бонус начислен":"Бонус в очереди"}</p>`:"";
+  return `<div class="pw2 ${where==="reg"?"rgf":where} ${err?"err":""} ${ok?"good":""}" data-f="Промокод (новое поле админки: код → шаблон бонуса)"><div class="pw2-r"><div class="pf"><input id="pc-${where}" aria-label="Промокод" placeholder="Промокод" value="${PROMO.v}" maxlength="20" autocomplete="off" spellcheck="false" oninput="PROMO.v=this.value.toUpperCase();this.value=PROMO.v;if(PROMO.st){PROMO.st='';const w=this.closest('.pw2');w.classList.remove('err','good');w.querySelector('.pmsg')?.remove()}" onkeydown="if(event.key==='Enter')applyPromo('${where}')"></div><button class="btn p" onclick="applyPromo('${where}')">Активировать</button></div>${st}</div>`};
 function applyPromo(where){const c=(PROMO.v||"").trim();if(!c){document.getElementById("pc-"+where)?.focus();return}
+  if(where==="reg"){PROMO.st=(c==="WELCOME30"||c==="FREE10")?"ok":"bad";draw();return} /* регистрация: только проверка кода */
   if(c==="FREE10"&&(ST.act==="promo10"||ST.queue.includes("promo10"))){PROMO.st="used";draw();if(where==="dlg")openPromoDlg();return}
   const map={OLD:"exp",USED:"used",VIP:"lvl",BTCONLY:"cur"};
   if(c==="WELCOME30"){PROMO.st="ok";if(!ST.extra)ST.extra=[];if(!ST.extra.includes("promo"))ST.extra.unshift("promo");if(where==="cash")CASH.sel="promo";}
@@ -2528,13 +2585,14 @@ function tile(k,pick="pickOpt",sel=CASH.sel,A=CASH.A){
       <span class="d">${short?`<span class="need" data-f="Мин. депозит: суммы не хватает">Депозит от ${m(b.min)}</span>`:`${cr&&b.min?`<span data-f="Мин. депозит">Депозит от ${num(b.min)}</span>`:""}<span data-f="Множитель отыгрыша">Вейджер ${wag(b)}</span>`}</span></div>
     <div class="side"><button class="btn s sm sq" aria-label="Условия: ${b.name}" title="Условия" onclick="event.preventDefault();event.stopPropagation();openTerms('${k}','${pick==="setReg"?"reg":"pick"}')">${I.info}</button><span class="chk">${I.tick}</span></div></div></label>`;
 }
-const opts=()=>`${promoBox("cash")}<div class="tiles" id="opts">${tile("none")}${CASH.keys.map(k=>tile(k)).join("")}</div>`;
+const tilesH=()=>`<div class="tiles" id="opts">${tile("none")}${CASH.keys.map(k=>tile(k)).join("")}</div>`;
+const opts=()=>`<div class="tiles ptl">${promoBox("cash")}</div>${tilesH()}`; /* 30.11: при выборе плитки перерисовываются только плитки (промокод не плодится) */
 function pickOpt(k){CASH.sel=k;refreshCash()}
 function setAmt(a){CASH.A=a;refreshCash()}
 /* Поднять сумму до минимума бонуса и выбрать его */
 function raiseTo(k){CASH.A=B[k].min;CASH.sel=k;refreshCash()}
 function refreshCash(){
-  const o=document.getElementById("opts"); if(o) o.outerHTML=opts();
+  const o=document.getElementById("opts"); if(o) o.outerHTML=tilesH();
   const s=document.getElementById("sum"); if(s) s.outerHTML=sumBlock();
   document.querySelectorAll("#amts button").forEach(b=>b.classList.toggle("on",+b.dataset.a===CASH.A));
   const f=document.getElementById("afield"); if(f) f.innerHTML=m(CASH.A);
@@ -2642,7 +2700,7 @@ const regOpts=()=>`<div class="tiles" id="ropts">${tile("none","setReg",REG)}${t
 const reg=()=>`${header({guest:1,navOn:""})}
   <div class="reg"><div><span class="segm"><span class="on">Регистрация</span><span>Вход</span></span>
     <h1>Минута,<br>и вы в игре</h1>
-    <div class="fld"><label>Почта или телефон</label><div>you@example.com</div><label>Пароль</label><div>Не меньше 8 символов</div><label>Валюта аккаунта</label><div class="v">${CUR}</div><label>Промокод, если есть</label><div>Введите промокод</div></div>
+    <div class="fld"><label>Почта или телефон</label><div>you@example.com</div><label>Пароль</label><div>Не меньше 8 символов</div><label>Валюта аккаунта</label><div class="v">${CUR}</div><label>Промокод, если есть</label></div><div class="fld-pc">${promoBox("reg")}</div>
     <span class="lbl">Бонус</span>${regOpts()}
     <div class="check"><i></i><span>Мне есть 18 лет, я принимаю <a>Условия использования сайта</a> и <a>политику конфиденциальности</a></span></div>
     <button class="btn p full lg glow" onclick="go('regdone',null,true);draw()">Создать аккаунт</button></div>
@@ -2900,17 +2958,19 @@ function nbPage(o={},cols){const fw=+document.getElementById("frame").dataset.w,
   /* 30.11 (2): «нет активного» — простая карточка: картинка, заголовок шрифтом суммы активного, строка шрифтом названия, «Пополнить» */
   const emptyC=`<section class="panel nb-act nb-empty"><div class="nb-ah"><div class="nb-art"><img class="art" src="${ASSET.empty}" alt=""></div><div class="nb-ai"><div class="tb-amt" data-fit>Бонуса нет</div><div class="tb-name">Пополните счёт и выберите бонус</div></div></div>
     <div class="nb-btns"><button class="btn p" onclick="go('cash')">Пополнить</button></div></section>`;
-  /* 30.11: бонус за регистрацию у гостя — обычный купон, как все бонусы */
-  const rg=B.reg, guestC=`<div class="nb-gc">${card(rg,{guest:1})}</div>`;
+  /* 30.11 (3): гость — карточка из семейства левой колонки (как активный), компактная */
+  const rg=B.reg, guestC=`<section class="panel nb-act nb-guest2"><div class="nb-ah"><div class="nb-art">${art(rg)}</div><div class="nb-ai"><div class="tb-amt" data-fit>${mh(rg.val,"+")}</div><div class="tb-name">${rg.name}</div><div class="nb-pr">Без депозита</div></div></div>
+    <div class="nb-btns">${ibtn("reg","guest","")}<button class="btn p" onclick="go('reg','reg')">Зарегистрироваться</button></div></section>`;
   const me=o.guest?`<div class="nb-me">${hd("Бонус за регистрацию")}<div class="nb-st">${guestC}</div></div>`
     :`<div class="nb-me">${hd("Мои бонусы")}<div class="nb-st">${act||emptyC}<div class="nb-promo panel">${promoBox("page")}</div>${qz}</div></div>`;
   CUR=curNow();
   const n=rc*2, cut=cards.length>n+1&&!NBC;
   /* нет бонусов в валюте: карточка размером с купон в сетке (аудит №12) */
-  const none=`<div class="nb-grid"><div class="panel nb-none-av"><img class="art" src="${ASSET.empty}" alt=""><b>Для ${code(PF)} бонусов нет</b><button class="btn s" onclick="PF='all';draw()">Все валюты</button></div></div>`;
-  const howH=hd("Как работает бонус","","Отыграли, и деньги ваши")+`<div class="nb-grid nb-steps2">${HOW.map(([a,t,d],i)=>`<div class="cw step"><article class="bc"><div class="bc-top"><span class="chip2">Шаг ${i+1}</span><div class="tx"><div class="of"><b><span class="n">${t}</span></b></div></div><img class="art" src="${ASSET[a]}" alt=""></div><div class="bc-bd"><p class="st-d">${d}</p></div></article></div>`).join("")}</div>`;
+  const none=`<div class="nb-none2"><img class="art" src="${ASSET.empty}" alt=""><div><b>Для ${code(PF)} бонусов пока нет</b><p>Бонусы есть в других валютах</p></div><button class="btn s" onclick="PF='all';draw()">Показать все</button></div>`; /* 30.11 */
+  /* 30.11: «Как работает» — не купоны: одна панель-степпер, номер, картинка, глагол, пояснение */
+  const howH=hd("Как работает бонус")+`<div class="panel nb-how2">${HOW.map(([a,t,d],i)=>`<div class="hw"><div class="hw-a"><img class="art" src="${ASSET[a]}" alt=""><span class="hw-n">${i+1}</span></div><div class="hw-t"><b>${t}</b><p>${d}</p></div></div>`).join("")}</div>`;
   const fi=([q,a])=>`<div class="fi"><button class="q" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">${q}<i aria-hidden="true"></i></button><div class="a">${a}</div></div>`, FQ=FAQ(), half=Math.ceil(FQ.length/2);
-  const fqH=hd("Частые вопросы")+`<div class="faq nb-faq"><div class="fc">${FQ.slice(0,half).map(fi).join("")}</div><div class="fc">${FQ.slice(half).map(fi).join("")}</div></div>`;
+  const fqH=hd("Частые вопросы")+`<div class="faq nb-faq nb-faq2"><div class="fc">${FQ.map(fi).join("")}</div></div>`; /* 30.11: как на живом сайте — список строк, одна колонка до 880 */
   const more=cards.length>2?moreBtn("NBC=!NBC;const g=this.parentElement.previousElementSibling;g.classList.toggle('cut',!NBC);this.textContent=NBC?'Свернуть':'Показать ещё';fitAll()").replace(">Показать ещё<",`>${NBC?"Свернуть":"Показать ещё"}<`):"";
   const avH=`<div class="nb-av">${hd("Доступные бонусы",o.guest?"":curSw(o.keys||ALL))}
     ${cards.length?`<div class="grid nb-grid" data-z="1">${cards.join("")}</div>${more}`:none}
