@@ -2216,6 +2216,9 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame .nb-how2 .hw-t b{font-size:15px;line-height:20px}
 @container av (max-width:1100px){#frame .nb-how2{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container av (max-width:620px){#frame .nb-how2{grid-template-columns:minmax(0,1fr);gap:8px}#frame .nb-how2 .hw{padding:14px 16px!important}}
+/* 30.11: приветственный пакет отдельной секцией */
+#frame .nb-wel{margin-bottom:40px}
+#frame .nb-welg{grid-template-columns:repeat(auto-fill,minmax(268px,1fr))}
 </style>
 </head>
 <body>
@@ -2961,7 +2964,9 @@ function nbPage(o={},cols){const fw=+document.getElementById("frame").dataset.w,
   const all=[...(ST.extra||[]).map(k=>B[k]),...sortBonuses(o.keys||ALL)], dep=all.filter(x=>!x.lvl||fits(x)), ks=welLeft(), wel=forCur(B.w1,walletCur())&&ks.length>0;
   const ex=(ST.extra||[]).map(k=>B[k]), dep2=dep.filter(x=>!ex.includes(x));
   /* бонус по промокоду — первым в списке (дизайн-аудит 12) */
-  const cards=[...ex.map(x=>o.guest?card(x,{guest:1}):cardCur(x,o)),...(wel?ks.map(([kk,i])=>{const [cls,ac,view]=stepState(kk,i);return card(B[kk],{cls,act:ac,view,guest:o.guest})}):[]),...dep2.map(x=>o.guest?card(x,{guest:1}):cardCur(x,o))];
+  /* 30.11: приветственный пакет — отдельной секцией над «Доступными» (не теряется в общей сетке) */
+  const welCards=wel?ks.map(([kk,i])=>{const [cls,ac,view]=stepState(kk,i);return card(B[kk],{cls,act:ac,view,guest:o.guest})}):[];
+  const cards=[...ex.map(x=>o.guest?card(x,{guest:1}):cardCur(x,o)),...dep2.map(x=>o.guest?card(x,{guest:1}):cardCur(x,o))];
   CUR=PC();
   /* D21: пустое состояние; та же высота, что у активного (аудит №10, №22) */
   /* 30.11 (2): «нет активного» — простая карточка: картинка, заголовок шрифтом суммы активного, строка шрифтом названия, «Пополнить» */
@@ -2981,7 +2986,8 @@ function nbPage(o={},cols){const fw=+document.getElementById("frame").dataset.w,
   const fi=([q,a])=>`<div class="fi"><button class="q" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">${q}<i aria-hidden="true"></i></button><div class="a">${a}</div></div>`, FQ=FAQ(), half=Math.ceil(FQ.length/2);
   const fqH=hd("Частые вопросы")+`<div class="faq nb-faq nb-faq2"><div class="fc">${FQ.map(fi).join("")}</div></div>`; /* 30.11: как на живом сайте — список строк, одна колонка до 880 */
   const more=cards.length>2?moreBtn("NBC=!NBC;const g=this.parentElement.previousElementSibling;g.classList.toggle('cut',!NBC);this.textContent=NBC?'Свернуть':'Показать ещё';fitAll()").replace(">Показать ещё<",`>${NBC?"Свернуть":"Показать ещё"}<`):"";
-  const avH=`<div class="nb-av">${hd("Доступные бонусы",o.guest?"":curSw(o.keys||ALL))}
+  const welH=welCards.length?`<div class="nb-wel">${hd("Приветственный пакет","","Бонусы на первые депозиты, по очереди")}<div class="grid nb-grid nb-welg">${welCards.join("")}</div></div>`:"";
+  const avH=`<div class="nb-av">${welH}${hd(welH?"Бонусы к депозиту":"Доступные бонусы",o.guest?"":curSw(o.keys||ALL))}
     ${cards.length?`<div class="grid nb-grid" data-z="1">${cards.join("")}</div>${more}`:none}
     <div class="nb-how">${howH}</div><div class="nb-fq">${fqH}</div></div>`;
   CUR=PC();
