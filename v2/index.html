@@ -2353,6 +2353,39 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 @container nbr (min-width:560px) and (max-width:839px){
   .lb #frame .nb-st:not(:has(.nb-q))>.nb-act{grid-row:1!important}
 }
+/* 30.11: чат на телефоне и iPad — кнопка в шапке, как на живом сайте (36×36, фон rgba(163,132,217,.2), радиус 8) */
+.chatb{display:none;width:36px;height:36px;border-radius:8px;border:0;background:rgba(163,132,217,.2);color:var(--title);place-items:center;cursor:pointer;padding:0}
+.chatb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.f390 .chatb,.f820 .chatb{display:grid}
+.chat-x{display:none}
+#frame{position:relative}
+.f390.chatopen .shell>.chat,.f820.chatopen .shell>.chat{display:block!important;position:absolute;z-index:60;top:0;bottom:0;right:0;width:100%;background:var(--bg,#0D0C16);border-left:0;min-height:0}
+.f820.chatopen .shell>.chat{width:410px;border-left:1px solid var(--line);box-shadow:-24px 0 48px -16px rgba(0,0,0,.6)}
+.f390.chatopen .chat-x,.f820.chatopen .chat-x{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chat-x b{font-size:17px;line-height:24px;font-weight:500;color:var(--title)}
+/* B, 1440 с чатом (840–1099): активный и промокод слева (2 колонки сетки), очередь справа (1 колонка); в узкой очереди кнопки под названием */
+@container nbr (min-width:840px) and (max-width:1099px){
+  .lb #frame .nb-st>.nb-act{grid-column:1/span 2!important;grid-row:1!important}
+  .lb #frame .nb-st>.nb-promo{grid-column:1/span 2!important;grid-row:2!important}
+  .lb #frame .nb-st>.nb-q{grid-column:3!important;grid-row:1/span 2!important}
+  .lb #frame .nb-st>.nb-promo .pw2{max-width:none}
+}
+.lb #frame .nb-q{container:qcard/inline-size}
+@container qcard (max-width:340px){
+  .lb #frame .nb-q .nx{grid-template-columns:40px minmax(0,1fr)!important;row-gap:8px;padding:12px 0!important}
+  .lb #frame .nb-q .nx .acts{grid-column:2!important;justify-content:flex-start}
+  .lb #frame .nb-q .nx small.nm{white-space:normal!important;overflow:visible!important}
+}
+/* очередь справа не растягивает ряд активного: лишняя высота уходит в третий ряд */
+@container nbr (min-width:560px){
+  .lb #frame .nb-st{grid-template-rows:auto auto 1fr}
+  .lb #frame .nb-st>.nb-q{grid-row:1/span 3!important}
+}
+@container nbr (min-width:560px) and (max-width:839px){.lb #frame .nb-st>.nb-q{grid-row:1/span 3!important}}
+/* телефон: шапка вмещает кнопку чата при любой валюте баланса */
+.f390 header .r{gap:4px!important}
+.f390 .chatb,.f390 header .bell{width:32px!important;height:32px!important}
+.f390 header .logo{font-size:20px!important;letter-spacing:-.4px}
 </style>
 </head>
 <body>
@@ -2654,7 +2687,7 @@ const histRow=([n,d,s,c,a,sg])=>`<div class="hrow"><div><b data-f="Назван�
 const hist=e=>`<div class="panel hist">${e?`<div class="empty">${I.hist}Бонусов пока нет</div>`:HIST.map(histRow).join("")}</div>`;
 
 const header=(o={})=>`<header class="site-h"><nav>${(o.nav||["Главная","by Enigma","Казино","Рилсы","Бонусы"]).map(n=>`<span class="${n===(o.navOn||"Бонусы")?"on":""}">${n}</span>`).join("")}</nav>
-  <div class="logo">Enigma</div><div class="r">${o.guest?`<button class="btn s sm">Войти</button><button class="btn p sm glow" onclick="go('reg')">Регистрация</button>`:`<button class="bell" aria-label="Уведомления" onclick="toggleNtf()">${I.bell}${o.unread?"<i></i>":""}</button><div class="bal">${ST.act?`<i class="bgift" title="Есть активный бонус" data-f="Есть бонус (как на сайте)">${I.gift}</i>`:""}<span title="${(ST.zero?m(0):m(215)).replace(/<[^>]+>/g,"")}">${ST.zero?m(0):m(215)}</span><b onclick="go('cash')">Депозит</b></div><button class="ava" aria-label="Профиль" onclick="openProfile()">E</button>`}</div></header>`;
+  <div class="logo">Enigma</div><div class="r"><button class="chatb" aria-label="Чат" onclick="document.getElementById('frame').classList.toggle('chatopen')"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></button>${o.guest?`<button class="btn s sm">Войти</button><button class="btn p sm glow" onclick="go('reg')">Регистрация</button>`:`<button class="bell" aria-label="Уведомления" onclick="toggleNtf()">${I.bell}${o.unread?"<i></i>":""}</button><div class="bal">${ST.act?`<i class="bgift" title="Есть активный бонус" data-f="Есть бонус (как на сайте)">${I.gift}</i>`:""}<span title="${(ST.zero?m(0):m(215)).replace(/<[^>]+>/g,"")}">${ST.zero?m(0):m(215)}</span><b onclick="go('cash')">Депозит</b></div><button class="ava" aria-label="Профиль" onclick="openProfile()">E</button>`}</div></header>`;
 const dlgBg=`<div class="dlg-bg" id="dlg" onclick="if(event.target===this)closeDlg()"></div>`;
 const TABS=[["Обзор",I.grid],["Бонусы",I.gift],["Бусты и рейкбэк",I.bolt],["Розыгрыши",I.ticket],["Кейсы",I.box],["Клуб",I.crown],["История",I.hist]];
 const site=(inner,o={})=>{const tab=o.tab||"Бонусы";return `${header(o)}
@@ -2662,7 +2695,7 @@ const site=(inner,o={})=>{const tab=o.tab||"Бонусы";return `${header(o)}
     <div class="rhero"><div class="pic" style="background-image:url(${ASSET.hero})"></div><div class="in"><h1>${tab}</h1></div>
       <div class="tabs">${TABS.filter(([n])=>!(o.guest&&n==="История")).map(([n,ic])=>`<span class="${n===tab?"on":""}" ${n==="История"&&tab!=="История"?`onclick="go('hist')" style="cursor:pointer"`:n==="Бонусы"&&tab!=="Бонусы"?`onclick="go('main')" style="cursor:pointer"`:""}>${ic}${n}</span>`).join("")}</div></div>
     ${inner}${o.faq===false?"":faq()}
-  </div><aside class="chat"><div class="chat-tabs"><span class="on">Общий</span><span>Личные</span><span>Поддержка</span></div><div class="chat-empty">Общий чат</div></aside></div>
+  </div><aside class="chat"><div class="chat-x"><b>Чат</b><button class="btn s sm sq" aria-label="Закрыть чат" onclick="document.getElementById('frame').classList.remove('chatopen')">${I.x}</button></div><div class="chat-tabs"><span class="on">Общий</span><span>Личные</span><span>Поддержка</span></div><div class="chat-empty">Общий чат</div></aside></div>
   ${o.ntf?ntf():""}${dlgBg}`};
 /* Вопросы и ответы: тексты живого сайта */
 /* «Как работает бонус»: компонент живого сайта, 4 шага. Ниже вопросы */
