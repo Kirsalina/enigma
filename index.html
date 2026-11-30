@@ -2057,6 +2057,42 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .pf-b .ring svg{z-index:1}.pf-b .ring .art{position:relative;z-index:2;filter:none!important;width:60%!important;height:60%!important}.pf-b .ring .pc{z-index:3}
 .nb-q .nx .acts .btn{transform:none!important;top:auto!important;bottom:auto!important;position:static!important;margin:0!important}
 #frame .nb-q .nx .acts{display:flex!important;align-items:center!important;gap:8px}
+/* ── 27.11 вечер: переделка слабых блоков ── */
+/* Промокод: строка-подпись со статусом справа; поле и кнопка ниже. Высота постоянная */
+.pw2{display:grid!important;grid-template-columns:minmax(0,1fr);gap:10px}
+.pw2-h{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:20px}
+.pw2-h label{font-size:13px;line-height:20px;font-weight:500;color:var(--muted)}
+.pst{display:inline-flex;align-items:center;gap:6px;font-size:13px;line-height:20px;font-weight:500;white-space:nowrap}
+.pst svg{width:14px;height:14px}
+.pst.bad{color:#F28D92}.pst.good{color:#4EC98A}.pst.good svg{stroke:#4EC98A}
+.pw2-r{display:flex;gap:8px;align-items:center}
+.pw2-r input{flex:1 1 auto;min-width:0;height:44px;padding:0 14px;border-radius:8px;border:0;background:rgba(233,233,237,.04);box-shadow:inset 0 0 0 1px rgba(150,144,171,.32);color:var(--title);font:inherit;font-size:15px;font-weight:600;letter-spacing:.04em;outline:none;box-sizing:border-box}
+.pw2-r input::placeholder{color:var(--muted);font-weight:400;letter-spacing:0}
+.pw2-r input:focus{box-shadow:inset 0 0 0 1px #C6ABFC}
+.pw2.err .pw2-r input{box-shadow:inset 0 0 0 1px #F28D92}
+.pw2.good .pw2-r input{box-shadow:inset 0 0 0 1px #4EC98A}
+.pw2-r .btn{flex:none;height:44px;padding:0 18px;font-size:14px}
+.pw2.cash{max-width:520px;margin:0 0 16px}
+.nb-promo{padding:16px 20px 20px!important}
+/* Нет активного: тот же строй и шрифты, что у активного */
+.nb-empty .tb-amt{font-size:32px!important;line-height:40px!important}
+.nb-off{background:rgba(233,233,237,.06)!important;color:var(--muted)!important}
+.nb-empty .tb-name{color:var(--muted)!important;font-weight:500!important}
+/* «Как работает»: карточки в языке купона, на той же сетке, что купоны */
+.nb-steps2 .cw.step{max-width:420px;width:100%}
+.nb-steps2 .bc-top{min-height:112px}
+.nb-steps2 .bc-top .n{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.48px}
+.nb-steps2 .bc-top .art{width:88px;height:88px}
+.nb-steps2 .bc-bd{padding:14px 20px 18px!important;min-height:0}
+.nb-steps2 .st-d{margin:0;font-size:14px;line-height:20px;color:var(--muted)}
+.nb-steps2 .cw.step:hover .bc{transform:none!important}
+/* «Частые вопросы»: карточка всегда на всю ширину колонки */
+.nb-faq .fc{justify-items:stretch}.nb-faq .fi{width:100%;box-sizing:border-box}
+.nb-fq .faq::after,.nb-fq .faq::before{display:none!important}.nb-fq .faq{border-bottom:0!important}
+#frame .nb-fq{max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
+#frame .nb-faq{max-width:none!important;width:100%!important}
+#frame .nb-faq .fc{grid-template-columns:minmax(0,1fr)!important;border:0!important;padding:0!important}
+.nb-steps2 .bc-top .n{font-size:22px!important;line-height:28px!important;letter-spacing:-.44px}.nb-steps2 .bc-top .art{width:80px!important;height:80px!important}
 </style>
 </head>
 <body>
@@ -2250,19 +2286,18 @@ function card(b,o={}){
 let PROMO={v:"",st:""};
 const PROMO_MSG={bad:"Не действует",exp:"Не действует",used:"Не действует",lvl:"Не действует",cur:"Не действует",ok:"Бонус добавлен",inst:"Бонус начислен"}; /* 26.11: вместо «Код принят» — что произошло: купон добавлен в список / бонус начислен или встал в очередь */
 const promoBox=(where="page")=>{const ok=PROMO.st==="ok"||PROMO.st==="inst",err=PROMO.st&&!ok;
-  /* 27.11: поле + «Активировать» в одну строку. Ответ: цвет рамки поля + тост «Промокод активирован…» / «Промокод не действует». Кнопка не меняется, под полем ничего нет, высота постоянная */
-  return `<div class="pw2 ${where} ${err?"err":""} ${ok?"good":""}" data-f="Промокод (новое поле админки: код → шаблон бонуса)"><input id="pc-${where}" aria-label="Промокод" placeholder="Введите промокод" value="${PROMO.v}" maxlength="20" autocomplete="off" spellcheck="false" oninput="PROMO.v=this.value.toUpperCase();this.value=PROMO.v;if(PROMO.st){PROMO.st='';this.parentElement.classList.remove('err','good')}" onkeydown="if(event.key==='Enter')applyPromo('${where}')"><button class="btn p" onclick="applyPromo('${where}')">Активировать</button></div>`};
+  /* 27.11 (вечер): ответ промокода прямо в блоке. Строка «Промокод» сверху всегда на месте; справа в ней статус:
+     ошибка «Не действует» (одна на все случаи), успех — что именно произошло. Высота блока постоянная, тостов нет */
+  const st=err?`<span class="pst bad">Не действует</span>`:PROMO.st==="ok"?`<span class="pst good">${I.check||""}Бонус добавлен в доступные</span>`:PROMO.st==="inst"?`<span class="pst good">${I.check||""}${ST.act==="promo10"?"Бонус начислен":"Бонус в очереди"}</span>`:"";
+  return `<div class="pw2 ${where} ${err?"err":""} ${ok?"good":""}" data-f="Промокод (новое поле админки: код → шаблон бонуса)"><div class="pw2-h"><label for="pc-${where}">Промокод</label>${st}</div><div class="pw2-r"><input id="pc-${where}" placeholder="Введите код" value="${PROMO.v}" maxlength="20" autocomplete="off" spellcheck="false" oninput="PROMO.v=this.value.toUpperCase();this.value=PROMO.v;if(PROMO.st){PROMO.st='';const w=this.closest('.pw2');w.classList.remove('err','good');w.querySelector('.pst')?.remove()}" onkeydown="if(event.key==='Enter')applyPromo('${where}')"><button class="btn p" onclick="applyPromo('${where}')">Активировать</button></div></div>`};
 function applyPromo(where){const c=(PROMO.v||"").trim();if(!c){document.getElementById("pc-"+where)?.focus();return}
-  if(c==="FREE10"&&(ST.act==="promo10"||ST.queue.includes("promo10"))){PROMO.st="used";draw();if(where==="dlg")openPromoDlg();showToast("Промокод не действует",4000,"info");return}
+  if(c==="FREE10"&&(ST.act==="promo10"||ST.queue.includes("promo10"))){PROMO.st="used";draw();if(where==="dlg")openPromoDlg();return}
   const map={OLD:"exp",USED:"used",VIP:"lvl",BTCONLY:"cur"};
   if(c==="WELCOME30"){PROMO.st="ok";if(!ST.extra)ST.extra=[];if(!ST.extra.includes("promo"))ST.extra.unshift("promo");if(where==="cash")CASH.sel="promo";}
   else if(c==="FREE10"){PROMO.st="inst";if(!ST.act)ST.act="promo10";else if(!ST.queue.includes("promo10"))ST.queue.push("promo10")}
   else PROMO.st=map[c]||"bad";
   const el0=document.getElementById("pc-"+where), y0=el0?el0.getBoundingClientRect().top:0;
   draw(); if(where==="dlg"){openPromoDlg();}
-  if(PROMO.st==="ok") showToast("Промокод активирован. Бонус добавлен в список");
-  else if(PROMO.st==="inst") showToast(ST.act==="promo10"?"Промокод активирован. Бонус начислен":"Промокод активирован. Бонус в очереди");
-  else showToast("Промокод не действует",4000,"info");
   if(where==="dlg")return;
   const el1=document.getElementById("pc-"+where); if(el1){const d=el1.getBoundingClientRect().top-y0;if(d){let p=el1.parentElement;while(p&&p!==document.body){if(p.scrollHeight>p.clientHeight+1&&/(auto|scroll)/.test(getComputedStyle(p).overflowY)){p.scrollTop+=d;break}p=p.parentElement}window.scrollBy(0,el1.getBoundingClientRect().top-y0)}}setTimeout(()=>document.getElementById("pc-"+where)?.focus({preventScroll:true}),0)}
 /* Валюта страницы бонусов: кошельки игрока + «Все валюты». Нет поля валют: бонус для всех */
@@ -2741,8 +2776,6 @@ function go(s,arg,reset){
   if(reset) {CSEL=4;NBQ=false;NBC=false;}
   if(reset) S[s].pre?.();
   closeDlg(); cur=s;ARG=arg; document.querySelectorAll("#toast").forEach(t=>t.remove());
-  if(reset&&s==="promoerr") setTimeout(()=>showToast("Промокод не действует",4000,"info"),60);
-  if(reset&&s==="promoinst") setTimeout(()=>showToast("Промокод активирован. Бонус начислен"),60);
   const cb=document.getElementById("curbox"); if(cb) cb.style.display=s.startsWith("cash")?"none":"";
   document.querySelectorAll("#states button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));
   const sb=document.querySelector(`#states button[data-s="${s}"]`); if(sb){const g=sb.dataset.g;["b","c"].forEach(x=>{const n=document.getElementById("scrName"+x);if(n)n.textContent=x===g?sb.textContent:"Выбрать экран";document.querySelector(`.tool .scr[data-g="${x}"]`)?.classList.toggle("cur",x===g)})} document.body.classList.remove("scr-open");
@@ -2804,7 +2837,7 @@ function nbPage(o={},cols){const fw=+document.getElementById("frame").dataset.w,
   const cards=[...ex.map(x=>o.guest?card(x,{guest:1}):cardCur(x,o)),...(wel?ks.map(([kk,i])=>{const [cls,ac,view]=stepState(kk,i);return card(B[kk],{cls,act:ac,view,guest:o.guest})}):[]),...dep2.map(x=>o.guest?card(x,{guest:1}):cardCur(x,o))];
   CUR=PC();
   /* D21: пустое состояние; та же высота, что у активного (аудит №10, №22) */
-  const emptyC=`<section class="panel nb-act nb-empty"><div class="nb-ah"><div class="nb-art"><img class="art" src="${ASSET.empty}" alt=""></div><div class="nb-ai"><div class="tb-name">Активного бонуса нет</div><p>Пополните счёт: бонус зачислится вместе с депозитом</p></div></div>
+  const emptyC=`<section class="panel nb-act nb-empty"><div class="nb-ah"><div class="nb-art"><img class="art" src="${ASSET.empty}" alt=""></div><div class="nb-ai"><div class="nb-top"><span class="chip2 tbst nb-off">Нет активного</span></div><div class="tb-amt">Бонуса нет</div><div class="tb-name">Пополните счёт и выберите бонус</div></div></div>
     <div class="nb-btns"><button class="btn p" onclick="go('cash')">Пополнить</button></div></section>`;
   const rg=B.reg, guestC=`<section class="panel nb-act nb-guest"><div class="nb-ah"><div class="nb-art">${art(rg)}</div><div class="nb-ai"><div class="tb-amt" data-fit>${mh(rg.val,"+")}</div><div class="tb-name">${rg.name}</div></div></div>
     <div class="nb-btns">${ibtn("reg","guest","")}<button class="btn p" onclick="go('reg','reg')">Получить</button></div></section>`;
@@ -2814,7 +2847,7 @@ function nbPage(o={},cols){const fw=+document.getElementById("frame").dataset.w,
   const n=rc*2, cut=cards.length>n+1&&!NBC;
   /* нет бонусов в валюте: карточка размером с купон в сетке (аудит №12) */
   const none=`<div class="nb-grid"><div class="panel nb-none-av"><img class="art" src="${ASSET.empty}" alt=""><b>Для ${code(PF)} бонусов нет</b><button class="btn s" onclick="PF='all';draw()">Все валюты</button></div></div>`;
-  const howH=hd("Как работает бонус","","Отыграли, и деньги ваши")+`<div class="nb-steps">${HOW.map(([a,t,d],i)=>`<div class="nst" data-n="${i+1}"><div class="nsi"><img class="art" src="${ASSET[a]}" alt=""><span class="hn">${i+1}</span></div><div class="nsb"><b>${t}</b><span>${d}</span></div></div>`).join("")}</div>`;
+  const howH=hd("Как работает бонус","","Отыграли, и деньги ваши")+`<div class="nb-grid nb-steps2">${HOW.map(([a,t,d],i)=>`<div class="cw step"><article class="bc"><div class="bc-top"><span class="chip2">Шаг ${i+1}</span><div class="tx"><div class="of"><b><span class="n">${t}</span></b></div></div><img class="art" src="${ASSET[a]}" alt=""></div><div class="bc-bd"><p class="st-d">${d}</p></div></article></div>`).join("")}</div>`;
   const fi=([q,a])=>`<div class="fi"><button class="q" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">${q}<i aria-hidden="true"></i></button><div class="a">${a}</div></div>`, FQ=FAQ(), half=Math.ceil(FQ.length/2);
   const fqH=hd("Частые вопросы")+`<div class="faq nb-faq"><div class="fc">${FQ.slice(0,half).map(fi).join("")}</div><div class="fc">${FQ.slice(half).map(fi).join("")}</div></div>`;
   const more=cards.length>2?moreBtn("NBC=!NBC;const g=this.parentElement.previousElementSibling;g.classList.toggle('cut',!NBC);this.textContent=NBC?'Свернуть':'Показать ещё';fitAll()").replace(">Показать ещё<",`>${NBC?"Свернуть":"Показать ещё"}<`):"";
