@@ -2370,12 +2370,6 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
   .lb #frame .nb-st>.nb-q{grid-column:3!important;grid-row:1/span 2!important}
   .lb #frame .nb-st>.nb-promo .pw2{max-width:none}
 }
-.lb #frame .nb-q{container:qcard/inline-size}
-@container qcard (max-width:340px){
-  .lb #frame .nb-q .nx{grid-template-columns:40px minmax(0,1fr)!important;row-gap:8px;padding:12px 0!important}
-  .lb #frame .nb-q .nx .acts{grid-column:2!important;justify-content:flex-start}
-  .lb #frame .nb-q .nx small.nm{white-space:normal!important;overflow:visible!important}
-}
 /* очередь справа не растягивает ряд активного: лишняя высота уходит в третий ряд */
 @container nbr (min-width:560px){
   .lb #frame .nb-st{grid-template-rows:auto auto 1fr}
@@ -2386,6 +2380,23 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .f390 header .r{gap:4px!important}
 .f390 .chatb,.f390 header .bell{width:32px!important;height:32px!important}
 .f390 header .logo{font-size:20px!important;letter-spacing:-.4px}
+
+/* B, 30.11 (2): компактный режим очереди убран (ломал телефон и iPad). 1440 с чатом: левая колонка шире, очередь ~390 — строки в одну линию */
+@container nbr (min-width:840px) and (max-width:1099px){
+  .lb #frame .nb-st{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)!important}
+  .lb #frame .nb-st>.nb-act,.lb #frame .nb-st>.nb-promo{grid-column:1!important}
+  .lb #frame .nb-st>.nb-q{grid-column:2!important;grid-row:1/span 3!important}
+}
+/* чат на ПК: крестик в шапке чата и круглая кнопка внизу справа, когда чат закрыт (как на живом сайте) */
+.dk .chat-x{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.chatfab{display:none;position:absolute;right:24px;bottom:24px;z-index:55;width:44px;height:44px;border-radius:9999px;border:0;background:#A384D9;color:#0D0C16;place-items:center;cursor:pointer;box-shadow:0 0 12px rgba(163,132,217,.5)}
+.chatfab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#frame.dk.nochat .chatfab{display:grid}
+
+.fabw{position:sticky;bottom:24px;height:0;display:flex;justify-content:flex-end;padding-right:24px;z-index:55;pointer-events:none}
+.fabw .chatfab{position:relative;right:auto;bottom:auto;transform:translateY(-44px);pointer-events:auto}
+.fabw{position:static;height:0;padding:0}
+.fabw .chatfab{position:fixed;right:24px;bottom:24px;transform:none}
 </style>
 </head>
 <body>
@@ -2695,7 +2706,7 @@ const site=(inner,o={})=>{const tab=o.tab||"Бонусы";return `${header(o)}
     <div class="rhero"><div class="pic" style="background-image:url(${ASSET.hero})"></div><div class="in"><h1>${tab}</h1></div>
       <div class="tabs">${TABS.filter(([n])=>!(o.guest&&n==="История")).map(([n,ic])=>`<span class="${n===tab?"on":""}" ${n==="История"&&tab!=="История"?`onclick="go('hist')" style="cursor:pointer"`:n==="Бонусы"&&tab!=="Бонусы"?`onclick="go('main')" style="cursor:pointer"`:""}>${ic}${n}</span>`).join("")}</div></div>
     ${inner}${o.faq===false?"":faq()}
-  </div><aside class="chat"><div class="chat-x"><b>Чат</b><button class="btn s sm sq" aria-label="Закрыть чат" onclick="document.getElementById('frame').classList.remove('chatopen')">${I.x}</button></div><div class="chat-tabs"><span class="on">Общий</span><span>Личные</span><span>Поддержка</span></div><div class="chat-empty">Общий чат</div></aside></div>
+  <div class="fabw"><button class="chatfab" aria-label="Открыть чат" onclick="setChat(true)"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></button></div></div><aside class="chat"><div class="chat-x"><b>Чат</b><button class="btn s sm sq" aria-label="Закрыть чат" onclick="if(document.getElementById('frame').classList.contains('dk'))setChat(false);else document.getElementById('frame').classList.remove('chatopen')">${I.x}</button></div><div class="chat-tabs"><span class="on">Общий</span><span>Личные</span><span>Поддержка</span></div><div class="chat-empty">Общий чат</div></aside></div>
   ${o.ntf?ntf():""}${dlgBg}`};
 /* Вопросы и ответы: тексты живого сайта */
 /* «Как работает бонус»: компонент живого сайта, 4 шага. Ниже вопросы */
@@ -3105,6 +3116,7 @@ function fitAll(){
   document.querySelectorAll("#frame [data-fit], #dlg [data-fit]").forEach(e=>{e.style.fontSize="";const base=parseFloat(getComputedStyle(e).fontSize);
     for(const k of [1,.86,.74,.64,.56]){e.style.fontSize=(base*k).toFixed(1)+"px";if(!over(e))break}});
 }
+function setChat(v){CHAT=v;document.querySelectorAll("#chat button").forEach(x=>x.classList.toggle("on",(x.dataset.v==="on")===v));draw(true);S[cur].after?.()}
 document.getElementById("chat").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#chat button").forEach(x=>x.classList.toggle("on",x===b));CHAT=b.dataset.v==="on";draw(true);S[cur].after?.()};
 document.getElementById("w").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#w button").forEach(x=>x.classList.toggle("on",x===b));document.getElementById("frame").dataset.w=b.dataset.v;draw(true);S[cur].after?.()};
 document.getElementById("cur").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#cur button").forEach(x=>x.classList.toggle("on",x===b));PAGECUR=b.dataset.v;PF=null;draw(true);S[cur].after?.()};
