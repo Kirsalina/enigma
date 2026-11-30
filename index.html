@@ -2307,6 +2307,52 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 /* B: переключатель валют слева под заголовком (как на телефоне) */
 .lb #frame .nb-av>.nb-hd{flex-direction:column!important;align-items:flex-start!important;gap:12px!important}
 .lb #frame .nb-av>.nb-hd .curf2{width:auto!important;display:inline-flex!important}
+/* B (30.11): 1440 с чатом (840–1099) — как в старой версии: активный, очередь, промокод друг под другом на всю ширину ряда (~940, это и есть максимум) */
+@container nbr (min-width:840px) and (max-width:1099px){
+  .lb #frame .nb-st>.nb-act,.lb #frame .nb-st>.nb-q,.lb #frame .nb-st>.nb-promo{grid-column:1/-1!important;grid-row:auto!important}
+  .lb #frame .nb-st>.nb-promo .pw2{max-width:560px}
+}
+/* выпадашка со всей очередью */
+.qdlg .qall{display:block!important;padding:20px!important}
+.qdlg .qall .nx{min-height:64px}
+.qdlg .qall .eyebrow{display:block;margin-bottom:4px}
+/* ===== B, 30.11 вечер: промокод зафиксирован — ВСЕГДА сразу под активным бонусом, той же ширины, на любой ширине и в любом состоянии.
+   Очередь — справа (или ниже на узких), её длина промокод не двигает. Переопределяет все раскладки ряда выше. ===== */
+.lb #frame .nb-st>.nb-act{order:1}
+.lb #frame .nb-st>.nb-promo{order:2}
+.lb #frame .nb-st>.nb-q{order:3}
+@container nbr (min-width:1100px){
+  .lb #frame .nb-st>.nb-act{grid-column:1/span 2!important;grid-row:1!important}
+  .lb #frame .nb-st>.nb-promo{grid-column:1/span 2!important;grid-row:2!important}
+  .lb #frame .nb-st>.nb-q{grid-column:3/span 2!important;grid-row:1/span 2!important}
+}
+@container nbr (min-width:840px) and (max-width:1099px){
+  .lb #frame .nb-st>.nb-act,.lb #frame .nb-st>.nb-promo,.lb #frame .nb-st>.nb-q{grid-column:1/-1!important;grid-row:auto!important}
+  .lb #frame .nb-st>.nb-promo .pw2{max-width:560px}
+}
+@container nbr (min-width:560px) and (max-width:839px){
+  .lb #frame .nb-st>.nb-act{grid-column:1!important;grid-row:1!important}
+  .lb #frame .nb-st>.nb-promo{grid-column:1!important;grid-row:2!important}
+  .lb #frame .nb-st>.nb-q{grid-column:2!important;grid-row:1/span 2!important}
+}
+@container nbr (max-width:559px){
+  .lb #frame .nb-st>*{grid-column:1/-1!important;grid-row:auto!important}
+}
+.lb #frame .nb-st>.nb-promo{align-self:start!important}
+.lb #frame .nb-st>.nb-q{align-self:start!important}
+/* в B карточка промокода широкая — в столбик не складываем */
+.lb #frame .nb-promo .pw2-r{flex-direction:row!important}.lb #frame .nb-promo .pw2-r .btn{width:auto!important}
+/* B: «нет активного» той же высоты, что активный, на всех ширинах — промокод под ним стоит на том же месте */
+.lb #frame .nb-st>.nb-empty{min-height:252px!important}
+@container nbw (min-width:1100px){.lb #frame .nb-st>.nb-empty{min-height:244px!important}}
+/* без очереди промокод всё равно под активным */
+@container nbr (min-width:1100px){
+  .lb #frame .nb-st:not(:has(.nb-q))>.nb-promo{grid-column:1/span 2!important;grid-row:2!important}
+  .lb #frame .nb-st:not(:has(.nb-q))>.nb-act{grid-row:1!important}
+}
+@container nbr (min-width:560px) and (max-width:839px){
+  .lb #frame .nb-st:not(:has(.nb-q))>.nb-act{grid-row:1!important}
+}
 </style>
 </head>
 <body>
@@ -2905,6 +2951,9 @@ function openSections(tab,guest){
 }
 /* Меню профиля как на сайте + карточка активного бонуса (предложение Алины 19.11) */
 /* Промокод из меню профиля: выпадашка с тем же блоком промокода */
+function openQueueDlg(){const q=ST.queue||[];
+  showDlg(`<div class="dlg prof qdlg" role="dialog" aria-modal="true" aria-label="Следующие"><div class="dcard nb-q qall"><span class="eyebrow">Следующие · ${q.length}</span>${q.map(nxRow).join("")}</div>
+    <div class="dlg-ft"><button class="btn s" onclick="closeDlg()">Закрыть</button></div></div>`);fitAll&&fitAll()}
 function openPromoDlg(){
   const ok=PROMO.st==="ok"||PROMO.st==="inst";
   showDlg(`<div class="dlg prof pdlg" role="dialog" aria-modal="true" aria-label="Промокод">
@@ -3048,7 +3097,9 @@ function nbPage(o={},cols){const fw=+document.getElementById("frame").dataset.w,
   const date=a&&(ST.soon||a.dl)?`<span class="d ${ST.soon?"soon":""}">${I.clock}${ST.soon?"до 20 ноября, 18:00":"до "+a.dl}</span>`:"";
   const act=!k?"":`<section class="panel nb-act"><div class="nb-ah">${ring(b,p).replace('class="ring"',`class="ring ${p===0?"p0":""}"`)}<div class="nb-ai"><div class="nb-top"><span class="chip2 tbst">Отыгрывается</span>${date}</div><div class="tb-amt" data-fit>${mh(a.amt)}</div><div class="tb-name">${b.name}</div><div class="nb-pr">Отыграно <b>${m(a.done)}</b> <span class="nw">из ${m(a.need)}</span></div></div></div>
     <div class="nb-btns"><button class="btn p" onclick="go('main')">Играть</button><button class="btn s" onclick="openCancel('${k}')">Отменить</button>${ibtn(k,"view","")}</div></section>`;
-  const qz=q.length?`<section class="panel nb-q ${q.length>3&&!NBQ?"cut":""}"><span class="eyebrow">Следующие</span>${q.map(nxRow).join("")}${q.length>3?moreBtn("NBQ=!NBQ;const s=this.closest('.nb-q');s.classList.toggle('cut',!NBQ);this.textContent=NBQ?'Свернуть':'Показать ещё'").replace(">Показать ещё<",`>${NBQ?"Свернуть":"Показать ещё"}<`):""}</section>`:"";
+  const LB=document.documentElement.classList.contains("lb");
+  /* B (30.11): длинная очередь не раскрывается на странице — 3 строки и «Показать все» открывает выпадашку со всем списком */
+  const qz=q.length?(LB?`<section class="panel nb-q ${q.length>3?"cut":""}"><span class="eyebrow">Следующие</span>${q.map(nxRow).join("")}${q.length>3?`<div class="more"><button class="btn s more-b" onclick="openQueueDlg()">Показать все</button></div>`:""}</section>`:`<section class="panel nb-q ${q.length>3&&!NBQ?"cut":""}"><span class="eyebrow">Следующие</span>${q.map(nxRow).join("")}${q.length>3?moreBtn("NBQ=!NBQ;const s=this.closest('.nb-q');s.classList.toggle('cut',!NBQ);this.textContent=NBQ?'Свернуть':'Показать ещё'").replace(">Показать ещё<",`>${NBQ?"Свернуть":"Показать ещё"}<`):""}</section>`):"";
   CUR=curNow();
   const all=[...(ST.extra||[]).map(k=>B[k]),...sortBonuses(o.keys||ALL)], dep=all.filter(x=>!x.lvl||fits(x)), ks=welLeft(), wel=forCur(B.w1,walletCur())&&ks.length>0;
   const ex=(ST.extra||[]).map(k=>B[k]), dep2=dep.filter(x=>!ex.includes(x));
