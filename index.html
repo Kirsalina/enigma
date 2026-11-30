@@ -2207,6 +2207,15 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame .nb-none2 p{margin:2px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
 #frame .nb-none2 .btn{height:36px}
 #frame .nb-faq.nb-faq2{max-width:880px!important}
+/* 30.11 (4): «Как работает» — отдельные карточки, не купоны */
+#frame .nb-how2{background:none!important;box-shadow:none!important;padding:0!important;border-radius:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#frame .nb-how2 .hw{display:grid!important;grid-template-columns:56px minmax(0,1fr);align-items:center;justify-items:start;text-align:left;gap:14px;padding:18px 20px!important;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(233,233,237,.08)}
+#frame .nb-how2 .hw+.hw::before{display:none!important}
+#frame .nb-how2 .hw-a{width:56px;height:56px}#frame .nb-how2 .hw-a .art{width:40px;height:40px}
+#frame .nb-how2 .hw-n{width:20px;height:20px;line-height:20px;font-size:11px;right:-4px;top:-4px}
+#frame .nb-how2 .hw-t b{font-size:15px;line-height:20px}
+@container av (max-width:1100px){#frame .nb-how2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container av (max-width:620px){#frame .nb-how2{grid-template-columns:minmax(0,1fr);gap:8px}#frame .nb-how2 .hw{padding:14px 16px!important}}
 </style>
 </head>
 <body>
