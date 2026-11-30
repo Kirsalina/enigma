@@ -1800,94 +1800,13 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .lvp .lvst{display:block;font-size:13px;line-height:20px;color:var(--muted)}
 .lvp.v3 .lvp-r h3{margin-bottom:8px}
 .f390 .lvp.v3 .lvp-l{flex-direction:column;align-items:flex-start}
-
-/* 26.11 Переключатель как на сайте (раздел «История»): тёмная капсула, активный пункт залит сиреневым, текст тёмный. Один стиль для всех переключателей */
-.segm,.curf2{background:#1D1B28!important;box-shadow:none!important;padding:4px!important;gap:4px}
-.segm span,.curf2 button{color:var(--muted)}
-.segm span.on,.curf2 button.on{background:var(--primary)!important;color:var(--dark)!important;font-weight:500}
-.curf2 button.on .c{color:var(--dark)!important;opacity:.6}
-@media (hover:hover){.curf2 button:not(.on):hover{color:var(--title)}}
-/* ══ 26.11 Широкие экраны и закрытый чат ══
-   Контент раздела (баннер, вкладки, все блоки) не шире 1236 = 4 колонки купонов, по центру области.
-   Внутри та же раскладка, что на 1440: у всех блоков один правый край. 966 → 3 колонки, 1236 → 4.
-   JS ставит на кадр ПК .dk, data-c и --cols. iPad и телефон не меняются. */
-#frame.nochat .shell{grid-template-columns:minmax(0,1fr)}#frame.nochat .shell>.chat{display:none}
-#frame.dk .main{width:100%;max-width:1300px;justify-self:center;box-sizing:border-box}
-#frame.dk .grid{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
-#frame.dk .cash-main>.step{max-width:966px}
-/* 26.11 (5) Широкий контент, 4 колонки: верх в две половины (.top2), колонки сверху выровнены, ничего не растягивается.
-   Слева активный бонус: кольцо + текст, кнопки под текстом обычного размера. Справа промокод (всегда сверху), под ним очередь. */
-.top2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:40px;align-items:start}
-.top2>*,.top2 .rc>*{margin:0!important;min-width:0}
-.top2 .rc{display:flex;flex-direction:column;gap:12px}
-.top2:not(.noa) .rc>.psec>.sh{display:none}
-.top2.noa .rc>.psec>.sh{margin:0 0 16px!important}
-.top2>.tb{grid-template-columns:136px minmax(0,1fr)!important;grid-template-areas:"ring info" "ring act"!important;row-gap:16px!important;column-gap:24px!important;align-items:center!important;align-content:center}
-.top2>.tb>.ring{align-self:center}
-.top2 .ring{width:136px;height:136px}.top2 .ring .art{width:80px!important;height:80px!important}
-.top2 .tb-act{display:flex!important;flex-wrap:wrap;gap:8px;justify-content:flex-start;align-self:start;width:auto!important}
-.top2 .tb-act .two{display:flex;gap:8px}
-.top2 .tb-act>.btn.p{height:44px!important;min-width:0!important;width:auto!important;flex:0 0 auto;padding:0 32px!important;font-size:15px}
-.top2 .tb-act .two .btn{height:44px!important}
-.top2 .tb-act .two .btn.sq{width:44px!important;min-width:44px}
-/* Переключатель «Мой кошелёк / Все валюты»: слева, под заголовком (кроме телефона — там уже на всю ширину) */
-.f1440 .sech.has,.f1920 .sech.has,.f2560 .sech.has,.f820 .sech.has{flex-direction:column;align-items:flex-start!important;justify-content:flex-start!important;gap:16px}
-/* Нет бонусов для валюты: строка, без плашки */
-.empty3{margin:16px 0 0;font-size:14px;line-height:20px;color:var(--muted)}
-.empty3 .lnk{background:none;border:0;padding:0;font:inherit;font-weight:500;color:var(--selected);cursor:pointer}
-@media (hover:hover){.empty3 .lnk:hover{text-decoration:underline}}
-/* Касса: промокод — первая плитка в сетке бонусов, той же высоты */
-#opts>.pw{min-width:0;display:flex;margin:0!important;--nx:80px!important} /* перфорация на той же линии, что у плиток */#opts>.pw>.promo2{flex:1;align-items:center}
-#opts .promo2 .pbody{padding:12px 16px!important}
-
-/* ══ Клуб v4 (26.11): сетка купонов ══ */
-.clrow{margin-top:24px}
-.clrow>.clme{grid-column:1/-2}
-.f390 .clrow>.clme{grid-column:auto}
-.clme{position:relative;display:grid;grid-template-rows:auto 1fr auto;padding:24px;min-height:100%;box-sizing:border-box;overflow:hidden}
-.clme-art{position:absolute;right:24px;top:24px;width:136px;height:136px}
-.clme-hd{padding-right:160px}
-.clme-hd .eyebrow{font-size:11px;line-height:16px;font-weight:500;letter-spacing:1.1px;text-transform:uppercase;color:var(--selected)}
-.clme-hd h2{margin:8px 0 0;font-size:44px;line-height:48px;font-weight:600;letter-spacing:-1.3px;color:var(--title)}
-.clme-hd p{margin:8px 0 0;font-size:14px;line-height:20px;color:var(--muted)}.clme-hd p b{color:var(--title);font-weight:600}
-.clme-ft{align-self:end;padding-top:24px}
-.clme-bar{height:8px;border-radius:8px;background:rgba(233,233,237,.08);overflow:hidden}.clme-bar i{display:block;height:100%;border-radius:8px;background:var(--primary)}
-.clme-scale{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;line-height:20px;color:var(--muted)}
-.clme-scale span:first-child{color:var(--title);font-weight:600}
-.clme.gst .clme-ft{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.clme-kv span{display:block;font-size:13px;line-height:20px;color:var(--muted)}.clme-kv b{font-size:20px;line-height:28px;font-weight:600;color:var(--title)}
-.clcp .bc-act.one{grid-template-columns:minmax(0,1fr)}
-.clcp .bc-top .art{object-fit:contain}
-.f820 .clme-art{width:96px;height:96px}.f820 .clme-hd{padding-right:112px}.f820 .clme-hd h2{font-size:36px;line-height:42px}
-.f390 .clme{padding:16px}.f390 .clme-art{width:72px;height:72px;right:16px;top:16px}.f390 .clme-hd{padding-right:84px}.f390 .clme-hd h2{font-size:32px;line-height:38px}
-.f390 .clme.gst .clme-ft{grid-template-columns:minmax(0,1fr)}
-/* Шкала: «Ваш уровень» занимает место всегда, ряд одной высоты */
-.lvi .chip2.me[hidden]{display:inline-flex!important;visibility:hidden}
-/* Что даёт X: 4 плитки, одна высота */
-.clgive{margin-top:16px}
-.clgive-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:12px}
-.clgive-h h3{margin:0;font-size:20px;line-height:28px;font-weight:600;color:var(--title)}
-.clsub{font-size:14px;line-height:20px;color:var(--muted);white-space:nowrap}.clsub.me{color:var(--green)}
-.cltiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.cltile{display:grid;grid-template-rows:20px 20px 36px 20px;row-gap:4px;padding:20px;border-radius:16px;background:var(--card);box-shadow:var(--ring)}
-.cltile svg{width:20px;height:20px;color:var(--selected)}
-.cltile .l{font-size:13px;line-height:20px;color:var(--muted);margin-top:8px}
-.cltile b{font-size:30px;line-height:36px;font-weight:600;letter-spacing:-.9px;color:var(--title);white-space:nowrap;overflow:hidden;text-overflow:clip}
-.cltile small{font-size:13px;line-height:20px;color:var(--muted);white-space:nowrap;overflow:hidden}
-.cltile.off svg{color:var(--muted)}.cltile.off b{color:var(--muted)}
-.f820 .cltiles,.f390 .cltiles{grid-template-columns:repeat(2,minmax(0,1fr))}
-.f390 .cltile{padding:16px}.f390 .cltile b{font-size:24px;line-height:36px}
-.top2 .psec .pw{--nx:80px!important} /* билет уже, полю промокода больше места (как плитка в кассе) */
-.top2 .pw>.promo2,#opts>.pw>.promo2{grid-template-columns:80px minmax(0,1fr)!important}
-.top2>.gtb .tb-act>.btn.p{padding:0 20px!important} /* гость: «Регистрация / Войти / i» в одну строку и на 966 */
 </style>
 </head>
 <body>
 <div class="tool">
   <span class="scr" data-g="b"><button id="scrBtnb" onclick="openScr('b')"><b>Бонусы</b><span id="scrNameb">1. Отыгрывается + следующие</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button></span>
   <span class="scr" data-g="c"><button id="scrBtnc" onclick="openScr('c')"><b>Клуб</b><span id="scrNamec">Выбрать экран</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button></span>
-  <span><b>Ширина</b><span class="seg" id="w"><button data-v="1440" class="on">ПК 1440</button><button data-v="1920">1920</button><button data-v="2560">2560 / 4K</button><button data-v="820">iPad</button><button data-v="390">Телефон</button></span></span>
-  <span id="chatbox"><b>Чат</b><span class="seg" id="chat"><button data-v="on" class="on">Открыт</button><button data-v="off">Закрыт</button></span></span>
+  <span><b>Ширина</b><span class="seg" id="w"><button data-v="1440" class="on">ПК</button><button data-v="820">iPad</button><button data-v="390">Телефон</button><button data-v="1920" hidden>1920</button><button data-v="2560" hidden>2560</button></span></span>
   <span id="curbox" hidden><b>Валюта примера</b><span class="seg" id="cur"><button data-v="USD" class="on">USD</button><button data-v="RUB">RUB</button><button data-v="BTC">BTC</button><button data-v="USDT" hidden>USDT</button></span></span>
   <span hidden><b>Поля админки</b><span class="seg" id="annot"><button data-v="off" class="on">Скрыть</button><button data-v="on">Показать</button></span></span>
 </div>
@@ -2071,13 +1990,13 @@ function card(b,o={}){
 }
 /* Промокод: одно поле на странице бонусов и в кассе. Ошибки — одной строкой под полем */
 let PROMO={v:"",st:""};
-const PROMO_MSG={bad:"Не действует",exp:"Не действует",used:"Не действует",lvl:"Не действует",cur:"Не действует",ok:"Бонус добавлен",inst:"Бонус начислен"}; /* 26.11: вместо «Код принят» — что произошло: купон добавлен в список / бонус начислен или встал в очередь */
+const PROMO_MSG={bad:"Не действует",exp:"Не действует",used:"Не действует",lvl:"Не действует",cur:"Не действует",ok:"Код принят",inst:"Код принят"};
 const promoBox=(where="page")=>{const ok=PROMO.st==="ok"||PROMO.st==="inst",err=PROMO.st&&!ok;
   return `<div class="${where==="dlg"?"pw-d":"pw"} ${err?"err":""} ${ok?"good":""} ${where}"><div class="promo2 ${err?"err":""} ${ok?"good":""} ${where}" data-f="Промокод (новое поле админки: код → шаблон бонуса)">
   ${where==="dlg"?"":`<div class="pstub">${ASSET.promocode?`<img class="art" src="${ASSET.promocode}" alt="">`:""}</div>`}
   <div class="pbody">
-    <div class="pr"><div class="pin"><input id="pc-${where}" aria-label="Промокод" placeholder="Введите промокод" value="${PROMO.v}" maxlength="20" autocomplete="off" spellcheck="false" ${ok?"readonly":""} oninput="PROMO.v=this.value.toUpperCase();this.value=PROMO.v;if(PROMO.st){PROMO.st='';const p=this.closest('.promo2');p.classList.remove('err','good');p.parentElement.classList.remove('err','good');p.querySelector('.pm').textContent=''}" onkeydown="if(event.key==='Enter')applyPromo('${where}')"><span class="pm" role="status">${err?PROMO_MSG[PROMO.st]:""}</span></div>
-    ${ok?`<span class="pok" role="status">${I.tick}${PROMO.st==="inst"&&ST.act!=="promo10"?"Бонус в очереди":PROMO_MSG[PROMO.st]}</span>`:`<button class="btn p" onclick="applyPromo('${where}')">Активировать</button>`}</div></div></div></div>`};
+    <div class="pr"><div class="pin"><input id="pc-${where}" aria-label="Промокод" placeholder="Введите промокод" value="${PROMO.v}" autocomplete="off" spellcheck="false" ${ok?"readonly":""} oninput="PROMO.v=this.value.toUpperCase();this.value=PROMO.v;if(PROMO.st){PROMO.st='';const p=this.closest('.promo2');p.classList.remove('err','good');p.parentElement.classList.remove('err','good');p.querySelector('.pm').textContent=''}" onkeydown="if(event.key==='Enter')applyPromo('${where}')"><span class="pm" role="status">${err?PROMO_MSG[PROMO.st]:""}</span></div>
+    ${ok?`<span class="pok" role="status">${I.tick}${PROMO_MSG[PROMO.st]}</span>`:`<button class="btn p" onclick="applyPromo('${where}')">Активировать</button>`}</div></div></div></div>`};
 function applyPromo(where){const c=(PROMO.v||"").trim();if(!c)return;
   const map={OLD:"exp",USED:"used",VIP:"lvl",BTCONLY:"cur"};
   if(c==="WELCOME30"){PROMO.st="ok";if(!ST.extra)ST.extra=[];if(!ST.extra.includes("promo"))ST.extra.unshift("promo");if(where==="cash")CASH.sel="promo";}
@@ -2102,14 +2021,9 @@ function sortBonuses(keys){
 const zRow=list=>Math.max(1,...list.map(b=>zOf(amtH(b))));
 /* «Показать ещё» после двух рядов: число карточек зависит от колонок на этой ширине */
 const PER={390:2,820:4,1440:6,1920:10,2560:12};
-/* 26.11 Колонки на ПК считаются от ширины контента, а не экрана: чат можно закрыть.
-   Контент = экран − чат 410 (если открыт) − поля 64, но не шире 1236 (4 колонки купонов), по центру.
-   Колонок = floor((контент + 12) / 282): 966 → 3, 1236 → 4 */
-let CHAT=true;
-const COLS=w=>{w=+w;if(w<1440)return 0;const mw=Math.min(1236,w-(CHAT?410:0)-64);return Math.max(3,Math.floor((mw+12)/282))};
 function cardCur(b,o){const keep=CUR;if(!forCur(b,walletCur()))CUR=b.curs[0];const h=card(b,o);CUR=keep;return h}
 function grid(list,o={}){
-  const n=(COLS(document.getElementById("frame").dataset.w)*2)||PER[document.getElementById("frame").dataset.w]||6, cut=o.cut!==0&&list.length>n+1; /* один купон не прячем */
+  const n=PER[document.getElementById("frame").dataset.w]||6, cut=o.cut!==0&&list.length>n+1; /* один купон не прячем */
   return `<div class="grid ${cut?"cut":""}" data-z="1">${list.map((b,i)=>cardCur(b,o).replace('<div class="cw ',`<div class="cw ${cut&&i>=n?"hid ":""}`)).join("")}</div>
   ${cut?`${moreBtn("const g=this.parentElement.previousElementSibling;g.classList.toggle('cut');this.textContent=g.classList.contains('cut')?'Показать ещё':'Свернуть';fitAll()")}`:""}`;
 }
@@ -2124,7 +2038,7 @@ function catalog(keys,o={}){
   /* Переключатель валют относится к «Бонусам к депозиту» (у пакета его нет): справа от заголовка, под заголовком пояснение */
   const dep=`<div class="sech ${sw?"has":""}"><div class="sech-t"><h2>Бонусы к депозиту</h2>${sw?`<p class="shsub">У каждого бонуса свои валюты: смотрите для своего кошелька или все сразу</p>`:""}</div>${sw}</div>`;
   const depList=[...open,...club];
-  return `${wel?welcome(o):""}${depList.length?`${dep}${grid(depList,o)}`:(o.guest?"":`${dep}<p class="empty3" data-f="Нет бонусов для валюты: строка вместо плашки (26.11)">Для ${code(PF)} бонусов нет. <button class="lnk" onclick="PF='all';draw()">Показать все валюты</button></p>`)}
+  return `${wel?welcome(o):""}${depList.length?`${dep}${grid(depList,o)}`:(o.guest?"":`${dep}<div class="panel empty2"><img class="art" src="${ASSET.empty}" alt=""><span>Для ${code(PF)} бонусов нет</span><button class="btn s sm" onclick="PF='all';draw()">Все валюты</button></div>`)}
 `;
 }
 function stepState(k,i){
@@ -2196,18 +2110,13 @@ const faq=()=>`<h2 class="sh">Как работает бонус</h2><p class="s
 const ALL=["fri","ten","slots"]; /* 23.11: бонус уровня видят только игроки этого уровня. Игрок в примере Gold, новый игрок и гость без уровня. Иконка обычная, по типу бонуса */
 /* Промокод: первым, если нет активного бонуса и очереди; иначе сразу после них, перед пакетом */
 const promoSec=()=>`<section class="psec"><h2 class="sh">Промокод</h2>${promoBox("page")}</section>`;
-const page=(o={})=>{CUR=PC();const t=table();CUR=curNow();const c=catalog(o.keys||ALL,o);CUR=PC();return site(top2(t,promoSec())+c,o)};
-/* 26.11 Широкий контент (4 колонки, 1236): верх в две половины. Слева активный бонус, справа промокод (всегда сверху) и под ним очередь.
-   Очередь появляется и растёт под промокодом, остальное не двигается. Нет очереди: справа только промокод. Нет активного: промокод в левой половине. На 3 колонках (1440 с чатом) как было: блоки друг под другом */
-const W4=()=>COLS(document.getElementById("frame").dataset.w)>=3; /* 26.11: половины на всех ПК-ширинах (полосы убираем как концепцию) */
-const top2=(t,p)=>{if(!W4())return t+p;const i=t.indexOf('<section class="panel nxp'),tb=i<0?t:t.slice(0,i),nx=i<0?"":t.slice(i);
-  return `<div class="top2${t?"":" noa"}${nx?"":" noq"}">${tb}<div class="rc">${p}${nx}</div></div>`};
+const page=(o={})=>{CUR=PC();const t=table();CUR=curNow();const c=catalog(o.keys||ALL,o);CUR=PC();return site(t+promoSec()+c,o)};
 /* Гость: бонус за регистрацию: тот же купон, только широкий */
-const guestPage=()=>{const b=B.reg;return site(`${W4()?'<div class="top2 g">':""}<section class="panel acc tb gtb" data-f="Бонус за регистрацию: тот же блок, что активный бонус">
+const guestPage=()=>{const b=B.reg;return site(`<section class="panel acc tb gtb" data-f="Бонус за регистрацию: тот же блок, что активный бонус">
   <div class="ring"><span class="halo"></span>${art(b)}</div>
   <div class="tb-info"><span class="chip2 tbst" data-f="Триггер: регистрация">За регистрацию</span><div class="tb-amt" data-fit data-f="Сумма бонуса">${mh(b.val,"+")}</div><div class="tb-name" data-f="Название">${b.name}</div>
     <div class="tb-nums"><span>Вейджер <b data-f="Множитель отыгрыша">${wag(b)}</b></span></div></div>
-  <div class="tb-act"><button class="btn p lg glow" onclick="go('reg','reg')">Регистрация</button><div class="two"><button class="btn s">Войти</button>${ibtn("reg","guest","")}</div></div></section>${W4()?"</div>":""}`+catalog(["fri","ten","slots","gold","ruby"],{guest:1}),{guest:1})};
+  <div class="tb-act"><button class="btn p lg glow" onclick="go('reg','reg')">Регистрация</button><div class="two"><button class="btn s">Войти</button>${ibtn("reg","guest","")}</div></div></section>`+catalog(["fri","ten","slots","gold","ruby"],{guest:1}),{guest:1})};
 
 /* ── Плитка выбора (касса, регистрация): мини-купон ── */
 let CASH={A:50,sel:"none",keys:["w2","fri","ten","slots"],crypto:false};
@@ -2224,7 +2133,7 @@ function tile(k,pick="pickOpt",sel=CASH.sel,A=CASH.A){
       <span class="d">${short?`<span class="need" data-f="Мин. депозит: суммы не хватает">Депозит от ${m(b.min)}</span>`:`${cr&&b.min?`<span data-f="Мин. депозит">Депозит от ${num(b.min)}</span>`:""}<span data-f="Множитель отыгрыша">Вейджер ${wag(b)}</span>`}</span></div>
     <div class="side"><button class="btn s sm sq" aria-label="Условия: ${b.name}" title="Условия" onclick="event.preventDefault();event.stopPropagation();openTerms('${k}','${pick==="setReg"?"reg":"pick"}')">${I.info}</button><span class="chk">${I.tick}</span></div></div></label>`;
 }
-const opts=()=>`<div class="tiles" id="opts">${promoBox("cash")}${tile("none")}${CASH.keys.map(k=>tile(k)).join("")}</div>`;
+const opts=()=>`<div class="tiles" id="opts">${tile("none")}${CASH.keys.map(k=>tile(k)).join("")}</div>`;
 function pickOpt(k){CASH.sel=k;refreshCash()}
 function setAmt(a){CASH.A=a;refreshCash()}
 /* Поднять сумму до минимума бонуса и выбрать его */
@@ -2266,7 +2175,7 @@ function cashier(o){
     const sb=B[CASH.sel]; if(sb&&!o.keepA&&sb.min>CASH.A) CASH.A=sb.min; if(sb&&!CASH.keys.includes(CASH.sel)) CASH.keys=[CASH.sel,...CASH.keys];} o=CO;
   if(o.crypto&&!CURS[CUR].cr) CUR="USDT"; if(!o.crypto&&CURS[CUR].cr) CUR="USD";
   if(PROMO.st==="ok"&&!CASH.keys.includes("promo")) CASH.keys=["promo",...CASH.keys];
-  const bonusStep=o.empty?promoBox("cash"):opts(); /* 26.11: промокод — первая плитка в сетке бонусов (без длинной полосы) */
+  const bonusStep=`${promoBox("cash")}${o.empty?"":opts()}`;
   const nav=header({nav:["by Enigma","Казино","Рилсы","Чат","Касса","Бонусы"],navOn:"Касса"});
   const side=`<aside class="ops"><h3>Последние операции<a>Вся история</a></h3><div class="box">Операций пока нет</div></aside>`;
   if(o.crypto) return `${nav}<div class="cash"><div class="cash-main">${cashHero()}
@@ -2297,8 +2206,8 @@ const cashOut=()=>{const A=50,bal=ST.zero?0:215,k=ST.act,a=k&&PB[k];
     <div class="step"><h3><span>2</span>Сумма</h3><div class="field">${m(A)}</div></div>
     <div class="step"><h3><span>3</span>Способ вывода</h3><div class="stub">Как на сайте сейчас</div></div>
     <div class="step"><h3><span>4</span>Итог</h3><div class="sum">
-      <div class="panel pay"><span class="eyebrow" style="color:var(--muted)">К выводу</span><strong>${m(A)}</strong><button class="btn p full lg">Вывести ${m(A)}</button></div>
-      <div class="panel srows">${kv("Вывод",m(A))}${kv("Комиссия",m(0))}
+      <div class="panel pay"><span class="eyebrow" style="color:var(--muted)">К выводу</span><strong>${m(A)}</strong>${a?`<p class="owarn" role="note" data-f="Активный бонус игрока: при выводе отменяется">${I.info}Активный бонус «${B[k].name}» отменится</p>`:""}<button class="btn p full lg">Вывести ${m(A)}</button></div>
+      <div class="panel srows">${kv("Вывод",m(A))}${kv("Комиссия",m(0))}${a?kv("Бонусный баланс","−"+m(a.amt))+(a.done?kv("Отыграно",`${m(a.done)} из ${m(a.need)}`):"")+(ST.queue.length?kv("Бонусы в очереди","Останутся"):""):""}
       <div class="kv tot"><span>Останется на балансе</span><b>${m(bal-A)}</b></div></div></div></div>
   </div>${side}</div>${dlgBg}`};
 /* Клуб: бонусы выбранного уровня (предложение Серёжи 23.11). Шкала уровней и «Что даёт» как на сайте; ниже блок бонусов уровня.
@@ -2540,8 +2449,6 @@ function go(s,arg,reset){
 function draw(fresh,first){
   const f=document.getElementById("frame"); CUR=PC();
   f.className="frame f"+f.dataset.w+(first?" first":"");
-  {const c=COLS(f.dataset.w);if(c){f.classList.add("dk");if(!CHAT)f.classList.add("nochat");f.dataset.c=c;f.style.setProperty("--cols",c);f.style.setProperty("--hc",Math.max(4,c))}else{delete f.dataset.c;f.style.removeProperty("--cols");f.style.removeProperty("--hc")}
-   const cb=document.getElementById("chatbox");if(cb)cb.hidden=!c}
   f.innerHTML=cur.startsWith("cash")?(fresh?S[cur].r(ARG):cashier()):S[cur].r(ARG);
   fitAll();
   if(document.getElementById("ntf")) placeNtf(); else document.getElementById("ntfbg")?.remove();
@@ -2559,7 +2466,6 @@ function fitAll(){
   document.querySelectorAll("#frame [data-fit], #dlg [data-fit]").forEach(e=>{e.style.fontSize="";const base=parseFloat(getComputedStyle(e).fontSize);
     for(const k of [1,.86,.74,.64,.56]){e.style.fontSize=(base*k).toFixed(1)+"px";if(!over(e))break}});
 }
-document.getElementById("chat").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#chat button").forEach(x=>x.classList.toggle("on",x===b));CHAT=b.dataset.v==="on";draw(true);S[cur].after?.()};
 document.getElementById("w").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#w button").forEach(x=>x.classList.toggle("on",x===b));document.getElementById("frame").dataset.w=b.dataset.v;draw(true);S[cur].after?.()};
 document.getElementById("cur").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#cur button").forEach(x=>x.classList.toggle("on",x===b));PAGECUR=b.dataset.v;PF=null;draw(true);S[cur].after?.()};
 document.getElementById("annot").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#annot button").forEach(x=>x.classList.toggle("on",x===b));document.body.classList.toggle("annot",b.dataset.v==="on")};
@@ -2596,47 +2502,39 @@ const usd=n=>m(n,"USD");
 const lvImg=(l,sz,cls="lvb")=>`<img class="${cls}" src="${l?CLUBI[LVK[l-1]]:CLUBI.unranked}" width="${sz}" height="${sz}" alt="">`;
 const thr=l=>l?CLV[l-1][1]:0, rwd=l=>CLV[l-1][2];
 
-/* ══ Клуб v4 (26.11): всё стоит в сетке купонов (те же колонки и отступ 12, что бонусы).
-   1) «Мой уровень»: карточка на все колонки, кроме последней + в последней купон награды (тот же компонент, что бонус).
-   2) Шкала уровней (как на сайте). 3) «Что даёт X»: 4 плитки одной высоты, набор постоянный, ничего не прыгает.
-   4) Бонусы следующих уровней. 5) Как устроен Клуб. 6) Вопросы ══ */
-const clubCoupon=()=>{const me=ME.level,nx=me<9?me+1:0,pend=CL.pending[0];
-  const cp=(chip,amt,sub,img,name,rows,act,cls="")=>`<div class="cw clcp ${cls}"><article class="bc">
-    <div class="bc-top"><span class="chip2 ${cls.includes("lock")?"":"lv"}">${chip}</span><div class="tx"><div class="of"><b><span class="n">${amt}</span></b>${sub?`<span>${sub}</span>`:""}</div></div><img class="art" src="${img}" alt=""></div>
-    <div class="bc-bd"><div><div class="bc-name">${name}</div></div><div class="rows">${rows.map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join("")}</div>
-      <div class="bc-act one">${act}</div></div></article></div>`;
-  if(CL.guest) return cp("Награда за уровень",usd(rwd(1)),"за Iron",CLUBI[LVK[0]],"Первый уровень",[["Порог",`от ${usd(thr(1))} ставок`],["Вейджер","Нет"]],`<button class="btn p sm full">Регистрация</button>`,"live");
-  if(pend){const more=CL.pending.length>1?` 1 из ${CL.pending.length}`:"";
-    return cp(`Новый уровень${more}`,usd(rwd(pend)),`за ${LEVELS[pend]}`,CLUBI[LVK[pend-1]],`Награда за ${LEVELS[pend]}`,[["Вейджер","Нет"],["Валюта","Любая на выбор"]],`<button class="btn p sm full" onclick="claimOpen(${pend})">Забрать</button>`,"live")}
-  if(CL.obs) return cp("Obsidian","Персональная","",CLUBI.obsidian,"Награда за Obsidian",[["Заявка","Создана"],["Ответ","В чате поддержки"]],`<button class="btn s sm full">Открыть чат</button>`,"live");
-  if(nx&&rwd(nx)) return cp(`Следующая награда`,usd(rwd(nx)),`за ${LEVELS[nx]}`,CLUBI[LVK[nx-1]],`Награда за ${LEVELS[nx]}`,[["Вейджер","Нет"],["Осталось",`${usd(thr(nx)-CL.total)} ставок`]],`<span class="stp">Откроется на ${LEVELS[nx]}</span>`,"lock");
-  return cp("Следующая награда","Персональная","",CLUBI.obsidian,"Награда за Obsidian",[["Осталось",`${usd(thr(9)-CL.total)} ставок`]],`<span class="stp">Откроется на Obsidian</span>`,"lock")};
+/* ── Шапка «Ваш уровень» (v3, 24.11): один блок. Слева кольцо прогресса со значком, в центре уровень и ставки,
+   справа награда: ждёт → «Забрать»; забрана → следующая награда. Отдельной карточки награды нет, «Играть» нет ── */
 const clubHero=()=>{const me=ME.level,nx=me<9?me+1:0,base=thr(me),to=nx?thr(nx):0,
-  p=nx?Math.max(1,Math.min(100,(CL.total-base)/(to-base)*100)):100;
-  const card=CL.guest?`<section class="panel clme gst" data-f="Гость: приглашение в Клуб"><img class="clme-art" src="${CLUBI.unranked}" alt="">
-      <div class="clme-hd"><span class="eyebrow">Клуб Enigma</span><h2>9 уровней наград</h2><p>Каждая ставка поднимает уровень. С уровнем растут награда и рейкбэк</p></div>
-      <div class="clme-ft"><div class="clme-kv"><span>Награда за уровень</span><b>до ${usd(700)}</b></div><div class="clme-kv"><span>Рейкбэк</span><b>до 20${NB}%</b></div><div class="clme-kv"><span>Бусты</span><b>с Silver</b></div></div></section>`
-   :`<section class="panel clme" data-f="Уровень игрока (сервис Клуба)"><img class="clme-art" src="${me?CLUBI[LVK[me-1]]:CLUBI.unranked}" alt="">
-      <div class="clme-hd"><span class="eyebrow">${me?`Ваш уровень, ур. ${me}`:"Ваш уровень"}</span><h2 data-fit>${LEVELS[me]}</h2><p>${nx?`Ещё <b>${usd(to-CL.total)}</b> ставок до ${LEVELS[nx]}`:`Максимальный уровень`}</p></div>
-      <div class="clme-ft"><div class="clme-bar" data-f="Прогресс до следующего уровня"><i style="width:${p.toFixed(1)}%"></i></div>
-        <div class="clme-scale"><span>${usd(CL.total)}</span><span>${nx?`${usd(to)} ${LEVELS[nx]}`:""}</span></div></div></section>`;
-  return `<div class="grid clrow">${card}${clubCoupon()}</div>`};
+  p=nx?Math.max(1,Math.min(99,Math.floor((CL.total-base)/(to-base)*100))):100;
+  if(CL.guest) return `<section class="panel acc tb clh gst" data-f="Гость: приглашение в Клуб">
+    <div class="ring"><img class="art" src="${CLUBI.unranked}" alt=""></div>
+    <div class="tb-info"><div class="tb-amt">Клуб Enigma</div><div class="tb-name">9 уровней. Каждая ставка поднимает уровень</div>
+      <div class="tb-nums"><span>Награда за уровень до <b>${usd(700)}</b></span><span>Рейкбэк до <b>20${NB}%</b></span></div></div>
+    <div class="tb-act"><button class="btn p lg">Регистрация</button><button class="btn s">Вход</button></div></section>`;
+  const ring=`<div class="ring" data-f="Прогресс до следующего уровня (сервис Клуба)"><svg viewBox="0 0 168 168"><defs><linearGradient id="rgc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A5CF0"/><stop offset="1" stop-color="#C6ABFC"/></linearGradient></defs><circle class="tr" cx="84" cy="84" r="80"/><circle class="pr" cx="84" cy="84" r="80" style="stroke:url(#rgc)" stroke-dasharray="${(p/100*502.65).toFixed(1)} 600"/></svg><img class="art" src="${me?CLUBI[LVK[me-1]]:CLUBI.unranked}" alt="">${nx?`<span class="pc">${p}${NB}%</span>`:""}</div>`;
+  const nums=nx?`<span>Ещё <b>${usd(to-CL.total)}</b> ставок до ${LEVELS[nx]}</span>`:`<span>Ставки <b>${usd(CL.total)}</b></span>`;
+  const pend=CL.pending[0];
+  const act=pend?`<div class="clr" data-f="Бонус level-up: ждёт claim"><span>Награда за ${LEVELS[pend]}</span><b data-fit>${usd(rwd(pend))}</b>${CL.pending.length>1?`<small>Ещё ${CL.pending.length-1}: ${CL.pending.slice(1).map(l=>`${LEVELS[l]} ${usd(rwd(l))}`).join(", ")}</small>`:`<small>Без отыгрыша</small>`}</div><button class="btn p lg" onclick="claimOpen(${pend})">Забрать</button>`
+    :CL.obs?`<div class="clr" data-f="Особая награда Obsidian (заявка)"><span>Награда за Obsidian</span><b class="sm">Персональная</b><small class="ok">${I.tick}Заявка создана, ответ придёт в чат</small></div>`
+    :nx&&rwd(nx)?`<div class="clr next"><span>Награда за ${LEVELS[nx]}</span><b data-fit>${usd(rwd(nx))}</b><small>Без отыгрыша</small></div>`
+    :nx?`<div class="clr next"><span>Награда за ${LEVELS[nx]}</span><b class="sm">Персональная</b></div>`:"";
+  return `<section class="panel acc tb clh"> ${ring}
+    <div class="tb-info"><div class="tb-amt" data-fit data-f="Уровень">${LEVELS[me]}</div><div class="tb-name">${me?`Ур. ${me}`:`Первый уровень от ${usd(thr(1))} ставок`}</div>
+      <div class="tb-nums">${nums}</div></div>
+    <div class="tb-act">${act}</div></section>`};
 const clubClaim=()=>"";
 
-/* Плитки «Что даёт X»: всегда 4, одной высоты. Нет на уровне → серая плитка «С Silver» / «Нет», чтобы при клике ничего не прыгало */
-const clubLevels=()=>{const me=ME.level,sel=CSEL,[,from,rw]=CLV[sel-1],left=Math.max(0,from-CL.total),i=sel-1;
-  const track=`<div class="lvtrack" data-f="Шкала уровней (как на сайте)">${CLV.map(([n,f])=>`<button class="lvi ${n===sel?"on":""} ${n<=me?"got":""}" onclick="CSEL=${n};draw()">${hexB(n)}<span class="lvn">Ур. ${n}</span><b>${LEVELS[n]}</b><small>от ${usd(f)}</small><span class="chip2 me" ${n===me?"":"hidden"}>Ваш уровень</span></button>`).join("")}</div>`;
-  const firstPb=PERK.pb.indexOf(1)+1;
-  const st=CL.guest||sel>me?"":CL.pending.includes(sel)?"Ждёт":"Получена";
-  const tile=(ic,lab,val,sub,off,f)=>`<div class="cltile ${off?"off":""}" data-f="${f}">${ic}<span class="l">${lab}</span><b>${val}</b><small>${sub||"&nbsp;"}</small></div>`;
-  const tiles=[
-    tile(I.gift,"Награда за уровень",rw?usd(rw):"Персональная",rw?(st||"Без отыгрыша"):"Подберёт поддержка",0,"Бонус level-up"),
-    tile(I.hist,"Рейкбэк",PERK.rb[i]+NB+"%","С каждой ставки",0,"Rakeback: 11 % + добавка уровня"),
-    tile(I.bolt,"Бусты",sel>=PERK.boostFrom?"Есть":`С ${LEVELS[PERK.boostFrom]}`,"Недельный и месячный",sel<PERK.boostFrom,"Бусты: доступны с уровня N"),
-    tile(I.crown,"Персональный бонус",PERK.pb[i]?"Есть":`С ${LEVELS[firstPb]}`,"По заявке",!PERK.pb[i],"Привилегия уровня (админка)")].join("");
-  const right=sel>me&&!CL.guest?`<span class="clsub">Ещё ${usd(left)} ставок</span>`:"";
+/* ── Шкала + «Что даёт X»: значок уровня только на шкале; слева награда и её статус, справа привилегии.
+   Прогресс только у будущих уровней ── */
+const clubLevels=()=>{const me=ME.level,sel=CSEL,[,from,rw]=CLV[sel-1],left=Math.max(0,from-CL.total),base=thr(me),
+  pct=Math.max(1,Math.min(99,Math.floor((CL.total-base)/(from-base)*100)));
+  const track=`<div class="lvtrack" data-f="Шкала уровней (как на сайте)">${CLV.map(([n,f])=>`<button class="lvi ${n===sel?"on":""} ${n<=me?"got":""}" onclick="CSEL=${n};draw()">${hexB(n)}<span class="lvn">Ур. ${n}</span><b>${LEVELS[n]}</b><small>от ${usd(f)}</small>${n===me?`<span class="chip2 me">Ваш уровень</span>`:""}</button>`).join("")}</div>`;
+  const prog=sel>me&&!CL.guest?`<div class="lvprog" data-f="Прогресс до уровня (сервис Клуба)"><div class="lvprog-t"><span>Ещё <b>${usd(left)}</b> ставок до ${LEVELS[sel]}</span><em>${pct}${NB}%</em></div><div class="bar"><i style="width:${pct}%"></i></div></div>`:"";
+  const st=CL.guest||sel>me?"":CL.pending.includes(sel)?`<small class="lvst">Ждёт, заберите вверху</small>`:`<small class="lvst ok">${I.tick}Получена</small>`;
+  const rwBlock=rw?`<b data-f="Бонус level-up">${usd(rw)}</b>${st}`:`<b data-f="Особая награда (заявка)">Персональная</b><small class="lvst">Подберёт поддержка</small>`;
   return `<section class="clubtop"><h2 class="sh">Уровни</h2><p class="shsub">Сумма ставок в долларах за всё время. Уровень не падает</p>${track}</section>
-  <section class="clgive"><div class="clgive-h"><h3>Что даёт ${LEVELS[sel]}</h3>${right}</div><div class="cltiles">${tiles}</div></section>`};
+  <section class="panel lvp v3"><div class="lvp-l"><span class="eyebrow">Награда за ${LEVELS[sel]}</span>${rwBlock}</div>
+    <div class="lvp-r"><h3>Что даёт ${LEVELS[sel]}</h3>${prog}${perks(sel)}</div></section>`};
 
 /* ── Бонусы следующих уровней (решение 23–24.11) ── */
 const clubNext=()=>{const me=ME.level;if(CL.guest)return"";const lo=b=>Math.min(...b.lvl.map(([a])=>a).filter(a=>a>me));
@@ -2672,7 +2570,7 @@ function claimMode(md){CL.mode=md;const list=md==="crypto"?CRYPTO:FIAT;if(!list.
 function claimPick(c){CL.cur=c;const d=document.querySelector("#dlg .clcur");if(!d)return;d.innerHTML=clist(window.__cl);claimLabel()}
 function claimLabel(){const b=document.getElementById("clgo");if(b)b.textContent="Забрать "+cfmt(rwd(window.__cl),CL.cur)}
 function claimDo(l){const amt=cfmt(rwd(l),CL.cur);CL.pending=CL.pending.filter(x=>x!==l);closeDlg();draw();
-  document.querySelector("#frame .clcp .btn")?.focus({preventScroll:true});
+  document.querySelector("#frame .tb-act .btn")?.focus({preventScroll:true});
   showToast(`Награда за ${LEVELS[l]} зачислена: ${amt}`)}
 
 /* ── Состояния: подключение к меню «Клуб» ── */
