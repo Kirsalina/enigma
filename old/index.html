@@ -1801,12 +1801,12 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .lvp.v3 .lvp-r h3{margin-bottom:8px}
 .f390 .lvp.v3 .lvp-l{flex-direction:column;align-items:flex-start}
 </style>
-</head>
+<style>body.nochat .shell,body.nochat .cash{grid-template-columns:minmax(0,1fr)!important}body.nochat aside.chat{display:none!important}</style></head>
 <body>
 <div class="tool">
   <span class="scr" data-g="b"><button id="scrBtnb" onclick="openScr('b')"><b>Бонусы</b><span id="scrNameb">1. Отыгрывается + следующие</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button></span>
   <span class="scr" data-g="c"><button id="scrBtnc" onclick="openScr('c')"><b>Клуб</b><span id="scrNamec">Выбрать экран</span><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6l4 4 4-4"/></svg></button></span>
-  <span><b>Ширина</b><span class="seg" id="w"><button data-v="1440" class="on">ПК</button><button data-v="820">iPad</button><button data-v="390">Телефон</button><button data-v="1920" hidden>1920</button><button data-v="2560" hidden>2560</button></span></span>
+  <span><b>Ширина</b><span class="seg" id="w"><button data-v="1440" class="on">ПК 1440</button><button data-v="820">iPad</button><button data-v="390">Телефон</button><button data-v="1920">1920</button><button data-v="2560">2560 / 4K</button></span></span><span id="chatbox2"><b>Чат</b><span class="seg" id="chat2"><button data-v="on" class="on">Открыт</button><button data-v="off">Закрыт</button></span></span>
   <span id="curbox" hidden><b>Валюта примера</b><span class="seg" id="cur"><button data-v="USD" class="on">USD</button><button data-v="RUB">RUB</button><button data-v="BTC">BTC</button><button data-v="USDT" hidden>USDT</button></span></span>
   <span hidden><b>Поля админки</b><span class="seg" id="annot"><button data-v="off" class="on">Скрыть</button><button data-v="on">Показать</button></span></span>
 </div>
@@ -2580,5 +2580,8 @@ for(const k in CLS){const c=CLS[k];S[k]={lvl:c.lvl,st:{act:null,queue:[],wel:WD}
 function openScr(g){const b=document.body;const same=b.classList.contains("scr-open")&&b.dataset.g===g;b.dataset.g=g;b.classList.toggle("scr-open",!same);const r=document.getElementById("scrBtn"+g).getBoundingClientRect(),st=document.getElementById("states");st.style.left=r.left+"px"}
 
 </script>
-</body>
+<script>
+document.getElementById("chat2").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#chat2 button").forEach(x=>x.classList.toggle("on",x===b));document.body.classList.toggle("nochat",b.dataset.v==="off")};
+setTimeout(()=>{const b=document.querySelector('#w button[data-v="1920"]');b&&b.click()},0);
+</script></body>
 </html>
