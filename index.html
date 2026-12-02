@@ -2408,6 +2408,56 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .lb #frame .nb-q.cut .nx{display:grid}
 .lb #frame .nb-q.cut .nx:nth-of-type(n+5){display:none!important}
 .lb #frame .nb-q.cut .nx:nth-of-type(n+4){display:none!important}.lb #frame .nb-q.cut .nx:nth-of-type(-n+3){display:grid!important}
+/* ══ Окно «Забрать» с выбором валюты (02.12, claim.js). Одно на весь сайт: бонусы, Клуб ══ */
+.clm2 .thc .art,.clm2 .thc img{width:64px;height:64px}
+.clm2 .thc{grid-template-columns:64px minmax(0,1fr)}
+.clm2 .thc .am b{font-size:24px;line-height:30px;color:var(--title)}
+.clm2 .scroll{overflow:hidden!important}
+.cl2{display:flex;flex-direction:column;gap:12px;padding:16px!important;min-height:0;flex:0 1 auto}
+.cl2 .lbl{display:block;font-size:11px;line-height:16px;font-weight:500;color:var(--muted);margin:0 0 -4px}
+.cl2seg{display:grid!important;grid-template-columns:1fr 1fr;border-radius:999px;flex:none}
+.cl2seg>span{justify-content:center;height:36px;border-radius:999px;cursor:pointer;font-size:13px}
+.f390 .cl2seg>span,.f820 .cl2seg>span{height:40px}
+.cl2q{flex:none;display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(150,144,171,.32);background:rgba(233,233,237,.04);color:var(--muted)}
+.cl2q:focus-within{box-shadow:inset 0 0 0 1px var(--selected)}
+.cl2q svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6}
+.cl2q input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;color:var(--title);font:inherit;font-size:14px;font-weight:500}
+.cl2q input::placeholder{color:var(--muted)}
+.cl2q input::-webkit-search-cancel-button{filter:invert(.6)}
+/* Список: строки, прокрутка внутри; у длинного списка высота постоянная (5,5 строки), окно не прыгает при поиске и смене вкладки */
+.cl2l{display:flex;flex-direction:column;gap:4px;overflow:auto;min-height:0;margin:0 -6px;padding:0 6px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(150,144,171,.3) transparent}
+.many .cl2l{height:306px;flex:0 1 306px;min-height:120px}
+.f390 .many .cl2l,.f820 .many .cl2l{height:324px;flex-basis:324px}
+.clr{flex:none;display:grid;grid-template-columns:28px minmax(0,1fr) auto 20px;align-items:center;gap:12px;height:52px;padding:0 12px;border:0;border-radius:12px;background:none;box-shadow:inset 0 0 0 1px transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.f390 .clr,.f820 .clr{height:56px}
+.clr:hover{background:#221F2B}
+.clr.on{background:rgba(163,132,217,.08);box-shadow:inset 0 0 0 1px rgba(163,132,217,.45)}
+.clr:focus-visible{outline:2px solid var(--selected);outline-offset:-2px}
+.clr .coin{width:28px;height:28px;font-size:13px}
+.clr .n{min-width:0;display:grid}
+.clr .n b{font-size:14px;line-height:18px;font-weight:600;color:var(--title)}
+.clr .n span{font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clr em{font-style:normal;font-size:14px;line-height:20px;font-weight:600;color:var(--text);white-space:nowrap;font-variant-numeric:tabular-nums}
+.clr.on em{color:var(--title)}
+.clr .rd{width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(150,144,171,.45);position:relative}
+.clr.on .rd{box-shadow:inset 0 0 0 1.5px var(--selected)}
+.clr.on .rd::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--selected)}
+.clnone{margin:0;padding:24px 0;text-align:center;font-size:14px;color:var(--muted)}
+.clerr{grid-column:1/-1;margin:0 0 4px;font-size:13px;line-height:20px;color:var(--red,#F28D92)}
+/* «Мои бонусы»: бонус ждёт, когда его заберут — та же карточка, что активный и гость */
+#frame .nb-pend .nb-btns{grid-template-columns:auto minmax(0,1fr)!important}
+#dlg .clr .n{justify-items:start;text-align:left}
+#dlg .cl2seg{display:grid!important;grid-template-columns:1fr 1fr;width:100%;justify-self:stretch;margin:0}
+#dlg .cl2seg>span{display:flex!important;justify-content:center;height:36px;padding:0 12px}
+.f390 #dlg .cl2seg>span,.f820 #dlg .cl2seg>span{height:40px}
+#dlg .clr{justify-items:stretch}#dlg .clr em{justify-self:end}
+/* Регистрация: «После регистрации» — только показ бонуса, без выбора (02.12, как в reg-bonus-v01) */
+.rs-wait{padding:4px 16px!important;margin:8px 0 20px;display:grid}
+.rs-wait .rs-ic{width:40px;height:40px;object-fit:contain;position:static!important;transform:none!important;filter:none!important}
+.rs-wr{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;min-height:60px}
+.rs-wr+.rs-wr{border-top:1px solid var(--div)}
+.rs-wr b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--title)}
+.rs-wr small{display:block;font-size:13px;line-height:18px;color:var(--text);font-weight:500}
 </style>
 </head>
 <body>
@@ -2446,16 +2496,25 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
     <button data-s="cashnone" data-g="b">21. Нет бонусов в валюте</button>
     <button data-s="cashout" data-g="b">22. Вывод при активном бонусе</button>
     <small data-g="b">Регистрация</small>
-    <button data-s="reg" data-g="b">23. Выбор бонуса</button>
+    <button data-s="reg" data-g="b">23. Форма: бонус только показан</button>
+    <small data-g="b">Получить: выбор валюты</small>
+    <button data-s="regwait" data-g="b">24. После регистрации: бонус в «Мои бонусы»</button>
+    <button data-s="regclaim" data-g="b">25. Получить: выбор валюты</button>
+    <button data-s="clmwallet" data-g="b">26. Игрок с кошельками RUB и USDT</button>
+    <button data-s="clmsearch" data-g="b">27. Поиск валюты</button>
+    <button data-s="clmnone" data-g="b">28. Поиск: ничего не нашлось</button>
+    <button data-s="clmfew" data-g="b">29. Бонус только в 3 валютах</button>
+    <button data-s="clmerr" data-g="b">30. Не получилось зачислить</button>
+    <button data-s="regclaimed" data-g="b">31. Зачислено</button>
     <small data-g="b">История и уведомления</small>
-    <button data-s="hist" data-g="b">24. История</button>
-    <button data-s="histempty" data-g="b">25. История пустая</button>
+    <button data-s="hist" data-g="b">32. История</button>
+    <button data-s="histempty" data-g="b">33. История пустая</button>
     <small data-g="b">Система</small>
-    <button data-s="core" data-g="b">26. Ядро бонуса</button>
+    <button data-s="core" data-g="b">34. Ядро бонуса</button>
     <small data-g="b">Условие по уровню</small>
-    <button data-s="lvsilver" data-g="b">27. Silver: видит только доступные ему</button>
-    <button data-s="lvplat" data-g="b">28. Platinum: «от Silver до Gold» и «Только Gold» пропали</button>
-    <button data-s="lvplatact" data-g="b">29. Platinum: бонус прошлого уровня отыгрывается дальше</button>
+    <button data-s="lvsilver" data-g="b">35. Silver: видит только доступные ему</button>
+    <button data-s="lvplat" data-g="b">36. Platinum: «от Silver до Gold» и «Только Gold» пропали</button>
+    <button data-s="lvplatact" data-g="b">37. Platinum: бонус прошлого уровня отыгрывается дальше</button>
     <small data-g="c">Клуб</small>
     <button data-s="clubguest" data-g="c">1. Гость</button>
     <button data-s="club0" data-g="c">2. Без ранга</button>
@@ -2902,10 +2961,10 @@ const regOpts=()=>`<div class="tiles" id="ropts">${tile("none","setReg",REG)}${t
 const reg=()=>`${header({guest:1,navOn:""})}
   <div class="reg"><div><span class="segm"><span class="on">Регистрация</span><span>Вход</span></span>
     <h1>Минута,<br>и вы в игре</h1>
-    <div class="fld"><label>Почта или телефон</label><div>you@example.com</div><label>Пароль</label><div>Не меньше 8 символов</div><label>Валюта аккаунта</label><div class="v">${CUR}</div><label>Промокод, если есть</label></div><div class="fld-pc">${promoBox("reg")}</div>
-    <span class="lbl">Бонус</span>${regOpts()}
+    <div class="fld"><label>Почта или телефон</label><div>you@example.com</div><label>Пароль</label><div>Не меньше 8 символов</div><label>Промокод, если есть</label></div><div class="fld-pc">${promoBox("reg")}</div>
+    <span class="lbl">После регистрации</span><div class="panel rs-wait"><div class="rs-wr"><img class="rs-ic" src="${ASSET.gift}" alt=""><div><b>${mh(B.reg.val,"+")}</b><small class="nm">${B.reg.name}</small></div></div></div>
     <div class="check"><i></i><span>Мне есть 18 лет, я принимаю <a>Условия использования сайта</a> и <a>политику конфиденциальности</a></span></div>
-    <button class="btn p full lg glow" onclick="go('regdone',null,true);draw()">Создать аккаунт</button></div>
+    <button class="btn p full lg glow" onclick="go('regwait',null,true)">Создать аккаунт</button></div>
     <div class="reg-art"><img class="art" src="${ASSET.gift}" alt=""></div>
   </div>${dlgBg}`;
 
@@ -3172,7 +3231,7 @@ function nbPage(o={},cols){const fw=+document.getElementById("frame").dataset.w,
   const rg=B.reg, guestC=`<section class="panel nb-act nb-guest2"><div class="nb-ah"><div class="nb-art">${art(rg)}</div><div class="nb-ai"><div class="tb-amt" data-fit>${mh(rg.val,"+")}</div><div class="tb-name">${rg.name}</div><div class="nb-pr">Без депозита</div></div></div>
     <div class="nb-btns">${ibtn("reg","guest","")}<button class="btn p" onclick="go('reg','reg')">Зарегистрироваться</button></div></section>`;
   const me=o.guest?`<div class="nb-me">${hd("Бонус за регистрацию")}<div class="nb-st">${guestC}</div></div>`
-    :`<div class="nb-me">${hd("Мои бонусы")}<div class="nb-st">${act||emptyC}<div class="nb-promo panel"><span class="eyebrow pe">Промокод</span>${promoBox("page")}</div>${qz}</div></div>`;
+    :`<div class="nb-me">${hd("Мои бонусы")}<div class="nb-st">${act||(ST.pend&&ST.pend.length?pendCard():emptyC)}<div class="nb-promo panel"><span class="eyebrow pe">Промокод</span>${promoBox("page")}</div>${qz}</div></div>`;
   CUR=curNow();
   const n=rc*2, cut=cards.length>n+1&&!NBC;
   /* нет бонусов в валюте: карточка размером с купон в сетке (аудит №12) */
@@ -3281,20 +3340,14 @@ clubPage=()=>site(`${clubHero()}${clubLevels()}${clubNext()}${clubHow()}`,{tab:"
 /* ── Забрать: выпадашка с выбором валюты (карточки валют как в кассе) ── */
 const ccard=(c,usdAmt)=>`<button class="curc2 ${c===CL.cur?"on":""}" data-c="${c}" onclick="claimPick('${c}')"><div class="h">${coin(c)}<div><b>${c}</b>${COIN[c][2]?`<span>${COIN[c][2]}</span>`:""}</div>${c===CL.cur?`<span class="ck">${I.tick}</span>`:""}</div><span class="l">Получите</span><em>${cfmt(usdAmt,c)}</em></button>`;
 const clist=l=>(CL.mode==="crypto"?CRYPTO:FIAT).map(c=>ccard(c,rwd(l))).join("");
-function claimOpen(l){window.__cl=l;
-  showDlg(`<div class="dlg clm" role="dialog" aria-modal="true" aria-label="Забрать награду"><div class="scroll">
-    <div class="dcard thc">${lvImg(l,64,"art")}<div class="tx"><h3>Награда за ${LEVELS[l]}</h3><div class="am"><b data-fit>${usd(rwd(l))}</b><span>Без отыгрыша</span></div></div></div>
-    <div class="dcard clb"><span class="lbl">Валюта зачисления</span>
-      <span class="segm cseg"><span class="${CL.mode==="crypto"?"on":""}" onclick="claimMode('crypto')">${ARR.btc}Криптовалюта</span><span class="${CL.mode==="fiat"?"on":""}" onclick="claimMode('fiat')">${ARR.card}Фиат</span></span>
-      <div class="clcur">${clist(l)}</div></div></div>
-    <div class="dlg-ft"><button class="btn s" onclick="closeDlg()">Закрыть</button><button class="btn p" id="clgo" onclick="claimDo(${l})">Забрать ${cfmt(rwd(l),CL.cur)}</button></div></div>`,"#clgo");
-}
+function claimOpen(l){window.__cl=l; /* 02.12: общее окно «Забрать» (claim.js) */
+  claimSheet({art:lvImg(l,64,"art"),title:"Награда за "+LEVELS[l],sub:"Без отыгрыша",usd:rwd(l),wallets:["USD"],pick:"USD",verb:"Забрать",done:(c,a)=>claimDo(l,a)})}
 function claimMode(md){CL.mode=md;const list=md==="crypto"?CRYPTO:FIAT;if(!list.includes(CL.cur))CL.cur=md==="crypto"?"USDT":"USD";
   const d=document.querySelector("#dlg .clm");if(!d)return;d.querySelectorAll(".cseg>span").forEach((e,i)=>e.classList.toggle("on",(i===0)===(md==="crypto")));
   d.querySelector(".clcur").innerHTML=clist(window.__cl);claimLabel()}
 function claimPick(c){CL.cur=c;const d=document.querySelector("#dlg .clcur");if(!d)return;d.innerHTML=clist(window.__cl);claimLabel()}
 function claimLabel(){const b=document.getElementById("clgo");if(b)b.textContent="Забрать "+cfmt(rwd(window.__cl),CL.cur)}
-function claimDo(l){const amt=cfmt(rwd(l),CL.cur);CL.pending=CL.pending.filter(x=>x!==l);closeDlg();draw();
+function claimDo(l,a){const amt=(a||cfmt(rwd(l),CL.cur)).replace(/&nbsp;/g,NB);CL.pending=CL.pending.filter(x=>x!==l);closeDlg();draw();
   document.querySelector("#frame .clcp .btn")?.focus({preventScroll:true});
   showToast(`Награда за ${LEVELS[l]} зачислена: ${amt}`)}
 
@@ -3303,6 +3356,85 @@ for(const k in CLS){const c=CLS[k];S[k]={lvl:c.lvl,st:{act:null,queue:[],wel:WD}
   r:()=>clubPage(),pre:()=>{CL={...CL,total:c.total,pending:[...(c.pending||[])],obs:!!c.obs,guest:!!c.guest,cur:"USD",mode:"fiat"};CSEL=Math.max(1,c.lvl)},
   after:c.open?()=>claimOpen(c.open):undefined}}
 function openScr(g){const b=document.body;const same=b.classList.contains("scr-open")&&b.dataset.g===g;b.dataset.g=g;b.classList.toggle("scr-open",!same);const r=document.getElementById("scrBtn"+g).getBoundingClientRect(),st=document.getElementById("states");st.style.left=r.left+"px"}
+
+/* ══ Окно «Забрать» с выбором валюты (02.12) ══════════════════════════════════
+   Один компонент на весь сайт. Открывается всегда, когда игрок получает деньги без депозита,
+   то есть валюта ещё не выбрана в кассе: бонус за регистрацию, бонус от поддержки (персональный),
+   бонус по промокоду без депозита, награда за уровень Клуба. Бонусы к депозиту его не используют:
+   их валюта = валюта депозита в кассе.
+   Вход: claimSheet(cfg). cfg = {art, title, sub, usd | amounts{КОД:сумма}, only[коды], wallets[коды], pick, err, q, done(код, сумма)}
+   - only: валюты, для которых бонус заведён в админке (строки валют бонуса). Нет поля: все включённые валюты.
+   - amounts: сумма из строки валюты бонуса (без конвертации). Для Клуба: пересчёт из USD (usd).
+   - wallets: кошельки игрока, стоят первыми. pick: что выбрано при открытии (кошелёк, иначе по стране).
+   Валюта зачисления становится кошельком игрока: регистрации больше не нужна «Валюта аккаунта». */
+const CC=[ /* код, название, знак, цвет, курс к USD (для макета), знаков после запятой, крипта. Порядок = порядок в админке, популярные сверху */
+ ["USDT","Tether","₮","#26A17B",1,2,1],["BTC","Bitcoin","₿","#F7931A",1/95000,8,1],["ETH","Ethereum","Ξ","#627EEA",1/3400,6,1],
+ ["USDC","USD Coin","$","#2775CA",1,2,1],["SOL","Solana","≡","#14B88A",1/235,4,1],["TRX","Tron","T","#EF0027",4,2,1],
+ ["LTC","Litecoin","Ł","#345D9D",1/85,6,1],["TON","Toncoin","◆","#0098EA",1/5.2,4,1],["BNB","BNB","B","#C99A1E",1/640,6,1],
+ ["XRP","Ripple","✕","#23292F",1/2.3,2,1],["DOGE","Dogecoin","Ð","#B09530",1/0.32,2,1],["ADA","Cardano","₳","#0033AD",1/0.75,2,1],
+ ["USD","Доллар","$","#3A2C5C",1,2,0],["EUR","Евро","€","#3A2C5C",0.92,2,0],["RUB","Рубль","₽","#3A2C5C",100,2,0],
+ ["KZT","Тенге","₸","#3A2C5C",510,0,0],["UAH","Гривна","₴","#3A2C5C",41.5,2,0],["UZS","Сум","S","#3A2C5C",12800,0,0],
+ ["TRY","Турецкая лира","₺","#3A2C5C",34,2,0],["BRL","Бразильский реал","R","#3A2C5C",5.8,2,0],["INR","Индийская рупия","₹","#3A2C5C",84,2,0],
+ ["PLN","Злотый","zł","#3A2C5C",4,2,0],["GBP","Фунт","£","#3A2C5C",0.79,2,0],["AZN","Манат","₼","#3A2C5C",1.7,2,0]];
+const CCX=Object.fromEntries(CC.map(r=>[r[0],r]));
+/* Сумма для показа: как пришла из строки валюты бонуса. В макете круглим пересчёт до 2 значащих цифр, как завёл бы человек */
+function clmNum(usd,c){const r=CCX[c];let v=usd*r[4];if(v>0){const p=Math.pow(10,Math.floor(Math.log10(v))-1);v=Math.round(v/p)*p}
+  let s=v.toFixed(r[5]);if(r[5])s=s.replace(/0+$/,"").replace(/\.$/,"");let [a,b]=s.split(".");a=a.replace(/\B(?=(\d{3})+(?!\d))/g,NB);
+  if(r[5]===2&&b)b=b.padEnd(2,"0");const n=b?a+","+b:a;return c==="USD"?"$"+n:c==="EUR"?n+NB+"€":c==="RUB"?n+NB+"₽":n+NB+c}
+const clmCoin=c=>`<i class="coin" style="--c:${CCX[c][3]}">${CCX[c][2]}</i>`;
+let CLM={cfg:null,mode:"crypto",cur:"USDT",q:""};
+function clmAmt(c){const f=CLM.cfg;return f.amounts&&f.amounts[c]!=null?f.amounts[c]:clmNum(f.usd,c)}
+function clmList(){const f=CLM.cfg,all=(f.only||CC.map(r=>r[0])),w=(f.wallets||[]).filter(c=>all.includes(c));
+  const ord=[...w,...all.filter(c=>!w.includes(c))],q=CLM.q.trim().toLowerCase();
+  return q?ord.filter(c=>c.toLowerCase().includes(q)||CCX[c][1].toLowerCase().includes(q)):ord.filter(c=>!!CCX[c][6]===(CLM.mode==="crypto"))}
+function clmRows(){const l=clmList();
+  return l.length?l.map(c=>`<button type="button" role="radio" aria-checked="${c===CLM.cur}" class="clr ${c===CLM.cur?"on":""}" onclick="clmPick('${c}')">${clmCoin(c)}<span class="n"><b>${c}</b><span>${CCX[c][1]}</span></span><em>${clmAmt(c)}</em><span class="rd" aria-hidden="true"></span></button>`).join("")
+    :`<p class="clnone">Нет такой валюты</p>`}
+function claimSheet(cfg){
+  const all=cfg.only||CC.map(r=>r[0]), hasC=all.some(c=>CCX[c][6]), hasF=all.some(c=>!CCX[c][6]);
+  const pick=[cfg.pick,...(cfg.wallets||[]),"USDT","USD"].find(c=>c&&all.includes(c))||all[0];
+  CLM={cfg,cur:pick,mode:CCX[pick][6]?"crypto":"fiat",q:cfg.q||""};
+  const both=hasC&&hasF, many=all.length>8;
+  showDlg(`<div class="dlg clm2 ${many?"many":"few"}" role="dialog" aria-modal="true" aria-label="Забрать: ${cfg.title}"><div class="scroll">
+    <div class="dcard thc">${cfg.art}<div class="tx"><h3>${cfg.title}</h3><div class="am"><b data-fit id="clmA">${clmAmt(pick)}</b>${cfg.sub?`<span>${cfg.sub}</span>`:""}</div></div></div>
+    <div class="dcard cl2"><span class="lbl">Валюта зачисления</span>
+      ${both?`<span class="segm cl2seg" role="tablist" aria-label="Тип валюты"><span role="tab" data-m="crypto" onclick="clmMode('crypto')">${ARR.btc}Криптовалюта</span><span role="tab" data-m="fiat" onclick="clmMode('fiat')">${ARR.card}Фиат</span></span>`:""}
+      ${many?`<label class="cl2q">${I.search||'<svg class="i" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5l3 3"/></svg>'}<input id="clmQ" type="search" placeholder="Поиск" autocomplete="off" spellcheck="false" value="${CLM.q}" oninput="clmSearch(this.value)" onkeydown="if(event.key==='Enter'){const r=document.querySelector('#dlg .clr');r&&r.click()}"></label>`:""}
+      <div class="cl2l" role="radiogroup" aria-label="Валюта зачисления">${clmRows()}</div></div></div>
+    <div class="dlg-ft">${cfg.err?`<p class="clerr" role="alert">Не получилось зачислить. Попробуйте ещё раз</p>`:""}<button class="btn s" onclick="closeDlg()">Закрыть</button><button class="btn p" id="clgo" onclick="clmGo()">${cfg.verb||"Получить"}</button></div></div>`,"#dlg .clr.on");
+  clmSeg(); const s=document.querySelector("#dlg .clr.on"); if(s) s.scrollIntoView({block:"nearest"}); fitAll();
+}
+function clmSeg(){document.querySelectorAll("#dlg .cl2seg>span").forEach(e=>{const on=!CLM.q&&e.dataset.m===CLM.mode;e.classList.toggle("on",on);e.setAttribute("aria-selected",on)})}
+function clmDraw(){const l=document.querySelector("#dlg .cl2l");if(l){l.innerHTML=clmRows();l.scrollTop=0}clmSeg();const a=document.getElementById("clmA");if(a){a.textContent=clmAmt(CLM.cur).replace(/&nbsp;/g,NB);fitAll()}}
+function clmMode(md){CLM.mode=md;CLM.q="";const q=document.getElementById("clmQ");if(q)q.value="";
+  /* выбор не теряется: при смене вкладки выбранной становится первая валюта вкладки, только если старая в ней не видна */
+  if(!!CCX[CLM.cur][6]!==(md==="crypto"))CLM.cur=clmList()[0]||CLM.cur;clmDraw()}
+function clmSearch(v){CLM.q=v;clmDraw()}
+function clmPick(c){CLM.cur=c;CLM.mode=CCX[c][6]?"crypto":"fiat";const l=document.querySelector("#dlg .cl2l"),t=l&&l.scrollTop;clmDraw();if(l)l.scrollTop=t;document.querySelector("#dlg .clr.on")?.focus({preventScroll:true})}
+function clmGo(){const f=CLM.cfg,c=CLM.cur,a=clmAmt(c);closeDlg();f.done&&f.done(c,a)}
+
+/* ── Бонус без депозита доступен, но ещё не получен (не новый статус: это доступный бонус, как купон): карточка на месте активного в «Мои бонусы» (то же семейство, что «Бонуса нет» и гость) ── */
+function pendCard(){const k=ST.pend[0],b=B[k];
+  return `<section class="panel nb-act nb-pend"><div class="nb-ah"><div class="nb-art">${art(b)}</div><div class="nb-ai"><div class="tb-amt" data-fit>${mh(b.val,"+")}</div><div class="tb-name">${b.name}</div><div class="nb-pr">${b.mult?"Вейджер ×"+b.mult:"Без отыгрыша"}</div></div></div>
+    <div class="nb-btns">${ibtn(k,"view","")}<button class="btn p" onclick="claimBonus('${k}')">Получить</button></div></section>`}
+/* Забрать бонус из «Мои бонусы». Деньги без депозита, поэтому спрашиваем валюту */
+function claimBonus(k,o={}){const b=B[k];
+  claimSheet({art:art(b),title:b.name,sub:b.mult?"Вейджер ×"+b.mult:"Без отыгрыша",usd:b.val,wallets:o.wallets||WALLETS||[],pick:o.pick||PC(),q:o.q,err:o.err,only:o.only,
+    done:(c,a)=>{ST.pend=(ST.pend||[]).filter(x=>x!==k);if(b.mult){if(ST.act)ST.queue.push(k);else ST.act=k}
+      if(CURS[c])FORCECUR=c;draw();document.querySelector("#frame .nb-act .btn")?.focus({preventScroll:true});
+      showToast(`${b.name}: зачислено ${a.replace(/&nbsp;/g,NB)}`)}})}
+
+/* ── Экраны: группа «Забрать и валюта» в меню «Бонусы» ── */
+Object.assign(S,{
+  regclaim:{lvl:0,st:{act:null,queue:[],wel:W0,pend:["reg"],zero:true},r:()=>page(),after:()=>claimBonus("reg")},
+  regwait:{lvl:0,st:{act:null,queue:[],wel:W0,pend:["reg"],zero:true},r:()=>page()},
+  clmsearch:{lvl:0,st:{act:null,queue:[],wel:W0,pend:["reg"],zero:true},r:()=>page(),after:()=>claimBonus("reg",{q:"us"})},
+  clmnone:{lvl:0,st:{act:null,queue:[],wel:W0,pend:["reg"],zero:true},r:()=>page(),after:()=>claimBonus("reg",{q:"abc"})},
+  clmfew:{lvl:0,st:{act:null,queue:[],wel:W0,pend:["reg"],zero:true},r:()=>page(),after:()=>claimBonus("reg",{only:["USDT","BTC","ETH"],pick:"USDT"})},
+  clmwallet:{st:{act:null,queue:[],wel:WD,pend:["reg"]},wallets:["RUB","USDT"],r:()=>page(),after:()=>claimBonus("reg",{wallets:["RUB","USDT"],pick:"RUB"})},
+  clmerr:{lvl:0,st:{act:null,queue:[],wel:W0,pend:["reg"],zero:true},r:()=>page(),after:()=>claimBonus("reg",{err:1})},
+  regclaimed:{lvl:0,cur:"USDT",st:{act:"reg",queue:[],wel:W0,zero:true},r:()=>page(),after:()=>showToast("Бонус за регистрацию: зачислено 50"+NB+"USDT",60000)}
+});
 
 </script>
 </body>
