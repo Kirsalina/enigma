@@ -2462,6 +2462,20 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 /* 02.12 аудит: монета в окне выбора валюты того же размера, что в кассе (24) */
 #dlg .clr{grid-template-columns:24px minmax(0,1fr) auto 20px}
 #dlg .clr .coin{width:24px;height:24px;font-size:12px}
+/* ══ 02.12 правки по фидбеку v2 ══ */
+/* Очередь целиком: «Закрыть» на всю ширину, как «Выйти» в профиле; список прокручивается внутри, кнопка всегда видна */
+#dlg .qdlg .dlg-ft{grid-template-columns:1fr}
+#dlg .qdlg{max-height:calc(100vh - 68px)}
+#dlg .qdlg .qall{overflow:auto;min-height:0;flex:0 1 auto}
+/* Нет бонусов в валюте: карточка размером с купон (одна ячейка сетки), содержимое столбиком по центру */
+#frame .nb-nonegrid .nb-none2{flex-direction:column;justify-content:center;text-align:center;min-height:280px;gap:12px;padding:24px 20px}
+#frame .nb-nonegrid .nb-none2 .art{width:96px;height:96px}
+#frame .nb-nonegrid .nb-none2 .btn{min-width:160px}
+/* Телефон: перфорация плитки на линии вырезов (вырезы на 80, корешок был 72) */
+.f390 .tile{grid-template-columns:80px minmax(0,1fr) auto}
+#frame .rmore{margin:4px 0 0}
+.f390 #frame .nb-nonegrid{grid-template-columns:1fr!important}.f390 #frame .nb-nonegrid .nb-none2{min-height:240px}
+#frame .nb-nonegrid{justify-items:stretch}
 </style>
 </head>
 <body>
@@ -2498,27 +2512,28 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
     <button data-s="cashpick" data-g="b">19. Пришёл по «Получить»</button>
     <button data-s="cashmin" data-g="b">20. Суммы не хватает на бонусы</button>
     <button data-s="cashnone" data-g="b">21. Нет бонусов в валюте</button>
-    <button data-s="cashout" data-g="b">22. Вывод при активном бонусе</button>
     <small data-g="b">Регистрация</small>
-    <button data-s="reg" data-g="b">23. Форма: выбор бонуса</button>
+    <button data-s="reg" data-g="b">22. Форма: выбор бонуса</button>
+    <button data-s="reg5" data-g="b">23. Форма: «Без бонуса» + 5 бонусов</button>
+    <button data-s="reg5all" data-g="b">24. Форма: 5 бонусов, раскрыто</button>
     <small data-g="b">Получить: выбор валюты</small>
-    <button data-s="regwait" data-g="b">24. После регистрации: бонус в «Мои бонусы»</button>
-    <button data-s="regclaim" data-g="b">25. Получить: выбор валюты</button>
-    <button data-s="clmwallet" data-g="b">26. Игрок с кошельками RUB и USDT</button>
-    <button data-s="clmsearch" data-g="b">27. Поиск валюты</button>
-    <button data-s="clmnone" data-g="b">28. Поиск: ничего не нашлось</button>
-    <button data-s="clmfew" data-g="b">29. Бонус только в 3 валютах</button>
-    <button data-s="clmerr" data-g="b">30. Не получилось зачислить</button>
-    <button data-s="regclaimed" data-g="b">31. Зачислено</button>
+    <button data-s="regwait" data-g="b">25. После регистрации: бонус в «Мои бонусы»</button>
+    <button data-s="regclaim" data-g="b">26. Получить: выбор валюты</button>
+    <button data-s="clmwallet" data-g="b">27. Игрок с кошельками RUB и USDT</button>
+    <button data-s="clmsearch" data-g="b">28. Поиск валюты</button>
+    <button data-s="clmnone" data-g="b">29. Поиск: ничего не нашлось</button>
+    <button data-s="clmfew" data-g="b">30. Бонус только в 3 валютах</button>
+    <button data-s="clmerr" data-g="b">31. Не получилось зачислить</button>
+    <button data-s="regclaimed" data-g="b">32. Зачислено</button>
     <small data-g="b">История и уведомления</small>
-    <button data-s="hist" data-g="b">32. История</button>
-    <button data-s="histempty" data-g="b">33. История пустая</button>
+    <button data-s="hist" data-g="b">33. История</button>
+    <button data-s="histempty" data-g="b">34. История пустая</button>
     <small data-g="b">Система</small>
-    <button data-s="core" data-g="b">34. Ядро бонуса</button>
+    <button data-s="core" data-g="b">35. Ядро бонуса</button>
     <small data-g="b">Условие по уровню</small>
-    <button data-s="lvsilver" data-g="b">35. Silver: видит только доступные ему</button>
-    <button data-s="lvplat" data-g="b">36. Platinum: «от Silver до Gold» и «Только Gold» пропали</button>
-    <button data-s="lvplatact" data-g="b">37. Platinum: бонус прошлого уровня отыгрывается дальше</button>
+    <button data-s="lvsilver" data-g="b">36. Silver: видит только доступные ему</button>
+    <button data-s="lvplat" data-g="b">37. Platinum: «от Silver до Gold» и «Только Gold» пропали</button>
+    <button data-s="lvplatact" data-g="b">38. Platinum: бонус прошлого уровня отыгрывается дальше</button>
     <small data-g="c">Клуб</small>
     <button data-s="clubguest" data-g="c">1. Гость</button>
     <button data-s="club0" data-g="c">2. Без ранга</button>
@@ -2587,6 +2602,11 @@ const B={
   mn:{name:"Бонус понедельника",type:"fix",val:20,min:20,mult:10,days:3,art:"trophy"},
   rl:{name:"Релоад по средам",type:"pct",val:20,cap:80,min:15,mult:12,days:5,art:"chest"},
   reg:{name:"Бонус за регистрацию",type:"fix",val:50,mult:2,days:0,art:"gift",trigger:"reg"},
+  /* 02.12: пример «Без бонуса» + 5 бонусов за регистрацию */
+  rnw:{name:"Бонус без вейджера",type:"fix",val:5,mult:0,days:0,art:"coins",trigger:"reg"},
+  rsl:{name:"Бонус на слоты",type:"fix",val:20,mult:25,days:7,art:"trophy",trigger:"reg"},
+  rcs:{name:"Бонус на live-казино",type:"fix",val:30,mult:20,days:7,art:"trophy",trigger:"reg"},
+  rlv:{name:"Фриспины за регистрацию",type:"fix",val:10,mult:30,days:7,art:"spins",trigger:"reg"},
   fs:{name:"Фриспины к депозиту",type:"fs",val:50,min:20,mult:30,days:3,art:"spins",future:1},
   pack:{name:"Пакет выходного дня",type:"pack",val:100,cap:200,fs:50,min:30,mult:20,days:7,art:"pack",future:1}
 };
@@ -2961,14 +2981,18 @@ let clubPage=()=>{const me=ME.level,sel=CSEL,[,from,rw]=CLV[sel-1],left=Math.max
   return site(`<section class="clubtop">${track}</section>${panel}${bon}`,{tab:"Клуб",faq:false})};
 let REG="none";
 const setReg=v=>{REG=v;const e=document.getElementById("ropts");if(e)e.outerHTML=regOpts();fitAll()};
-const regOpts=()=>`<div class="tiles" id="ropts">${tile("none","setReg",REG)}${tile("reg","setReg",REG)}</div>`;
+/* Бонусы за регистрацию: все активные шаблоны с триггером «Регистрация». 02.12: если их больше 2 — видны «Без бонуса» + 2,
+   остальные под «Показать ещё N» (тот же компонент, что везде). Выбранный всегда виден */
+let REGK=["reg"], REGALL=false;
+const regOpts=()=>{const vis=REGALL||REGK.length<=2?REGK:REGK.filter((k,i)=>i<2||k===REG),rest=REGK.length-vis.length;
+  return `<div class="tiles" id="ropts">${tile("none","setReg",REG)}${vis.map(k=>tile(k,"setReg",REG)).join("")}${rest>0?`<div class="more rmore"><button type="button" class="btn s more-b" onclick="REGALL=true;setReg(REG)">Показать ещё ${rest}</button></div>`:""}</div>`};
 const reg=()=>`${header({guest:1,navOn:""})}
   <div class="reg"><div><span class="segm"><span class="on">Регистрация</span><span>Вход</span></span>
     <h1>Минута,<br>и вы в игре</h1>
     <div class="fld"><label>Почта или телефон</label><div>you@example.com</div><label>Пароль</label><div>Не меньше 8 символов</div><label>Промокод, если есть</label></div><div class="fld-pc">${promoBox("reg")}</div>
     <span class="lbl">Бонус</span>${regOpts()}
     <div class="check"><i></i><span>Мне есть 18 лет, я принимаю <a>Условия использования сайта</a> и <a>политику конфиденциальности</a></span></div>
-    <button class="btn p full lg glow" onclick="go(REG==='reg'?'regwait':'noact',null,true)">Создать аккаунт</button></div>
+    <button class="btn p full lg glow" onclick="const r=REG;go(r!=='none'?'regwait':'noact',null,true);if(r!=='none'){ST.pend=[r];draw()}">Создать аккаунт</button></div>
     <div class="reg-art"><img class="art" src="${ASSET.gift}" alt=""></div>
   </div>${dlgBg}`;
 
@@ -3034,7 +3058,7 @@ function openCancel(k){
   const kv=(l,v,c="")=>`<div class="kv"><span>${l}</span><b class="${c}">${v}</b></div>`;
   showDlg(`<div class="dlg cancel" role="dialog" aria-modal="true" aria-label="Отменить бонус?">
     <div class="dcard"><h3 class="dtitle">Отменить бонус?</h3><div class="cxb">${art(B[k])||"<span></span>"}<div style="min-width:0"><div class="t" data-f="Название">${B[k].name}</div><div class="v" data-fit data-f="Сумма бонуса">${mh(a.amt)}</div></div></div>
-    </div><div class="cxr dcard">${kv("Бонусный баланс","−"+m(a.amt))}${a.done?kv("Отыграно",`${m(a.done)} из ${m(a.need)}`):""}${kv("Основной баланс не изменится",ST.zero?m(0):m(215),"g")}</div>
+    </div><div class="cxr dcard">${kv("Отыграно",`${m(a.done)} из ${m(a.need)}`)}</div>
     <div class="dlg-ft"><button class="btn s red" onclick="doCancel('${k}')">Отменить бонус</button><button class="btn p" onclick="closeDlg()">Оставить</button></div></div>`);
 }
 function doCancel(k){
@@ -3143,7 +3167,9 @@ const S={
   cashlow:{st:{act:null,queue:[],wel:WD},r:a=>cashier(a||{A:10,sel:"none",keepA:1})},
   cashnone:{st:{act:null,queue:[],wel:WD},r:a=>cashier(a||{empty:1})},
   cashcrypto:{st:{act:"w1",queue:[],wel:W1},r:a=>cashier(a||{crypto:1})},
-  reg:{st:{act:null,queue:[],wel:W0},r:a=>{REG=a==="reg"?"reg":"none";return reg()}},
+  reg:{st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg"];REGALL=false},r:a=>{REG=a==="reg"?"reg":"none";return reg()}},
+  reg5:{st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGALL=false},r:a=>{REG="none";return reg()}},
+  reg5all:{st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGALL=true},r:a=>{REG="none";return reg()}},
   hist:{st:{act:"w1",queue:["fri","ten"],wel:W1},r:()=>site(hist(),{tab:"История",faq:false})},
   histempty:{st:{act:null,queue:[],wel:W0},r:()=>site(hist(1),{tab:"История",faq:false})},
   ntf:{st:{act:"ten",queue:[],wel:WD},r:()=>page({ntf:1,unread:1})},
@@ -3239,7 +3265,7 @@ function nbPage(o={},cols){const fw=+document.getElementById("frame").dataset.w,
   CUR=curNow();
   const n=rc*2, cut=cards.length>n+1&&!NBC;
   /* нет бонусов в валюте: карточка размером с купон в сетке (аудит №12) */
-  const none=`<div class="nb-none2"><img class="art" src="${ASSET.empty}" alt=""><div><b>Для ${code(PF)} бонусов пока нет</b><p>Бонусы есть в других валютах</p></div><button class="btn s sm" onclick="PF='all';draw()">Показать все</button></div>`; /* 30.11 */
+  const none=`<div class="grid nb-grid nb-nonegrid"><div class="nb-none2"><img class="art" src="${ASSET.empty}" alt=""><div><b>Для ${code(PF)} бонусов пока нет</b><p>Бонусы есть в других валютах</p></div><button class="btn s sm" onclick="PF='all';draw()">Показать все</button></div></div>`; /* 02.12: карточка размером с купон, не на всю ширину */
   /* 30.11: «Как работает» — не купоны: одна панель-степпер, номер, картинка, глагол, пояснение */
   const howH=hd("Как работает бонус")+`<div class="panel nb-how2">${HOW.map(([a,t,d],i)=>`<div class="hw"><div class="hw-a"><img class="art" src="${ASSET[a]}" alt=""><span class="hw-n">${i+1}</span></div><div class="hw-t"><b>${t}</b><p>${d}</p></div></div>`).join("")}</div>`;
   const fi=([q,a])=>`<div class="fi"><button class="q" aria-expanded="false" onclick="this.setAttribute('aria-expanded',this.getAttribute('aria-expanded')!=='true')">${q}<i aria-hidden="true"></i></button><div class="a">${a}</div></div>`, FQ=FAQ(), half=Math.ceil(FQ.length/2);
