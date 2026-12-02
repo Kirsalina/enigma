@@ -2540,17 +2540,15 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame.f820 .rg-sup .tx{padding:8px 32px 32px}
 #frame.f390 .rg-sup h2{font-size:20px;line-height:28px}
 #frame.f390 .rg-sup .btn{width:100%;justify-content:center;height:44px}
-/* 02.12 (вечер, 8), D120: поле «Валюта бонуса» под плитками регистрации. Вид = поле формы (.rg .fld>div) */
-#frame .rg .lbl.rgcl{margin:16px 0 6px}
-#frame .rgcf{display:flex;align-items:center;gap:10px;width:100%;height:44px;border:0;border-radius:8px;padding:0 12px;font:inherit;font-size:14px;color:var(--title);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(150,144,171,.32);background:rgba(13,12,22,.55)}
-#frame .rgcf .coin{width:20px;height:20px;flex:none}
-#frame .rgcf .cd{font-weight:600}
-#frame .rgcf .nm{flex:1;min-width:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#frame .rgcf .ph{flex:1;color:var(--muted)}
-#frame .rgcf .i{width:16px;height:16px;flex:none;margin-left:auto;color:var(--muted);fill:none;stroke:currentColor;stroke-width:1.6}
-#frame .rgcf.off{cursor:default;opacity:.55}
-#frame .rgcf:focus-visible{outline:2px solid var(--selected);outline-offset:2px}
-@media (hover:hover){#frame .rgcf:not(.off):hover{box-shadow:inset 0 0 0 1px rgba(198,171,252,.55)}}
+/* 02.12 (вечер, 9), D121: выбор валюты на месте единицы суммы (плитка регистрации, купон награды Клуба) */
+.curpk{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 4px 0 3px;margin-left:2px;border:0;border-radius:999px;background:rgba(198,171,252,.12);color:var(--selected);font:inherit;font-size:12px;line-height:1;font-weight:600;letter-spacing:0;cursor:pointer;align-self:center;flex:none;white-space:nowrap}
+.curpk .coin{width:18px;height:18px;flex:none}
+.curpk .i{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+@media (hover:hover){.curpk:hover{background:rgba(198,171,252,.2)}}
+.curpk:focus-visible{outline:2px solid var(--selected);outline-offset:2px}
+.tile .v .curpk{margin-left:4px}
+.clcp .of b{display:inline-flex;align-items:center;gap:6px}
+.cnt{color:var(--muted);font-weight:500;margin-left:4px}
 /* 02.12: баланс — реальные и бонусные (окно из шапки и профиль) */
 #dlg .pf-bal{display:grid;justify-items:stretch}
 #dlg .pf-bal .eyebrow{margin-bottom:4px}
@@ -2603,8 +2601,8 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
     <button data-s="reg5" data-g="b">23. Форма: «Без бонуса» + 5 бонусов</button>
     <button data-s="reg5all" data-g="b">24. Окно «Все бонусы за регистрацию»</button>
     <small data-g="b">Регистрация: валюта бонуса</small>
-    <button data-s="regpick" data-g="b">25. Выбрали бонус, под ним «Валюта бонуса» USDT (по гео)</button>
-    <button data-s="regclaim" data-g="b">26. Нажали «Валюта бонуса»: окно получения, как в Клубе</button>
+    <button data-s="regpick" data-g="b">25. Выбрали бонус: валюта USDT у суммы (по гео)</button>
+    <button data-s="regclaim" data-g="b">26. Нажали на валюту у суммы: окно, как в Клубе</button>
     <button data-s="regcurset" data-g="b">27. Выбрали BTC: суммы на месте</button>
     <button data-s="clmsearch" data-g="b">28. Поиск валюты</button>
     <button data-s="clmnone" data-g="b">29. Поиск: ничего не нашлось</button>
@@ -2631,7 +2629,7 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
     <button data-s="club0" data-g="c">2. Без ранга</button>
     <button data-s="club" data-g="c">3. Игрок Silver, награды забраны</button>
     <button data-s="clubnew" data-g="c">4. Новый уровень: награда ждёт</button>
-    <button data-s="clubcur" data-g="c">5. Забрать: выбор валюты</button>
+    <button data-s="clubcur" data-g="c">5. Нажали на валюту награды: то же окно</button>
     <button data-s="clubmulti" data-g="c">6. Два уровня одной ставкой</button>
     <button data-s="clubobs" data-g="c">7. Obsidian: особая награда</button>
   </nav>
@@ -3076,34 +3074,32 @@ let clubPage=()=>{const me=ME.level,sel=CSEL,[,from,rw]=CLV[sel-1],left=Math.max
   return site(`<section class="clubtop">${track}</section>${panel}${bon}`,{tab:"Клуб",faq:false})};
 let REG="none", REGCUR=null;
 /* 02.12 (вечер, 4): регистрация. Бонусы в форме — те же плитки, что в кассе (tile, мини-купон), «Без бонуса» первой.
-   В форме не больше 3 плиток: «Без бонуса» + 2 бонуса (выбранный всегда среди них). Остальные — кнопка «Все бонусы · N»,
-   она открывает окно со всеми плитками (оболочка окна «Следующие · N»). Форма поэтому одной высоты при любом числе бонусов.
-   02.12 (вечер, 5): валюту бонуса игрок выбирает здесь же (D116). С вечера 8 — поле «Валюта бонуса» под плитками (D120, ниже).
+   В форме не больше 3 плиток: «Без бонуса» + 2 бонуса (выбранный всегда среди них). Остальные — кнопка «Все бонусы N»,
+   она открывает окно со всеми плитками (оболочка окна «Следующие N»). Форма поэтому одной высоты при любом числе бонусов.
+   02.12 (вечер, 5): валюту бонуса игрок выбирает здесь же (D116). С вечера 9 — выбор валюты внутри выбранной плитки, на месте единицы суммы (D121, ниже).
    «Без бонуса» валюту не спрашивает. «Создать аккаунт» с бонусом: аккаунт создан, бонус сразу зачислен в выбранной валюте */
 let REGK=["reg"], REGALL=false, REGONLY=null;
 const regVis=()=>REGK.length<=2?REGK:REGK.slice(0,2).includes(REG)||REG==="none"?REGK.slice(0,2):[REGK[0],REG];
-/* 02.12 (вечер, 8), D120: порядок как везде на сайте: сначала бонус, потом валюта.
-   Плитки выбираются одним нажатием. Под ними поле формы «Валюта бонуса» (тот же вид, что Email и Пароль): монета, код, стрелка.
-   Поле открывает общее окно получения (claimSheet, §11): сверху выбранный бонус, ниже валюты, кнопка «Выбрать».
-   Это то же окно, что «Забрать» в Клубе и «Получить» в «Мои бонусы»: один шаблон «бонус → валюта» на весь сайт.
-   С «Без бонуса» поле на месте, но неактивно («Сначала выберите бонус»), поэтому высота формы не меняется никогда */
+/* 02.12 (вечер, 9), D121: валюта — часть бонуса. У выбранной плитки код валюты рядом с суммой становится выбором валюты
+   (curPick, claim.js): монета, код, стрелка. Он открывает общее окно (claimSheet) с кнопкой «Выбрать». Тот же curPick стоит
+   в купоне награды Клуба. Плитка не меняет размер: выбор валюты занимает место единицы суммы, строка той же высоты */
 const regAll=()=>REGONLY||CC.map(r=>r[0]);
 const CHEV=`<svg class="i" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>`;
-const regCurBtn=()=>{const off=REG==="none";
-  return `<button type="button" id="rgcb" class="rgcf${off?" off":""}" ${off?'disabled aria-disabled="true"':`aria-haspopup="dialog" onclick="regSheet(REG)"`} aria-label="Валюта бонуса${off?"":": "+REGCUR}" data-f="Валюта бонуса: по гео, открывает окно получения (то же, что в Клубе)">${off?`<span class="ph">Сначала выберите бонус</span>`:`${coin(REGCUR)}<span class="cd">${REGCUR}</span><span class="nm">${(CCX[REGCUR]||[])[1]||""}</span>`}${CHEV}</button>`};
+const regTile=k=>{let h=tile(k,"setReg",REG);if(k==="none"||k!==REG)return h;
+  return h.replace(/(<span class="v"[^>]*>)([\s\S]*?)(<\/span><span class="t")/,(_,o,_i,c)=>`${o}<span class="n">+${num(B[k].val,REGCUR)}</span>${curPick(REGCUR,"regSheet(REG)")}${c}`)};
 const regOpts=()=>{const rest=REGK.length-regVis().length;
-  return `<div class="tiles" id="ropts">${tile("none","setReg",REG)}${regVis().map(k=>tile(k,"setReg",REG)).join("")}${rest>0?`<button type="button" class="btn s full rgall" onclick="openRegDlg()">Все бонусы за регистрацию · ${REGK.length}</button>`:""}</div>`};
-const setRegRaw=v=>{REG=v;FORCECUR=REGCUR;CUR=REGCUR;const e=document.getElementById("ropts");if(e)e.outerHTML=regOpts();const c=document.getElementById("rgcb");if(c)c.outerHTML=regCurBtn();fitAll()};
+  return `<div class="tiles" id="ropts">${regTile("none")}${regVis().map(regTile).join("")}${rest>0?`<button type="button" class="btn s full rgall" onclick="openRegDlg()">Все бонусы за регистрацию <span class="cnt">${REGK.length}</span></button>`:""}</div>`};
+const setRegRaw=v=>{REG=v;FORCECUR=REGCUR;CUR=REGCUR;const e=document.getElementById("ropts");if(e)e.outerHTML=regOpts();fitAll()};
 const setReg=v=>setRegRaw(v);
 function regSheet(k,o={}){const b=B[k==="none"?REGK[0]:k];
   claimSheet({art:art(b),title:b.name,sub:b.mult?"Вейджер ×"+b.mult:"Без отыгрыша",usd:b.val,pick:o.pick||REGCUR||"USDT",q:o.q,only:o.only||REGONLY,verb:"Выбрать",
-    done:c=>{REGCUR=c;setRegRaw(REG);document.getElementById("rgcb")?.focus?.({preventScroll:true})}})}
+    done:c=>{REGCUR=c;setRegRaw(REG);document.querySelector("#ropts .tw2.on .curpk")?.focus?.({preventScroll:true})}})}
 function regPick(k){closeDlg();setReg(k)}
 function regCreate(){const r=REG,c=REGCUR;
   if(r==="none"){go("noact",null,true);return}
   go("regclaimed",null,true);ST.act=r;FORCECUR=c;draw();showToast(`${B[r].name}: зачислено ${clmNum(B[r].val,c).replace(/&nbsp;/g,NB)}`,60000)}
 function openRegDlg(){
-  showDlg(`<div class="dlg prof qdlg rgdlg" role="dialog" aria-modal="true" aria-label="Бонусы за регистрацию"><div class="dcard qall"><span class="eyebrow">Бонусы за регистрацию · ${REGK.length}</span>
+  showDlg(`<div class="dlg prof qdlg rgdlg" role="dialog" aria-modal="true" aria-label="Бонусы за регистрацию"><div class="dcard qall"><span class="eyebrow">Бонусы за регистрацию <span class="cnt">${REGK.length}</span></span>
     <div class="tiles">${tile("none","regPick",REG)}${REGK.map(k=>tile(k,"regPick",REG)).join("")}</div></div>
     <div class="dlg-ft"><button class="btn s" onclick="closeDlg()">Закрыть</button></div></div>`,"#dlg .rgdlg input:checked");fitAll&&fitAll()}
 const EYE=`<svg class="i" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>`;
@@ -3113,7 +3109,7 @@ const reg=()=>`${header({guest:1,navOn:""})}
     <div class="rg-form"><span class="segm"><span class="on">Регистрация</span><span>Вход</span></span>
       <h1>Добро пожаловать<br>в Enigma</h1><p class="lead">Минута на регистрацию, и бонус ваш</p>
       <div class="fld"><label>Email или телефон</label><div>you@example.com</div><label>Пароль</label><div class="pwd">Минимум 8 символов${EYE}</div><label>Промокод</label></div>${promoBox("reg")}
-      <span class="lbl">Бонус за регистрацию</span>${regOpts()}<span class="lbl rgcl">Валюта бонуса</span>${regCurBtn()}
+      <span class="lbl">Бонус за регистрацию</span>${regOpts()}
       <div class="check"><i></i><span>Мне есть 18 лет, я принимаю <a>правила</a> и <a>политику конфиденциальности</a></span></div>
       <button class="btn p full lg glow" onclick="regCreate()">Создать аккаунт</button></div>
     <div class="rg-hero"><img class="rg-cat" src="${ASSET.cat}" alt=""><div class="rg-wel"><span class="eyebrow">Бонус за регистрацию</span><h2>Начните игру с бонусом</h2><p>Выберите его в форме слева. Зачислим сразу после регистрации</p></div></div>
@@ -3219,7 +3215,7 @@ function openSections(tab,guest){
 /* Меню профиля как на сайте + карточка активного бонуса (предложение Алины 19.11) */
 /* Промокод из меню профиля: выпадашка с тем же блоком промокода */
 function openQueueDlg(){const q=ST.queue||[];
-  showDlg(`<div class="dlg prof qdlg" role="dialog" aria-modal="true" aria-label="Следующие"><div class="dcard nb-q qall"><span class="eyebrow">Следующие · ${q.length}</span>${q.map(nxRow).join("")}</div>
+  showDlg(`<div class="dlg prof qdlg" role="dialog" aria-modal="true" aria-label="Следующие"><div class="dcard nb-q qall"><span class="eyebrow">Следующие <span class="cnt">${q.length}</span></span>${q.map(nxRow).join("")}</div>
     <div class="dlg-ft"><button class="btn s" onclick="closeDlg()">Закрыть</button></div></div>`);fitAll&&fitAll()}
 function openPromoDlg(){
   const ok=PROMO.st==="ok"||PROMO.st==="inst";
@@ -3447,12 +3443,13 @@ const thr=l=>l?CLV[l-1][1]:0, rwd=l=>CLV[l-1][2];
    4) Бонусы следующих уровней. 5) Как устроен Клуб. 6) Вопросы ══ */
 const clubCoupon=()=>{const me=ME.level,nx=me<9?me+1:0,pend=CL.pending[0];
   const cp=(chip,amt,sub,img,name,rows,act,cls="")=>`<div class="cw clcp ${cls}"><article class="bc">
-    <div class="bc-top"><span class="chip2 ${cls.includes("lock")?"":"lv"}">${chip}</span><div class="tx"><div class="of"><b><span class="n">${amt}</span></b>${sub?`<span>${sub}</span>`:""}</div></div><img class="art" src="${img}" alt=""></div>
+    <div class="bc-top"><span class="chip2 ${cls.includes("lock")?"":"lv"}">${chip}</span><div class="tx"><div class="of"><b>${amt.startsWith("<")?amt:`<span class="n">${amt}</span>`}</b>${sub?`<span>${sub}</span>`:""}</div></div><img class="art" src="${img}" alt=""></div>
     <div class="bc-bd"><div><div class="bc-name">${name}</div></div><div class="rows">${rows.map(([k,v])=>`<div class="row"><span>${k}</span><b>${v}</b></div>`).join("")}</div>
       <div class="bc-act one">${act}</div></div></article></div>`;
   if(CL.guest) return cp("Награда за уровень",usd(rwd(1)),"за Iron",CLUBI[LVK[0]],"Первый уровень",[["Порог",`от ${usd(thr(1))} ставок`],["Вейджер","Нет"]],`<button class="btn p sm full">Регистрация</button>`,"live");
   if(pend){const more=CL.pending.length>1?` 1 из ${CL.pending.length}`:"";
-    return cp(`Новый уровень${more}`,usd(rwd(pend)),`за ${LEVELS[pend]}`,CLUBI[LVK[pend-1]],`Награда за ${LEVELS[pend]}`,[["Вейджер","Нет"],["Валюта","Любая на выбор"]],`<button class="btn p sm full" onclick="claimOpen(${pend})">Забрать</button>`,"live")}
+    /* 02.12, D121: валюта — часть награды: тот же curPick, что в плитке регистрации. «Забрать» зачисляет сразу в выбранной валюте */
+    return cp(`Новый уровень${more}`,`<span class="n">+${num(rwd(pend),CL.cur)}</span>${curPick(CL.cur,`claimOpen(${pend})`)}`,`за ${LEVELS[pend]}`,CLUBI[LVK[pend-1]],`Награда за ${LEVELS[pend]}`,[["Вейджер","Нет"]],`<button class="btn p sm full" onclick="claimDo(${pend})">Забрать</button>`,"live")}
   if(CL.obs) return cp("Obsidian","Персональная","",CLUBI.obsidian,"Награда за Obsidian",[["Заявка","Создана"],["Ответ","В чате поддержки"]],`<button class="btn s sm full">Открыть чат</button>`,"live");
   if(nx&&rwd(nx)) return cp(`Следующая награда`,usd(rwd(nx)),`за ${LEVELS[nx]}`,CLUBI[LVK[nx-1]],`Награда за ${LEVELS[nx]}`,[["Вейджер","Нет"],["Осталось",`${usd(thr(nx)-CL.total)} ставок`]],`<span class="stp">Откроется на ${LEVELS[nx]}</span>`,"lock");
   return cp("Следующая награда","Персональная","",CLUBI.obsidian,"Награда за Obsidian",[["Осталось",`${usd(thr(9)-CL.total)} ставок`]],`<span class="stp">Откроется на Obsidian</span>`,"lock")};
@@ -3504,13 +3501,13 @@ clubPage=()=>site(`${clubHero()}${clubLevels()}${clubNext()}${clubHow()}`,{tab:"
 const ccard=(c,usdAmt)=>`<button class="curc2 ${c===CL.cur?"on":""}" data-c="${c}" onclick="claimPick('${c}')"><div class="h">${coin(c)}<div><b>${c}</b>${COIN[c][2]?`<span>${COIN[c][2]}</span>`:""}</div>${c===CL.cur?`<span class="ck">${I.tick}</span>`:""}</div><span class="l">Получите</span><em>${cfmt(usdAmt,c)}</em></button>`;
 const clist=l=>(CL.mode==="crypto"?CRYPTO:FIAT).map(c=>ccard(c,rwd(l))).join("");
 function claimOpen(l){window.__cl=l; /* 02.12: общее окно «Забрать» (claim.js) */
-  claimSheet({art:lvImg(l,64,"art"),title:"Награда за "+LEVELS[l],sub:"Без отыгрыша",usd:rwd(l),wallets:["USD"],pick:"USD",verb:"Забрать",done:(c,a)=>claimDo(l,a)})}
+  claimSheet({art:lvImg(l,64,"art"),title:"Награда за "+LEVELS[l],sub:"Без отыгрыша",usd:rwd(l),wallets:["USD"],pick:CL.cur,verb:"Выбрать",done:c=>{CL.cur=c;draw();document.querySelector("#frame .clcp .curpk")?.focus({preventScroll:true})}})}
 function claimMode(md){CL.mode=md;const list=md==="crypto"?CRYPTO:FIAT;if(!list.includes(CL.cur))CL.cur=md==="crypto"?"USDT":"USD";
   const d=document.querySelector("#dlg .clm");if(!d)return;d.querySelectorAll(".cseg>span").forEach((e,i)=>e.classList.toggle("on",(i===0)===(md==="crypto")));
   d.querySelector(".clcur").innerHTML=clist(window.__cl);claimLabel()}
 function claimPick(c){CL.cur=c;const d=document.querySelector("#dlg .clcur");if(!d)return;d.innerHTML=clist(window.__cl);claimLabel()}
 function claimLabel(){const b=document.getElementById("clgo");if(b)b.textContent="Забрать "+cfmt(rwd(window.__cl),CL.cur)}
-function claimDo(l,a){const amt=(a||cfmt(rwd(l),CL.cur)).replace(/&nbsp;/g,NB);CL.pending=CL.pending.filter(x=>x!==l);closeDlg();draw();
+function claimDo(l,a){const amt=(a||m(rwd(l),CL.cur)).replace(/&nbsp;/g,NB);CL.pending=CL.pending.filter(x=>x!==l);closeDlg();draw();
   document.querySelector("#frame .clcp .btn")?.focus({preventScroll:true});
   showToast(`Награда за ${LEVELS[l]} зачислена: ${amt}`)}
 
@@ -3559,6 +3556,9 @@ function clmList(){const f=CLM.cfg,all=(f.only||CC.map(r=>r[0])),w=(f.wallets||[
 function clmRows(){const l=clmList();
   return l.length?l.map(c=>`<button type="button" role="radio" aria-checked="${c===CLM.cur}" class="clr ${c===CLM.cur?"on":""}" onclick="clmPick('${c}')">${clmCoin(c)}<span class="n"><b>${c}</b><span>${COIN[c][2]||CCX[c][1]}</span></span><em>${clmAmt(c)}</em><span class="rd" aria-hidden="true"></span></button>`).join("")
     :`<p class="clnone">Нет такой валюты</p>`}
+/* 02.12, D121: выбор валюты бонуса — один компонент для плитки регистрации и купона награды Клуба.
+   Стоит на месте единицы суммы: монета, код, стрелка. Открывает claimSheet с кнопкой «Выбрать» */
+const curPick=(c,fn)=>`<button type="button" class="curpk" aria-haspopup="dialog" aria-label="Валюта: ${c}. Сменить" data-f="Валюта бонуса: открывает окно выбора" onclick="event.preventDefault();event.stopPropagation();${fn}">${coin(c)}<span>${c}</span>${CHEV}</button>`;
 function claimSheet(cfg){
   const all=cfg.only||CC.map(r=>r[0]), hasC=all.some(c=>CCX[c][6]), hasF=all.some(c=>!CCX[c][6]);
   const pick=[cfg.pick,...(cfg.wallets||[]),"USDT","USD"].find(c=>c&&all.includes(c))||all[0];
