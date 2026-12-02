@@ -2540,22 +2540,14 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame.f820 .rg-sup .tx{padding:8px 32px 32px}
 #frame.f390 .rg-sup h2{font-size:20px;line-height:28px}
 #frame.f390 .rg-sup .btn{width:100%;justify-content:center;height:44px}
-/* 02.12 (вечер, 6), D118: валюта внутри выбранной плитки регистрации. Чип = .fchip (фильтры уведомлений) + иконка монеты */
-#frame .tile.hascc{grid-template-rows:auto auto}
-#frame .tile.hascc>.stub{grid-row:1/3}
-#frame .tile.hascc>.bd{grid-column:2;grid-row:1;padding-bottom:6px}
-#frame .tile.hascc>.side{grid-column:3;grid-row:1}
-#frame .rgcc{grid-column:2/4;grid-row:2;display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 14px;cursor:default}
-#frame .rgcc .fchip{height:32px;padding:0 10px 0 6px;gap:6px;font-weight:500}
-#frame .rgcc .fchip.rgm{padding:0 12px;color:var(--muted)}
-#frame .rgcc .fchip .coin{width:18px;height:18px;flex:none}
-#frame .rgcc .fchip.rgm{height:32px;margin:0}
-#frame .rgcc .fchip:focus-visible{outline:2px solid var(--selected);outline-offset:2px}
-@media (hover:hover){#frame .rgcc .fchip:not(.on):hover{box-shadow:inset 0 0 0 1px rgba(198,171,252,.5)}}
-#frame.f390 .rgcc{gap:4px;padding:2px 12px 12px 16px}
-#frame.f390 .rgcc .fchip{height:28px;padding:0 8px 0 6px;font-size:12px;gap:4px}
-#frame.f390 .rgcc .fchip.rgm{padding:0 9px}
-#frame.f390 .rgcc .fchip .coin{width:16px;height:16px}
+/* 02.12 (вечер, 7), D119: валюта бонусов регистрации — одна, справа от подписи. Чип = .fchip + монета + стрелка */
+#frame .rglh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 8px}
+#frame .rglh .lbl{margin:0}
+#frame .rgcb{height:32px;padding:0 8px 0 6px;gap:6px;font-weight:500;color:var(--title)}
+#frame .rgcb .coin{width:18px;height:18px;flex:none}
+#frame .rgcb .i{width:14px;height:14px;color:var(--muted);fill:none;stroke:currentColor;stroke-width:1.6}
+#frame .rgcb:focus-visible{outline:2px solid var(--selected);outline-offset:2px}
+@media (hover:hover){#frame .rgcb:hover{box-shadow:inset 0 0 0 1px rgba(198,171,252,.5)}}
 /* 02.12: баланс — реальные и бонусные (окно из шапки и профиль) */
 #dlg .pf-bal{display:grid;justify-items:stretch}
 #dlg .pf-bal .eyebrow{margin-bottom:4px}
@@ -2608,30 +2600,29 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
     <button data-s="reg5" data-g="b">23. Форма: «Без бонуса» + 5 бонусов</button>
     <button data-s="reg5all" data-g="b">24. Окно «Все бонусы за регистрацию»</button>
     <small data-g="b">Регистрация: валюта бонуса</small>
-    <button data-s="regpick" data-g="b">25. Нажали на бонус: валюты в плитке (USDT по гео)</button>
-    <button data-s="regcurset" data-g="b">26. Выбрали BTC: сумма в BTC</button>
-    <button data-s="regclaim" data-g="b">27. «Ещё»: все валюты</button>
-    <button data-s="regmore" data-g="b">28. Валюта из «Ещё» (TRY) встала в ряд</button>
-    <button data-s="clmsearch" data-g="b">29. «Ещё»: поиск валюты</button>
-    <button data-s="clmnone" data-g="b">30. «Ещё»: ничего не нашлось</button>
-    <button data-s="clmfew" data-g="b">31. Бонус только в 3 валютах: без «Ещё»</button>
-    <button data-s="regclaimed" data-g="b">32. После «Создать аккаунт»: бонус зачислен</button>
+    <button data-s="regpick" data-g="b">25. Выбрали бонус: суммы в USDT (по гео)</button>
+    <button data-s="regcurset" data-g="b">26. Сменили валюту на BTC: меняются только суммы</button>
+    <button data-s="regclaim" data-g="b">27. Нажали на валюту: окно выбора</button>
+    <button data-s="clmsearch" data-g="b">28. Поиск валюты</button>
+    <button data-s="clmnone" data-g="b">29. Поиск: ничего не нашлось</button>
+    <button data-s="clmfew" data-g="b">30. Бонусы только в 3 валютах</button>
+    <button data-s="regclaimed" data-g="b">31. После «Создать аккаунт»: бонус зачислен</button>
     <small data-g="b">«Мои бонусы»: бонус без депозита</small>
-    <button data-s="regwait" data-g="b">33. Бонус ждёт «Получить»</button>
-    <button data-s="clmwallet" data-g="b">34. Игрок с кошельками RUB и USDT</button>
-    <button data-s="clmerr" data-g="b">35. Не получилось зачислить</button>
+    <button data-s="regwait" data-g="b">32. Бонус ждёт «Получить»</button>
+    <button data-s="clmwallet" data-g="b">33. Игрок с кошельками RUB и USDT</button>
+    <button data-s="clmerr" data-g="b">34. Не получилось зачислить</button>
     <small data-g="b">История и уведомления</small>
-    <button data-s="hist" data-g="b">36. История</button>
-    <button data-s="histempty" data-g="b">37. История пустая</button>
+    <button data-s="hist" data-g="b">35. История</button>
+    <button data-s="histempty" data-g="b">36. История пустая</button>
     <small data-g="b">Система</small>
-    <button data-s="core" data-g="b">38. Ядро бонуса</button>
+    <button data-s="core" data-g="b">37. Ядро бонуса</button>
     <small data-g="b">Условие по уровню</small>
-    <button data-s="lvsilver" data-g="b">39. Silver: видит только доступные ему</button>
-    <button data-s="lvplat" data-g="b">40. Platinum: «от Silver до Gold» и «Только Gold» пропали</button>
-    <button data-s="lvplatact" data-g="b">41. Platinum: бонус прошлого уровня отыгрывается дальше</button>
+    <button data-s="lvsilver" data-g="b">38. Silver: видит только доступные ему</button>
+    <button data-s="lvplat" data-g="b">39. Platinum: «от Silver до Gold» и «Только Gold» пропали</button>
+    <button data-s="lvplatact" data-g="b">40. Platinum: бонус прошлого уровня отыгрывается дальше</button>
     <small data-g="b">Баланс</small>
-    <button data-s="bal" data-g="b">42. Реальные и бонусные (нажали на баланс в шапке)</button>
-    <button data-s="balnone" data-g="b">43. Баланс без бонуса</button>
+    <button data-s="bal" data-g="b">41. Реальные и бонусные (нажали на баланс в шапке)</button>
+    <button data-s="balnone" data-g="b">42. Баланс без бонуса</button>
     <small data-g="c">Клуб</small>
     <button data-s="clubguest" data-g="c">1. Гость</button>
     <button data-s="club0" data-g="c">2. Без ранга</button>
@@ -3084,28 +3075,24 @@ let REG="none", REGCUR=null;
 /* 02.12 (вечер, 4): регистрация. Бонусы в форме — те же плитки, что в кассе (tile, мини-купон), «Без бонуса» первой.
    В форме не больше 3 плиток: «Без бонуса» + 2 бонуса (выбранный всегда среди них). Остальные — кнопка «Все бонусы · N»,
    она открывает окно со всеми плитками (оболочка окна «Следующие · N»). Форма поэтому одной высоты при любом числе бонусов.
-   02.12 (вечер, 5): валюту бонуса игрок выбирает здесь же (D116). С вечера 6 — чипами внутри выбранной плитки (D118, ниже).
+   02.12 (вечер, 5): валюту бонуса игрок выбирает здесь же (D116). С вечера 7 — один выбор валюты над плитками (D119, ниже).
    «Без бонуса» валюту не спрашивает. «Создать аккаунт» с бонусом: аккаунт создан, бонус сразу зачислен в выбранной валюте */
 let REGK=["reg"], REGALL=false, REGONLY=null;
-/* 02.12 (вечер, 6), D118: валюта живёт внутри выбранной плитки. Нажали на бонус: плитка выбрана сразу (окна нет),
-   под суммой ряд чипов валют (тот же чип, что фильтры уведомлений, с иконкой монеты). Сумма на плитке меняется сразу.
-   В ряду 3 валюты по гео (USDT, BTC, ETH), выбранная всегда в ряду. «Ещё» открывает общее окно валют (claimSheet, §11).
-   Если бонус есть только в 3 валютах, «Ещё» нет. «Без бонуса» чипов не показывает */
 const regVis=()=>REGK.length<=2?REGK:REGK.slice(0,2).includes(REG)||REG==="none"?REGK.slice(0,2):[REGK[0],REG];
-const REGTOP=["USDT","BTC","ETH"];
+/* 02.12 (вечер, 7), D119: одна валюта на все бонусы формы, как в кассе: сначала валюта, потом бонус.
+   Справа от подписи «Бонус за регистрацию» компактный выбор валюты (монета, код, стрелка), по гео уже выбран.
+   Нажатие открывает общее окно валют (claimSheet, §11). Меняются только суммы на плитках, высота формы не меняется никогда.
+   Плитка выбирается одним нажатием, без окон и без раскрытия */
 const regAll=()=>REGONLY||CC.map(r=>r[0]);
-const regChips=()=>{const all=regAll(), top=REGTOP.filter(c=>all.includes(c)).concat(all.filter(c=>!REGTOP.includes(c))).slice(0,3);
-  return top.includes(REGCUR)?top:[...top.slice(0,2),REGCUR]};
-const regCC=()=>`<div class="rgcc" role="radiogroup" aria-label="Валюта бонуса" data-f="Валюта, в которой бонус зачислится после регистрации. 3 по гео + выбранная, «Ещё» открывает все валюты">${regChips().map(c=>`<button type="button" role="radio" aria-checked="${c===REGCUR}" class="fchip ${c===REGCUR?"on":""}" onclick="event.preventDefault();event.stopPropagation();regCur('${c}')">${coin(c)}${c}</button>`).join("")}${regAll().length>3?`<button type="button" class="fchip rgm" onclick="event.preventDefault();event.stopPropagation();regSheet(REG)">Ещё</button>`:""}</div>`;
-const regTile=(k,pick="setReg")=>{let h=tile(k,pick,REG);if(k!=="none"&&k===REG&&REGCUR)h=h.replace('<div class="tile"','<div class="tile hascc"').replace(/<\/div><\/label>$/,regCC()+'</div></label>');return h};
+const CHEV=`<svg class="i" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>`;
+const regCurBtn=()=>`<button type="button" id="rgcb" class="fchip rgcb" aria-label="Валюта бонуса: ${REGCUR}" aria-haspopup="dialog" data-f="Валюта бонусов: по гео, нажатие открывает все валюты" onclick="regSheet(REG)">${coin(REGCUR)}${REGCUR}${CHEV}</button>`;
 const regOpts=()=>{const rest=REGK.length-regVis().length;
-  return `<div class="tiles" id="ropts">${regTile("none")}${regVis().map(k=>regTile(k)).join("")}${rest>0?`<button type="button" class="btn s full rgall" onclick="openRegDlg()">Все бонусы за регистрацию · ${REGK.length}</button>`:""}</div>`};
-const setRegRaw=v=>{REG=v;FORCECUR=REGCUR;if(REGCUR)CUR=REGCUR;const e=document.getElementById("ropts");if(e)e.outerHTML=regOpts();fitAll()};
-const setReg=v=>{if(v!=="none"&&!REGCUR)REGCUR=regChips()[0]||REGTOP[0];setRegRaw(v)};
-function regCur(c){REGCUR=c;setRegRaw(REG);document.querySelector(`#ropts .rgcc .fchip.on`)?.focus?.({preventScroll:true})}
-function regSheet(k,o={}){const b=B[k];
+  return `<div class="tiles" id="ropts">${tile("none","setReg",REG)}${regVis().map(k=>tile(k,"setReg",REG)).join("")}${rest>0?`<button type="button" class="btn s full rgall" onclick="openRegDlg()">Все бонусы за регистрацию · ${REGK.length}</button>`:""}</div>`};
+const setRegRaw=v=>{REG=v;FORCECUR=REGCUR;CUR=REGCUR;const e=document.getElementById("ropts");if(e)e.outerHTML=regOpts();const c=document.getElementById("rgcb");if(c)c.outerHTML=regCurBtn();fitAll()};
+const setReg=v=>setRegRaw(v);
+function regSheet(k,o={}){const b=B[k==="none"?REGK[0]:k];
   claimSheet({art:art(b),title:b.name,sub:b.mult?"Вейджер ×"+b.mult:"Без отыгрыша",usd:b.val,pick:o.pick||REGCUR||"USDT",q:o.q,only:o.only||REGONLY,verb:"Выбрать",
-    done:c=>{REGCUR=c;setRegRaw(k);document.querySelector("#ropts .rgcc .fchip.on")?.focus?.({preventScroll:true})}})}
+    done:c=>{REGCUR=c;setRegRaw(REG);document.getElementById("rgcb")?.focus?.({preventScroll:true})}})}
 function regPick(k){closeDlg();setReg(k)}
 function regCreate(){const r=REG,c=REGCUR;
   if(r==="none"){go("noact",null,true);return}
@@ -3121,10 +3108,10 @@ const reg=()=>`${header({guest:1,navOn:""})}
     <div class="rg-form"><span class="segm"><span class="on">Регистрация</span><span>Вход</span></span>
       <h1>Добро пожаловать<br>в Enigma</h1><p class="lead">Минута на регистрацию, и бонус ваш</p>
       <div class="fld"><label>Email или телефон</label><div>you@example.com</div><label>Пароль</label><div class="pwd">Минимум 8 символов${EYE}</div><label>Промокод</label></div>${promoBox("reg")}
-      <span class="lbl">Бонус за регистрацию</span>${regOpts()}
+      <div class="rglh"><span class="lbl">Бонус за регистрацию</span>${regCurBtn()}</div>${regOpts()}
       <div class="check"><i></i><span>Мне есть 18 лет, я принимаю <a>правила</a> и <a>политику конфиденциальности</a></span></div>
       <button class="btn p full lg glow" onclick="regCreate()">Создать аккаунт</button></div>
-    <div class="rg-hero"><img class="rg-cat" src="${ASSET.cat}" alt=""><div class="rg-wel"><span class="eyebrow">Бонус за регистрацию</span><h2>Начните игру с бонусом</h2><p>Выберите его и валюту в форме слева. Зачислим сразу после регистрации</p></div></div>
+    <div class="rg-hero"><img class="rg-cat" src="${ASSET.cat}" alt=""><div class="rg-wel"><span class="eyebrow">Бонус за регистрацию</span><h2>Начните игру с бонусом</h2><p>Выберите его в форме слева. Зачислим сразу после регистрации</p></div></div>
   </div>
   <section class="rg-sup"><div class="tx"><span class="eyebrow">${HEADSET}Поддержка 24/7</span><h2>Есть вопрос? Ответим в чате</h2><p>Пополнение, вывод, бонусы или аккаунт: поддержка на связи круглосуточно</p><button class="btn s"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Написать в поддержку</button></div><div class="pic" style="background-image:url(${ASSET.support})"></div></section>
   </div>${dlgBg}`;
@@ -3308,9 +3295,9 @@ const S={
   cashlow:{st:{act:null,queue:[],wel:WD},r:a=>cashier(a||{A:10,sel:"none",keepA:1})},
   cashnone:{st:{act:null,queue:[],wel:WD},r:a=>cashier(a||{empty:1})},
   cashcrypto:{st:{act:"w1",queue:[],wel:W1},r:a=>cashier(a||{crypto:1})},
-  reg:{st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg"];REGALL=false;REGONLY=null;REGCUR=null},r:a=>{REG=a==="reg"?"reg":"none";return reg()}},
-  reg5:{st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGALL=false;REGONLY=null;REGCUR=null},r:a=>{REG="none";return reg()}},
-  reg5all:{st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGALL=true;REGONLY=null;REGCUR=null},r:a=>{REG="none";return reg()},after:()=>openRegDlg()},
+  reg:{cur:"USDT",st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg"];REGALL=false;REGONLY=null;REGCUR="USDT"},r:a=>{REG=a==="reg"?"reg":"none";return reg()}},
+  reg5:{cur:"USDT",st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGALL=false;REGONLY=null;REGCUR="USDT"},r:a=>{REG="none";return reg()}},
+  reg5all:{cur:"USDT",st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGALL=true;REGONLY=null;REGCUR="USDT"},r:a=>{REG="none";return reg()},after:()=>openRegDlg()},
   hist:{st:{act:"w1",queue:["fri","ten"],wel:W1},r:()=>site(hist(),{tab:"История",faq:false})},
   histempty:{st:{act:null,queue:[],wel:W0},r:()=>site(hist(1),{tab:"История",faq:false})},
   ntf:{st:{act:"ten",queue:[],wel:WD},r:()=>page({ntf:1,unread:1})},
@@ -3607,11 +3594,10 @@ Object.assign(S,{
   regpick:{cur:"USDT",st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGALL=false;REGONLY=null;REGCUR="USDT"},r:()=>{REG="reg";return reg()}},
   regcurset:{cur:"BTC",st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGALL=false;REGONLY=null;REGCUR="BTC"},r:()=>{REG="reg";return reg()}},
   regclaim:{cur:"USDT",st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGALL=false;REGONLY=null;REGCUR="USDT"},r:()=>{REG="reg";return reg()},after:()=>regSheet("reg")},
-  regmore:{cur:"TRY",st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGALL=false;REGONLY=null;REGCUR="TRY"},r:()=>{REG="reg";return reg()}},
   regwait:{lvl:0,st:{act:null,queue:[],wel:W0,pend:["reg"],zero:true},r:()=>page()},
   clmsearch:{cur:"USDT",st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGONLY=null;REGCUR="USDT"},r:()=>{REG="reg";return reg()},after:()=>regSheet("reg",{q:"us"})},
   clmnone:{cur:"USDT",st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGONLY=null;REGCUR="USDT"},r:()=>{REG="reg";return reg()},after:()=>regSheet("reg",{q:"abc"})},
-  clmfew:{cur:"USDT",st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGONLY=["USDT","BTC","ETH"];REGCUR="USDT"},r:()=>{REG="reg";return reg()}},
+  clmfew:{cur:"USDT",st:{act:null,queue:[],wel:W0},pre:()=>{REGK=["reg","rnw","rsl","rcs","rlv"];REGONLY=["USDT","BTC","ETH"];REGCUR="USDT"},r:()=>{REG="reg";return reg()},after:()=>regSheet("reg")},
   clmwallet:{st:{act:null,queue:[],wel:WD,pend:["reg"]},wallets:["RUB","USDT"],r:()=>page(),after:()=>claimBonus("reg",{wallets:["RUB","USDT"],pick:"RUB"})},
   clmerr:{lvl:0,st:{act:null,queue:[],wel:W0,pend:["reg"],zero:true},r:()=>page(),after:()=>claimBonus("reg",{err:1})},
   regclaimed:{lvl:0,cur:"USDT",st:{act:"reg",queue:[],wel:W0,zero:true},r:()=>page(),after:()=>showToast("Бонус за регистрацию: зачислено 50"+NB+"USDT",60000)},
