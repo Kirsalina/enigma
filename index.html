@@ -2477,10 +2477,9 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .f390 #frame .nb-nonegrid{grid-template-columns:1fr!important}.f390 #frame .nb-nonegrid .nb-none2{min-height:240px}
 #frame .nb-nonegrid{justify-items:stretch}
 
-/* ══ 02.12 (вечер): регистрация как на живом сайте ══════════════════════════
-   ПК: форма 400 слева, справа баннер с котиком; внизу баннера «Выберите бонус» и ряд карточек (бонусы, «Без бонуса» последней).
-   iPad/телефон: баннер сверху, карточки бонусов внутри формы, «Без бонуса» компактной строкой. Ниже блок «Поддержка 24/7» */
-#frame .rg{padding:0 0 56px}
+/* ══ 02.12 (вечер): регистрация. С живого сайта взят только баннер с котиком: ПК справа от формы, iPad/телефон сверху.
+   Бонусы остаются плитками в форме (как было в v2). Ниже блок «Поддержка 24/7» */
+#frame .rg{display:block;padding:0 0 56px}
 #frame .rg-top{display:grid;grid-template-columns:400px minmax(0,1fr);gap:40px;padding:32px 32px 0;align-items:stretch}
 #frame .rg-form{min-width:0}
 #frame .rg-form .segm{margin:0}
@@ -2492,37 +2491,13 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame .rg .fld .pwd{justify-content:space-between}
 #frame .rg .fld .pwd .i{width:18px;height:18px;flex:none;color:var(--muted)}
 #frame .rg .pw2{margin:0}
+#frame .rg .lbl{margin:24px 0 8px;font-size:12px;line-height:16px;color:var(--muted)}
 #frame .rg .check{margin:24px 0 16px}
-#frame .rg-mb{display:none}
-/* баннер */
-#frame .rg-hero{position:relative;min-height:640px;border-radius:16px;overflow:hidden;background:#0B0912;box-shadow:var(--ring);display:flex;flex-direction:column;justify-content:flex-end}
-#frame .rg-cat{position:absolute;inset:0 0 auto 0;width:100%;height:calc(100% - 120px);object-fit:cover;object-position:45% 0;filter:none!important;
-  -webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent 100%);mask-image:linear-gradient(to bottom,#000 48%,transparent 92%)}
-#frame .rg-pick{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px 32px;padding:24px}
-#frame .rg-h{flex:1 1 260px;min-width:0}
-#frame .rg-h h2{margin:0 0 4px;font-size:32px;line-height:36px;font-weight:600;letter-spacing:-.9px;color:var(--title)}
-#frame .rg-h p{margin:0;font-size:14px;line-height:20px;color:var(--muted)}
-#frame .rg-cw{flex:0 1 auto;min-width:0;display:grid;gap:8px}
-#frame .rg-cw .eyebrow{color:var(--muted)}
-#frame .rgcs{display:grid;grid-auto-flow:column;grid-auto-columns:148px;gap:8px;overflow-x:auto;scrollbar-width:none}
-#frame.f1440 .rg-cw,#frame.f1440 .rgcs{flex-basis:100%}
-#frame.f1440 .rgcs{grid-auto-columns:minmax(0,1fr)}
-#frame .rgc{position:relative;display:grid;grid-template-rows:auto auto auto 1fr;align-content:start;gap:2px;min-height:148px;padding:12px;border-radius:12px;background:rgba(27,25,36,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(233,233,237,.1);cursor:pointer;text-align:left;min-width:0}
-#frame .rgc:hover{box-shadow:inset 0 0 0 1px rgba(198,171,252,.45)}
-#frame .rgc.on{box-shadow:inset 0 0 0 1.5px var(--selected)}
-#frame .rgc-t{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
-#frame .rgc-t .art{width:40px;height:40px;object-fit:contain}
-#frame .rgc-v{font-size:20px;line-height:24px;font-weight:600;letter-spacing:-.4px;color:var(--title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#frame .rgc-v .n{font:inherit}
-#frame .rgc-n{font-size:12px;line-height:16px;font-weight:500;color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:32px}
-#frame .rgc-w{display:flex;align-items:center;justify-content:space-between;gap:4px;align-self:end;margin-top:6px;font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap}
-#frame .rgc.none .rgc-n{color:var(--muted)}
-/* радио */
-#frame .rg .rd{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(150,144,171,.6);display:grid;place-items:center;flex:none}
-#frame .rg .on>.rd,#frame .rg .on .rgc-t .rd{box-shadow:inset 0 0 0 1.5px var(--selected)}
-#frame .rg .on>.rd::after,#frame .rg .on .rgc-t .rd::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--selected)}
-#frame .rg .rgi{width:24px;height:24px;min-width:24px;padding:0;border-radius:6px}
-#frame .rg .rgi .i{width:14px;height:14px}
+/* баннер: только картинка. Высота картинки = высота баннера, не растягивается вширь; по бокам и снизу растворяется в фоне */
+#frame .rg-hero{position:relative;min-height:640px;border-radius:16px;overflow:hidden;background:#03010A;box-shadow:var(--ring)}
+#frame .rg-cat{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);height:min(100%,680px);width:auto;max-width:none;filter:none!important;
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 72%,transparent 100%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to bottom,transparent,#000 18%,#000 72%,transparent 100%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
 /* поддержка */
 #frame .rg-sup{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);margin:40px 32px 0;border-radius:16px;overflow:hidden;background:var(--card);box-shadow:var(--ring);min-height:220px}
 #frame .rg-sup .tx{padding:32px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
@@ -2533,48 +2508,22 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame .rg-sup .btn{display:inline-flex;align-items:center;gap:8px}
 #frame .rg-sup .btn .i{width:16px;height:16px}
 #frame .rg-sup .pic{background-size:cover;background-position:center;-webkit-mask-image:linear-gradient(to right,transparent,#000 25%);mask-image:linear-gradient(to right,transparent,#000 25%)}
-/* iPad и телефон */
+/* iPad и телефон: баннер сверху, переключатель наезжает на его низ */
 #frame.f820 .rg-top,#frame.f390 .rg-top{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
-#frame.f820 .rg-hero,#frame.f390 .rg-hero{order:-1;min-height:0;height:300px;border-radius:0;box-shadow:none;background:#0B0912}
+#frame.f820 .rg-hero,#frame.f390 .rg-hero{order:-1;min-height:0;height:300px;border-radius:0;box-shadow:none;background:transparent}
 #frame.f390 .rg-hero{height:208px}
-#frame.f820 .rg-cat,#frame.f390 .rg-cat{height:100%;object-position:45% 15%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%)}
-#frame.f820 .rg-pick,#frame.f390 .rg-pick{display:none}
+#frame.f820 .rg-cat,#frame.f390 .rg-cat{height:100%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
 #frame.f820 .rg-form{position:relative;margin-top:-20px;padding:0 32px;max-width:620px;width:100%;justify-self:center}
 #frame.f390 .rg-form{position:relative;margin-top:-20px;padding:0 16px}
 #frame.f390 .rg h1{font-size:28px;line-height:32px;margin-top:20px}
-#frame.f820 .rg-mb,#frame.f390 .rg-mb{display:block;margin-top:28px}
-#frame .rg-mb .eyebrow{display:block;margin-bottom:12px}
-#frame .rgrs{display:grid;gap:8px}
-#frame .rgr{display:grid;grid-template-columns:18px minmax(0,1fr) 96px;column-gap:14px;align-items:center;min-height:108px;padding-left:16px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(233,233,237,.1);cursor:pointer;min-width:0}
-#frame .rgr.on{box-shadow:inset 0 0 0 1.5px var(--selected)}
-#frame .rgr .bd{display:grid;gap:2px;padding:14px 0;min-width:0}
-#frame .rgr .v{font-size:26px;line-height:30px;font-weight:600;letter-spacing:-.8px;color:var(--title);white-space:nowrap}
-#frame .rgr .v .n{font:inherit}
-#frame .rgr .n{font-size:14px;line-height:20px;font-weight:500;color:var(--title);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#frame .rgr .ch{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
-#frame .rgr .ch>span{height:24px;padding:0 8px;border-radius:999px;background:rgba(233,233,237,.06);display:inline-flex;align-items:center;font-size:12px;color:var(--muted);white-space:nowrap}
-#frame .rgr .rgs{align-self:stretch;display:grid;place-items:center;border-left:1px dashed rgba(233,233,237,.16)}
-#frame .rgr .rgs .art{width:72px;height:72px;object-fit:contain}
-#frame .rgr.none{grid-template-columns:18px minmax(0,1fr);min-height:56px}
-#frame .rgr.none .bd{display:flex;align-items:baseline;gap:10px;padding:0}
-#frame .rgr.none b{font-size:15px;line-height:20px;font-weight:600;color:var(--title)}
-#frame .rgr.none .bd span{font-size:13px;color:var(--muted)}
-#frame .rgrs .rmore{height:44px;width:100%;margin:0}
-#frame.f820 .rg-sup,#frame.f390 .rg-sup{grid-template-columns:minmax(0,1fr);margin:40px 32px 0}
+#frame.f820 .rg-sup,#frame.f390 .rg-sup{grid-template-columns:minmax(0,1fr)}
 #frame.f390 .rg-sup{margin:40px 16px 0}
 #frame.f820 .rg-sup .pic,#frame.f390 .rg-sup .pic{order:-1;height:180px;-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent);mask-image:linear-gradient(to bottom,#000 60%,transparent)}
 #frame.f390 .rg-sup .pic{height:140px}
 #frame.f390 .rg-sup .tx{padding:4px 20px 24px}
 #frame.f820 .rg-sup .tx{padding:8px 32px 32px}
-#frame.f390 .rg-sup .btn{width:100%;justify-content:center;height:44px}
 #frame.f390 .rg-sup h2{font-size:20px;line-height:28px}
-/* баннер: картинка не растягивается на широком экране — высота фиксирована, по бокам растворяется в фоне */
-#frame .rg-cat{left:55%;right:auto;width:auto;max-width:none;transform:translateX(-50%);height:calc(100% - 110px);object-fit:contain;
-  -webkit-mask-image:linear-gradient(to bottom,#000 48%,transparent 92%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(to bottom,#000 48%,transparent 92%),linear-gradient(to right,transparent,#000 14%,#000 86%,transparent);mask-composite:intersect}
-#frame.f820 .rg-cat,#frame.f390 .rg-cat{left:50%;height:100%;-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent 100%),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent 100%),linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
-#frame.f390 .rg-cat{width:auto;height:100%}
-#frame.f1440 .rg-cat{height:calc(100% - 210px)}
+#frame.f390 .rg-sup .btn{width:100%;justify-content:center;height:44px}
 </style>
 </head>
 <body>
@@ -2612,9 +2561,9 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
     <button data-s="cashmin" data-g="b">20. Суммы не хватает на бонусы</button>
     <button data-s="cashnone" data-g="b">21. Нет бонусов в валюте</button>
     <small data-g="b">Регистрация</small>
-    <button data-s="reg" data-g="b">22. Как на сайте: 1 бонус</button>
-    <button data-s="reg5" data-g="b">23. 5 бонусов + «Без бонуса»</button>
-    <button data-s="reg5all" data-g="b">24. 5 бонусов, телефон: раскрыто</button>
+    <button data-s="reg" data-g="b">22. Форма: выбор бонуса</button>
+    <button data-s="reg5" data-g="b">23. Форма: «Без бонуса» + 5 бонусов</button>
+    <button data-s="reg5all" data-g="b">24. Форма: 5 бонусов, раскрыто</button>
     <small data-g="b">Получить: выбор валюты</small>
     <button data-s="regwait" data-g="b">25. После регистрации: бонус в «Мои бонусы»</button>
     <button data-s="regclaim" data-g="b">26. Получить: выбор валюты</button>
@@ -3079,40 +3028,26 @@ let clubPage=()=>{const me=ME.level,sel=CSEL,[,from,rw]=CLV[sel-1],left=Math.max
   const bon=list.length?`<section class="clubb"><h2 class="sh">Бонусы следующих уровней</h2>${grid(list)}</section>`:"";
   return site(`<section class="clubtop">${track}</section>${panel}${bon}`,{tab:"Клуб",faq:false})};
 let REG="none";
-/* 02.12 (вечер): регистрация как на живом сайте. ПК: форма слева, справа баннер с котиком, на нём «Выберите бонус» и ряд карточек.
-   iPad и телефон: баннер сверху, карточки бонусов внутри формы, «Без бонуса» компактной строкой последней. Поля «Валюта счёта» нет:
-   валюту игрок выбирает в окне «Получить» (§11). Бонусы за регистрацию: все активные шаблоны с триггером «Регистрация» */
+const setReg=v=>{REG=v;const e=document.getElementById("ropts");if(e)e.outerHTML=regOpts();fitAll()};
+/* Бонусы за регистрацию: все активные шаблоны с триггером «Регистрация». 02.12: если их больше 2, видны «Без бонуса» + 2,
+   остальные под «Показать ещё N» (тот же компонент, что везде). Выбранный всегда виден.
+   02.12 (вечер): с живого сайта взят только баннер с котиком (ПК справа, iPad/телефон сверху). Выбор бонуса остаётся плитками в форме */
 let REGK=["reg"], REGALL=false;
-const rgDays=d=>d%10===1&&d%100!==11?d+" день":[2,3,4].includes(d%10)&&![12,13,14].includes(d%100)?d+" дня":d+" дней";
-const rgInfo=k=>`<button type="button" class="btn s sm sq rgi" aria-label="Условия: ${B[k].name}" title="Условия" onclick="event.stopPropagation();openTerms('${k}','reg')">${I.info}</button>`;
-const rgAttr=k=>`role="radio" tabindex="0" aria-checked="${REG===k}" onclick="setReg('${k}')" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();setReg('${k}')}"`;
-/* ПК: карточка на баннере */
-const rgCard=k=>{if(k==="none")return `<div class="rgc none ${REG==="none"?"on":""}" ${rgAttr("none")}><span class="rgc-t"><img class="art" src="${ASSET.wallet}" alt=""><span class="rd"></span></span><b class="rgc-v">Без бонуса</b><span class="rgc-n">Без вейджера и сроков</span></div>`;
-  const b=B[k];return `<div class="rgc ${REG===k?"on":""}" ${rgAttr(k)}><span class="rgc-t">${art(b)}<span class="rd"></span></span><b class="rgc-v" data-f="Сумма или %">${amtH(b)}</b><span class="rgc-n" data-f="Название">${b.name}</span><span class="rgc-w"><span data-f="Множитель отыгрыша">${b.mult?"Вейджер "+wag(b):"Без вейджера"}</span>${rgInfo(k)}</span></div>`};
-const regCards=()=>`<div class="rgcs" id="rcards" role="radiogroup" aria-label="Бонус за регистрацию">${REGK.map(rgCard).join("")}${rgCard("none")}</div>`;
-/* iPad и телефон: купон в форме (сумма, название, вейджер и срок; картинка за линией отрыва) */
-const rgRow=k=>{if(k==="none")return `<div class="rgr none ${REG==="none"?"on":""}" ${rgAttr("none")}><span class="rd"></span><span class="bd"><b>Без бонуса</b><span>Без вейджера</span></span></div>`;
-  const b=B[k];return `<div class="rgr ${REG===k?"on":""}" ${rgAttr(k)}><span class="rd"></span><span class="bd"><b class="v" data-fit data-f="Сумма или %">${amtH(b)}</b><span class="n" data-f="Название">${b.name}</span>
-    <span class="ch"><span data-f="Множитель отыгрыша">${b.mult?"Вейджер "+wag(b):"Без вейджера"}</span>${b.days?`<span data-f="Срок отыгрыша">${rgDays(b.days)}</span>`:""}${rgInfo(k)}</span></span><span class="rgs">${art(b)}</span></div>`};
-const regOpts=()=>{const vis=REGALL||REGK.length<=3?REGK:REGK.filter((k,i)=>i<2||k===REG),rest=REGK.length-vis.length;
-  return `<div class="rgrs" id="ropts" role="radiogroup" aria-label="Бонус за регистрацию">${vis.map(rgRow).join("")}${rest>0?`<button type="button" class="btn s more-b rmore" onclick="REGALL=true;setReg(REG)">Показать ещё ${rest}</button>`:""}${rgRow("none")}</div>`};
-const setReg=v=>{REG=v;const a=document.getElementById("ropts"),c=document.getElementById("rcards");if(a)a.outerHTML=regOpts();if(c)c.outerHTML=regCards();
-  document.querySelector(`#frame [role=radio][aria-checked=true]${document.getElementById("frame").matches(".f390,.f820")?".rgr":".rgc"}`)?.focus({preventScroll:true});fitAll()};
+const regOpts=()=>{const vis=REGALL||REGK.length<=2?REGK:REGK.filter((k,i)=>i<2||k===REG),rest=REGK.length-vis.length;
+  return `<div class="tiles" id="ropts">${tile("none","setReg",REG)}${vis.map(k=>tile(k,"setReg",REG)).join("")}${rest>0?`<div class="more rmore"><button type="button" class="btn s more-b" onclick="REGALL=true;setReg(REG)">Показать ещё ${rest}</button></div>`:""}</div>`};
 const EYE=`<svg class="i" viewBox="0 0 16 16"><path d="M1.5 8S4 3.5 8 3.5 14.5 8 14.5 8 12 12.5 8 12.5 1.5 8 1.5 8z"/><circle cx="8" cy="8" r="2"/></svg>`;
 const HEADSET=`<svg class="i" viewBox="0 0 16 16"><path d="M3 10V8a5 5 0 0110 0v2"/><rect x="2.5" y="9" width="2.5" height="4" rx="1"/><rect x="11" y="9" width="2.5" height="4" rx="1"/></svg>`;
 const reg=()=>`${header({guest:1,navOn:""})}
-  <div class="rg"><div class="rg-top">
+  <div class="rg reg"><div class="rg-top">
     <div class="rg-form"><span class="segm"><span class="on">Регистрация</span><span>Вход</span></span>
-      <h1>Пара минут —<br>и вы в игре</h1><p class="lead">Аккаунт открывает бонус новичка, вывод средств и историю ставок</p>
-      <div class="fld"><label>Email или телефон</label><div>you@example.com</div><label>Пароль</label><div class="pwd">Минимум 8 символов${EYE}</div><label>Промокод — необязательно</label></div>${promoBox("reg")}
-      <div class="rg-mb"><span class="eyebrow">Бонус за регистрацию</span>${regOpts()}</div>
+      <h1>Пара минут,<br>и вы в игре</h1><p class="lead">Аккаунт открывает бонус новичка, вывод средств и историю ставок</p>
+      <div class="fld"><label>Email или телефон</label><div>you@example.com</div><label>Пароль</label><div class="pwd">Минимум 8 символов${EYE}</div><label>Промокод</label></div>${promoBox("reg")}
+      <span class="lbl">Бонус</span>${regOpts()}
       <div class="check"><i></i><span>Мне есть 18 лет, я принимаю <a>правила</a> и <a>политику конфиденциальности</a></span></div>
       <button class="btn p full lg glow" onclick="const r=REG;go(r!=='none'?'regwait':'noact',null,true);if(r!=='none'){ST.pend=[r];draw()}">Создать аккаунт</button></div>
-    <div class="rg-hero"><img class="rg-cat" src="${ASSET.cat}" alt="">
-      <div class="rg-pick"><div class="rg-h"><h2>Выберите бонус</h2><p>Один на выбор — или регистрируйтесь без бонуса</p></div>
-        <div class="rg-cw"><span class="eyebrow">Бонус за регистрацию</span>${regCards()}</div></div></div>
+    <div class="rg-hero"><img class="rg-cat" src="${ASSET.cat}" alt=""></div>
   </div>
-  <section class="rg-sup"><div class="tx"><span class="eyebrow">${HEADSET}Поддержка 24/7</span><h2>Есть вопрос? Ответим в чате</h2><p>Пополнение, вывод, бонусы или аккаунт — поддержка на связи круглосуточно</p><button class="btn s"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Написать в поддержку</button></div><div class="pic" style="background-image:url(${ASSET.support})"></div></section>
+  <section class="rg-sup"><div class="tx"><span class="eyebrow">${HEADSET}Поддержка 24/7</span><h2>Есть вопрос? Ответим в чате</h2><p>Пополнение, вывод, бонусы или аккаунт: поддержка на связи круглосуточно</p><button class="btn s"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg>Написать в поддержку</button></div><div class="pic" style="background-image:url(${ASSET.support})"></div></section>
   </div>${dlgBg}`;
 
 /* ── Условия: шапка = верх купона, ниже группы. Нет поля: нет строки, пустая группа не выводится ── */
