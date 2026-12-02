@@ -2459,6 +2459,9 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .rs-wr b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--title)}
 .rs-wr small{display:block;font-size:13px;line-height:18px;color:var(--text);font-weight:500}
 
+/* 02.12 аудит: монета в окне выбора валюты того же размера, что в кассе (24) */
+#dlg .clr{grid-template-columns:24px minmax(0,1fr) auto 20px}
+#dlg .clr .coin{width:24px;height:24px;font-size:12px}
 </style>
 </head>
 <body>
@@ -3378,18 +3381,24 @@ const CC=[ /* код, название, знак, цвет, курс к USD (д�
  ["TRY","Турецкая лира","₺","#3A2C5C",34,2,0],["BRL","Бразильский реал","R","#3A2C5C",5.8,2,0],["INR","Индийская рупия","₹","#3A2C5C",84,2,0],
  ["PLN","Злотый","zł","#3A2C5C",4,2,0],["GBP","Фунт","£","#3A2C5C",0.79,2,0],["AZN","Манат","₼","#3A2C5C",1.7,2,0]];
 const CCX=Object.fromEntries(CC.map(r=>[r[0],r]));
-/* Сумма для показа: как пришла из строки валюты бонуса. В макете круглим пересчёт до 2 значащих цифр, как завёл бы человек */
-function clmNum(usd,c){const r=CCX[c];let v=usd*r[4];if(v>0){const p=Math.pow(10,Math.floor(Math.log10(v))-1);v=Math.round(v/p)*p}
-  let s=v.toFixed(r[5]);if(r[5])s=s.replace(/0+$/,"").replace(/\.$/,"");let [a,b]=s.split(".");a=a.replace(/\B(?=(\d{3})+(?!\d))/g,NB);
-  if(r[5]===2&&b)b=b.padEnd(2,"0");const n=b?a+","+b:a;return c==="USD"?"$"+n:c==="EUR"?n+NB+"€":c==="RUB"?n+NB+"₽":n+NB+c}
-const clmCoin=c=>`<i class="coin" style="--c:${CCX[c][3]}">${CCX[c][2]}</i>`;
+/* Сумма для показа: тот же формат и та же точность, что на всей странице (num/m из app.js): никаких отдельных округлений,
+   иначе сумма в окне и на карточке после «Получить» расходится. Валюты, которых нет в CURS, добавляются туда:
+   крипта — столько знаков, чтобы был виден цент (правило CURS), фиат — как в строке валюты */
+CC.forEach(([k,n,g,col,rate,dp,cr])=>{if(!CURS[k])CURS[k]={sym:k,dp:cr?Math.max(2,Math.ceil(-Math.log10(0.01*rate))):dp,rate,cr:cr?1:0}});
+function clmNum(usd,c){return m(usd,c)}
+/* Иконка валюты: та же, что на карточках кассы («Куда зачислить»), один источник COIN/coin() из app.js.
+   Валюты, которых в кассе макета нет, добавляются в тот же COIN (цвет бренда монеты, фиат — общий фиолетовый) */
+CC.forEach(([k,n,g,col])=>{if(!COIN[k])COIN[k]=[col,g,n];else if(!COIN[k][2])COIN[k][2]=n});
+const clmCoin=c=>coin(c);
 let CLM={cfg:null,mode:"crypto",cur:"USDT",q:""};
 function clmAmt(c){const f=CLM.cfg;return f.amounts&&f.amounts[c]!=null?f.amounts[c]:clmNum(f.usd,c)}
 function clmList(){const f=CLM.cfg,all=(f.only||CC.map(r=>r[0])),w=(f.wallets||[]).filter(c=>all.includes(c));
   const ord=[...w,...all.filter(c=>!w.includes(c))],q=CLM.q.trim().toLowerCase();
-  return q?ord.filter(c=>c.toLowerCase().includes(q)||CCX[c][1].toLowerCase().includes(q)):ord.filter(c=>!!CCX[c][6]===(CLM.mode==="crypto"))}
+  /* поиск: сначала код с начала («eth» → ETH), потом код внутри, потом название (Tether) */
+  const sc=c=>{const k=c.toLowerCase(),n=(COIN[c]&&COIN[c][2]||CCX[c][1]).toLowerCase();return k.startsWith(q)?0:k.includes(q)?1:n.includes(q)?2:9};
+  return q?ord.filter(c=>sc(c)<9).sort((a,b)=>sc(a)-sc(b)):ord.filter(c=>!!CCX[c][6]===(CLM.mode==="crypto"))}
 function clmRows(){const l=clmList();
-  return l.length?l.map(c=>`<button type="button" role="radio" aria-checked="${c===CLM.cur}" class="clr ${c===CLM.cur?"on":""}" onclick="clmPick('${c}')">${clmCoin(c)}<span class="n"><b>${c}</b><span>${CCX[c][1]}</span></span><em>${clmAmt(c)}</em><span class="rd" aria-hidden="true"></span></button>`).join("")
+  return l.length?l.map(c=>`<button type="button" role="radio" aria-checked="${c===CLM.cur}" class="clr ${c===CLM.cur?"on":""}" onclick="clmPick('${c}')">${clmCoin(c)}<span class="n"><b>${c}</b><span>${COIN[c][2]||CCX[c][1]}</span></span><em>${clmAmt(c)}</em><span class="rd" aria-hidden="true"></span></button>`).join("")
     :`<p class="clnone">Нет такой валюты</p>`}
 function claimSheet(cfg){
   const all=cfg.only||CC.map(r=>r[0]), hasC=all.some(c=>CCX[c][6]), hasF=all.some(c=>!CCX[c][6]);
@@ -3422,7 +3431,7 @@ function pendCard(){const k=ST.pend[0],b=B[k];
 function claimBonus(k,o={}){const b=B[k];
   claimSheet({art:art(b),title:b.name,sub:b.mult?"Вейджер ×"+b.mult:"Без отыгрыша",usd:b.val,wallets:o.wallets||WALLETS||[],pick:o.pick||PC(),q:o.q,err:o.err,only:o.only,
     done:(c,a)=>{ST.pend=(ST.pend||[]).filter(x=>x!==k);if(b.mult){if(ST.act)ST.queue.push(k);else ST.act=k}
-      if(CURS[c])FORCECUR=c;draw();document.querySelector("#frame .nb-act .btn")?.focus({preventScroll:true});
+      FORCECUR=c;draw();document.querySelector("#frame .nb-act .btn")?.focus({preventScroll:true});
       showToast(`${b.name}: зачислено ${a.replace(/&nbsp;/g,NB)}`)}})}
 
 /* ── Экраны: группа «Забрать и валюта» в меню «Бонусы» ── */
