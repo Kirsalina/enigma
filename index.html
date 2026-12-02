@@ -2540,14 +2540,17 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame.f820 .rg-sup .tx{padding:8px 32px 32px}
 #frame.f390 .rg-sup h2{font-size:20px;line-height:28px}
 #frame.f390 .rg-sup .btn{width:100%;justify-content:center;height:44px}
-/* 02.12 (вечер, 7), D119: валюта бонусов регистрации — одна, справа от подписи. Чип = .fchip + монета + стрелка */
-#frame .rglh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 8px}
-#frame .rglh .lbl{margin:0}
-#frame .rgcb{height:32px;padding:0 8px 0 6px;gap:6px;font-weight:500;color:var(--title)}
-#frame .rgcb .coin{width:18px;height:18px;flex:none}
-#frame .rgcb .i{width:14px;height:14px;color:var(--muted);fill:none;stroke:currentColor;stroke-width:1.6}
-#frame .rgcb:focus-visible{outline:2px solid var(--selected);outline-offset:2px}
-@media (hover:hover){#frame .rgcb:hover{box-shadow:inset 0 0 0 1px rgba(198,171,252,.5)}}
+/* 02.12 (вечер, 8), D120: поле «Валюта бонуса» под плитками регистрации. Вид = поле формы (.rg .fld>div) */
+#frame .rg .lbl.rgcl{margin:16px 0 6px}
+#frame .rgcf{display:flex;align-items:center;gap:10px;width:100%;height:44px;border:0;border-radius:8px;padding:0 12px;font:inherit;font-size:14px;color:var(--title);text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(150,144,171,.32);background:rgba(13,12,22,.55)}
+#frame .rgcf .coin{width:20px;height:20px;flex:none}
+#frame .rgcf .cd{font-weight:600}
+#frame .rgcf .nm{flex:1;min-width:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#frame .rgcf .ph{flex:1;color:var(--muted)}
+#frame .rgcf .i{width:16px;height:16px;flex:none;margin-left:auto;color:var(--muted);fill:none;stroke:currentColor;stroke-width:1.6}
+#frame .rgcf.off{cursor:default;opacity:.55}
+#frame .rgcf:focus-visible{outline:2px solid var(--selected);outline-offset:2px}
+@media (hover:hover){#frame .rgcf:not(.off):hover{box-shadow:inset 0 0 0 1px rgba(198,171,252,.55)}}
 /* 02.12: баланс — реальные и бонусные (окно из шапки и профиль) */
 #dlg .pf-bal{display:grid;justify-items:stretch}
 #dlg .pf-bal .eyebrow{margin-bottom:4px}
@@ -2600,9 +2603,9 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
     <button data-s="reg5" data-g="b">23. Форма: «Без бонуса» + 5 бонусов</button>
     <button data-s="reg5all" data-g="b">24. Окно «Все бонусы за регистрацию»</button>
     <small data-g="b">Регистрация: валюта бонуса</small>
-    <button data-s="regpick" data-g="b">25. Выбрали бонус: суммы в USDT (по гео)</button>
-    <button data-s="regcurset" data-g="b">26. Сменили валюту на BTC: меняются только суммы</button>
-    <button data-s="regclaim" data-g="b">27. Нажали на валюту: окно выбора</button>
+    <button data-s="regpick" data-g="b">25. Выбрали бонус, под ним «Валюта бонуса» USDT (по гео)</button>
+    <button data-s="regclaim" data-g="b">26. Нажали «Валюта бонуса»: окно получения, как в Клубе</button>
+    <button data-s="regcurset" data-g="b">27. Выбрали BTC: суммы на месте</button>
     <button data-s="clmsearch" data-g="b">28. Поиск валюты</button>
     <button data-s="clmnone" data-g="b">29. Поиск: ничего не нашлось</button>
     <button data-s="clmfew" data-g="b">30. Бонусы только в 3 валютах</button>
@@ -3075,17 +3078,19 @@ let REG="none", REGCUR=null;
 /* 02.12 (вечер, 4): регистрация. Бонусы в форме — те же плитки, что в кассе (tile, мини-купон), «Без бонуса» первой.
    В форме не больше 3 плиток: «Без бонуса» + 2 бонуса (выбранный всегда среди них). Остальные — кнопка «Все бонусы · N»,
    она открывает окно со всеми плитками (оболочка окна «Следующие · N»). Форма поэтому одной высоты при любом числе бонусов.
-   02.12 (вечер, 5): валюту бонуса игрок выбирает здесь же (D116). С вечера 7 — один выбор валюты над плитками (D119, ниже).
+   02.12 (вечер, 5): валюту бонуса игрок выбирает здесь же (D116). С вечера 8 — поле «Валюта бонуса» под плитками (D120, ниже).
    «Без бонуса» валюту не спрашивает. «Создать аккаунт» с бонусом: аккаунт создан, бонус сразу зачислен в выбранной валюте */
 let REGK=["reg"], REGALL=false, REGONLY=null;
 const regVis=()=>REGK.length<=2?REGK:REGK.slice(0,2).includes(REG)||REG==="none"?REGK.slice(0,2):[REGK[0],REG];
-/* 02.12 (вечер, 7), D119: одна валюта на все бонусы формы, как в кассе: сначала валюта, потом бонус.
-   Справа от подписи «Бонус за регистрацию» компактный выбор валюты (монета, код, стрелка), по гео уже выбран.
-   Нажатие открывает общее окно валют (claimSheet, §11). Меняются только суммы на плитках, высота формы не меняется никогда.
-   Плитка выбирается одним нажатием, без окон и без раскрытия */
+/* 02.12 (вечер, 8), D120: порядок как везде на сайте: сначала бонус, потом валюта.
+   Плитки выбираются одним нажатием. Под ними поле формы «Валюта бонуса» (тот же вид, что Email и Пароль): монета, код, стрелка.
+   Поле открывает общее окно получения (claimSheet, §11): сверху выбранный бонус, ниже валюты, кнопка «Выбрать».
+   Это то же окно, что «Забрать» в Клубе и «Получить» в «Мои бонусы»: один шаблон «бонус → валюта» на весь сайт.
+   С «Без бонуса» поле на месте, но неактивно («Сначала выберите бонус»), поэтому высота формы не меняется никогда */
 const regAll=()=>REGONLY||CC.map(r=>r[0]);
 const CHEV=`<svg class="i" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg>`;
-const regCurBtn=()=>`<button type="button" id="rgcb" class="fchip rgcb" aria-label="Валюта бонуса: ${REGCUR}" aria-haspopup="dialog" data-f="Валюта бонусов: по гео, нажатие открывает все валюты" onclick="regSheet(REG)">${coin(REGCUR)}${REGCUR}${CHEV}</button>`;
+const regCurBtn=()=>{const off=REG==="none";
+  return `<button type="button" id="rgcb" class="rgcf${off?" off":""}" ${off?'disabled aria-disabled="true"':`aria-haspopup="dialog" onclick="regSheet(REG)"`} aria-label="Валюта бонуса${off?"":": "+REGCUR}" data-f="Валюта бонуса: по гео, открывает окно получения (то же, что в Клубе)">${off?`<span class="ph">Сначала выберите бонус</span>`:`${coin(REGCUR)}<span class="cd">${REGCUR}</span><span class="nm">${(CCX[REGCUR]||[])[1]||""}</span>`}${CHEV}</button>`};
 const regOpts=()=>{const rest=REGK.length-regVis().length;
   return `<div class="tiles" id="ropts">${tile("none","setReg",REG)}${regVis().map(k=>tile(k,"setReg",REG)).join("")}${rest>0?`<button type="button" class="btn s full rgall" onclick="openRegDlg()">Все бонусы за регистрацию · ${REGK.length}</button>`:""}</div>`};
 const setRegRaw=v=>{REG=v;FORCECUR=REGCUR;CUR=REGCUR;const e=document.getElementById("ropts");if(e)e.outerHTML=regOpts();const c=document.getElementById("rgcb");if(c)c.outerHTML=regCurBtn();fitAll()};
@@ -3108,7 +3113,7 @@ const reg=()=>`${header({guest:1,navOn:""})}
     <div class="rg-form"><span class="segm"><span class="on">Регистрация</span><span>Вход</span></span>
       <h1>Добро пожаловать<br>в Enigma</h1><p class="lead">Минута на регистрацию, и бонус ваш</p>
       <div class="fld"><label>Email или телефон</label><div>you@example.com</div><label>Пароль</label><div class="pwd">Минимум 8 символов${EYE}</div><label>Промокод</label></div>${promoBox("reg")}
-      <div class="rglh"><span class="lbl">Бонус за регистрацию</span>${regCurBtn()}</div>${regOpts()}
+      <span class="lbl">Бонус за регистрацию</span>${regOpts()}<span class="lbl rgcl">Валюта бонуса</span>${regCurBtn()}
       <div class="check"><i></i><span>Мне есть 18 лет, я принимаю <a>правила</a> и <a>политику конфиденциальности</a></span></div>
       <button class="btn p full lg glow" onclick="regCreate()">Создать аккаунт</button></div>
     <div class="rg-hero"><img class="rg-cat" src="${ASSET.cat}" alt=""><div class="rg-wel"><span class="eyebrow">Бонус за регистрацию</span><h2>Начните игру с бонусом</h2><p>Выберите его в форме слева. Зачислим сразу после регистрации</p></div></div>
