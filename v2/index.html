@@ -2458,6 +2458,36 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .rs-wr+.rs-wr{border-top:1px solid var(--div)}
 .rs-wr b{display:block;font-size:15px;line-height:20px;font-weight:600;color:var(--title)}
 .rs-wr small{display:block;font-size:13px;line-height:18px;color:var(--text);font-weight:500}
+
+/* ══ Персональный бонус через поддержку (02.12) ══ */
+.rq .rqx{border-top:0!important}
+.rq .nx b{font-size:15px;line-height:20px}
+.rq small.nm.ok{display:inline-flex;align-items:center;gap:6px;color:var(--green)}
+.rq small.nm.ok .i{width:14px;height:14px;stroke:currentColor}
+.f390 .rq .nx .acts .btn{height:44px}
+.rqc .of b .n{font-size:26px;line-height:32px}
+.rqc .row b.g{color:var(--green)}
+.rs-msgs{display:grid;gap:12px;padding:8px 0;align-content:start;min-height:320px}
+.rs-m{max-width:86%;justify-self:start;background:var(--card);box-shadow:var(--ring);border-radius:12px;padding:10px 12px;display:grid;gap:4px}
+.rs-m.me{justify-self:end;background:rgba(163,132,217,.14)}
+.rs-m p{margin:0;font-size:14px;line-height:20px;color:var(--text)}
+.rs-m time{font-size:11px;line-height:14px;color:var(--muted);justify-self:end}
+.rs-who{font-size:12px;line-height:16px;font-weight:600;color:var(--selected)}
+.rs-req{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center}
+.rs-req .art{width:40px;height:40px}
+.rs-req b{display:block;font-size:14px;line-height:18px;color:var(--title);font-weight:600}
+.rs-req small{display:block;font-size:12px;line-height:16px;color:var(--muted)}
+.rs-in{margin-top:12px;height:44px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(150,144,171,.32);display:flex;align-items:center;padding:0 12px;font-size:14px;color:var(--muted)}
+.rq .nx>div{min-width:0}
+.rq .nx b,.rq .nx small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+.rq small.nm.ok{color:var(--green)!important}
+.rq .acts{display:flex;gap:8px}
+.rqc .of b .n{font-size:22px!important;line-height:28px!important;letter-spacing:-.4px}
+.rqc .bc-act{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+.rqc .bc-act .btn{width:100%}
+.f390 .rq .nx small.nm{-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical}
+.rq-top{display:grid;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--div)}
+#frame .rq .nx small.nm{white-space:normal!important;overflow:visible!important}
 </style>
 </head>
 <body>
@@ -2506,15 +2536,19 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
     <button data-s="clmfew" data-g="b">29. Бонус только в 3 валютах</button>
     <button data-s="clmerr" data-g="b">30. Не получилось зачислить</button>
     <button data-s="regclaimed" data-g="b">31. Зачислено</button>
+    <small data-g="b">Персональный бонус через поддержку</small>
+    <button data-s="supnew" data-g="b">32. Блок в «Мои бонусы»</button>
+    <button data-s="supchat" data-g="b">33. «Написать»: чат поддержки</button>
+    <button data-s="supgiven" data-g="b">34. Поддержка выдала бонус: блока нет</button>
     <small data-g="b">История и уведомления</small>
-    <button data-s="hist" data-g="b">32. История</button>
-    <button data-s="histempty" data-g="b">33. История пустая</button>
+    <button data-s="hist" data-g="b">35. История</button>
+    <button data-s="histempty" data-g="b">36. История пустая</button>
     <small data-g="b">Система</small>
-    <button data-s="core" data-g="b">34. Ядро бонуса</button>
+    <button data-s="core" data-g="b">37. Ядро бонуса</button>
     <small data-g="b">Условие по уровню</small>
-    <button data-s="lvsilver" data-g="b">35. Silver: видит только доступные ему</button>
-    <button data-s="lvplat" data-g="b">36. Platinum: «от Silver до Gold» и «Только Gold» пропали</button>
-    <button data-s="lvplatact" data-g="b">37. Platinum: бонус прошлого уровня отыгрывается дальше</button>
+    <button data-s="lvsilver" data-g="b">38. Silver: видит только доступные ему</button>
+    <button data-s="lvplat" data-g="b">39. Platinum: «от Silver до Gold» и «Только Gold» пропали</button>
+    <button data-s="lvplatact" data-g="b">40. Platinum: бонус прошлого уровня отыгрывается дальше</button>
     <small data-g="c">Клуб</small>
     <button data-s="clubguest" data-g="c">1. Гость</button>
     <button data-s="club0" data-g="c">2. Без ранга</button>
@@ -2962,7 +2996,7 @@ const reg=()=>`${header({guest:1,navOn:""})}
   <div class="reg"><div><span class="segm"><span class="on">Регистрация</span><span>Вход</span></span>
     <h1>Минута,<br>и вы в игре</h1>
     <div class="fld"><label>Почта или телефон</label><div>you@example.com</div><label>Пароль</label><div>Не меньше 8 символов</div><label>Промокод, если есть</label></div><div class="fld-pc">${promoBox("reg")}</div>
-    <span class="lbl">После регистрации</span><div class="panel rs-wait"><div class="rs-wr"><img class="rs-ic" src="${ASSET.gift}" alt=""><div><b>${mh(B.reg.val,"+")}</b><small class="nm">${B.reg.name}</small></div></div></div>
+    <span class="lbl">После регистрации</span><div class="panel rs-wait"><div class="rs-wr"><img class="rs-ic" src="${ASSET.gift}" alt=""><div><b>${mh(B.reg.val,"+")}</b><small class="nm">${B.reg.name}</small></div></div>${typeof supRegRow==="function"?supRegRow():""}</div>
     <div class="check"><i></i><span>Мне есть 18 лет, я принимаю <a>Условия использования сайта</a> и <a>политику конфиденциальности</a></span></div>
     <button class="btn p full lg glow" onclick="go('regwait',null,true)">Создать аккаунт</button></div>
     <div class="reg-art"><img class="art" src="${ASSET.gift}" alt=""></div>
@@ -3231,7 +3265,7 @@ function nbPage(o={},cols){const fw=+document.getElementById("frame").dataset.w,
   const rg=B.reg, guestC=`<section class="panel nb-act nb-guest2"><div class="nb-ah"><div class="nb-art">${art(rg)}</div><div class="nb-ai"><div class="tb-amt" data-fit>${mh(rg.val,"+")}</div><div class="tb-name">${rg.name}</div><div class="nb-pr">Без депозита</div></div></div>
     <div class="nb-btns">${ibtn("reg","guest","")}<button class="btn p" onclick="go('reg','reg')">Зарегистрироваться</button></div></section>`;
   const me=o.guest?`<div class="nb-me">${hd("Бонус за регистрацию")}<div class="nb-st">${guestC}</div></div>`
-    :`<div class="nb-me">${hd("Мои бонусы")}<div class="nb-st">${act||(ST.pend&&ST.pend.length?pendCard():emptyC)}<div class="nb-promo panel"><span class="eyebrow pe">Промокод</span>${promoBox("page")}</div>${qz}</div></div>`;
+    :`<div class="nb-me">${hd("Мои бонусы")}<div class="nb-st">${act||(ST.pend&&ST.pend.length?pendCard():emptyC)}${typeof supportRow==="function"&&!q.length?supportRow():""}<div class="nb-promo panel"><span class="eyebrow pe">Промокод</span>${promoBox("page")}</div>${q.length&&typeof supportIn==="function"?qz.replace('<span class="eyebrow">Следующие</span>',supportIn()+'<span class="eyebrow">Следующие</span>'):qz}</div></div>`;
   CUR=curNow();
   const n=rc*2, cut=cards.length>n+1&&!NBC;
   /* нет бонусов в валюте: карточка размером с купон в сетке (аудит №12) */
@@ -3435,6 +3469,42 @@ Object.assign(S,{
   clmerr:{lvl:0,st:{act:null,queue:[],wel:W0,pend:["reg"],zero:true},r:()=>page(),after:()=>claimBonus("reg",{err:1})},
   regclaimed:{lvl:0,cur:"USDT",st:{act:"reg",queue:[],wel:W0,zero:true},r:()=>page(),after:()=>showToast("Бонус за регистрацию: зачислено 50"+NB+"USDT",60000)}
 });
+/* ══ Персональный бонус через поддержку (02.12.2026) ══════════════════════════
+   Не бонус и не новый тип в админке, а блок сайта в «Мои бонусы» между активным бонусом и промокодом.
+   «Написать» открывает чат «Поддержка» с готовым сообщением. Статусов нет.
+   Поддержка выдаёт обычный персональный бонус (триггер «Персональный»), он встаёт в очередь со сроком.
+   Блок скрыт навсегда, если игроку хоть раз выдали персональный бонус (любой статус, в т.ч. история).
+   Подробно: 1 Bonuses/designs/reg-bonus-v01/NOTES.md */
+B.pers={name:"Персональный бонус",type:"fix",val:30,min:0,mult:10,days:7,art:"personal"};
+var SUPN="Бонус под ваши игры";
+var SUP={chat:false,had:false};
+function hasPers(){return !!(window.SUP&&SUP.had)||ST.act==="pers"||(ST.queue||[]).includes("pers")}
+/* Блок: своя панель, если очереди нет. Если очередь есть — первым блоком внутри той же панели («Персональный бонус», ниже «Следующие»), чтобы не ломать раскладку колонок */
+function supRowHtml(){return `<span class="eyebrow">Персональный бонус</span><div class="rq-in"><div class="nx rqx"><img class="art" src="${ASSET.personal}" alt=""><div><b>${SUPN}</b><small class="nm">Через чат поддержки</small></div>
+  <div class="acts"><button class="btn s sm" onclick="supAsk()">Написать</button></div></div></div>`}
+function supportRow(){if(hasPers())return "";return `<section class="panel nb-q rq" data-f="Блок сайта, не бонус: текст и картинка, кнопка открывает чат «Поддержка»">${supRowHtml()}</section>`}
+function supportIn(){if(hasPers())return "";return `<div class="rq rq-top">${supRowHtml()}</div>`}
+function supRegRow(){return `<div class="rs-wr"><img class="rs-ic" src="${ASSET.personal}" alt=""><div><b>Персональный</b><small class="nm">${SUPN}</small></div></div>`}
+/* Чат: вкладка «Поддержка» с автоматическим сообщением */
+function supChat(h){if(!SUP.chat)return h;
+  const done=hasPers();
+  const msgs=`<div class="rs-msgs">
+    <div class="rs-m me"><div class="rs-req"><img class="art" src="${ASSET.personal}" alt=""><div><b>Хочу персональный бонус</b><small>Из раздела «Бонусы»</small></div></div><time>04:58</time></div>
+    <div class="rs-m"><span class="rs-who">Поддержка</span><p>Здравствуйте! Подберём бонус под вас. Во что чаще играете: слоты, live-казино или крэш-игры?</p><time>04:59</time></div>
+    ${done?`<div class="rs-m me"><p>Слоты, в основном Pragmatic</p><time>05:01</time></div><div class="rs-m"><span class="rs-who">Поддержка</span><p>Готово, бонус начислен. Он в разделе «Бонусы», в очереди.</p><time>05:03</time></div>`:""}
+  </div><div class="rs-in"><span>Сообщение</span></div>`;
+  return h.replace(/<div class="chat-tabs">[\s\S]*?<\/div><div class="chat-empty">[\s\S]*?<\/div>/,`<div class="chat-tabs"><span>Общий</span><span>Личные</span><span class="on">Поддержка</span></div>${msgs}`)}
+function supOpen(){const f=document.getElementById("frame");if(!f.classList.contains("dk"))f.classList.add("chatopen");else if(!CHAT)setChat(true)}
+function supAsk(){SUP.chat=true;draw();supOpen()}
+/* Экраны */
+Object.assign(S,{
+  supnew:{lvl:0,st:{act:"reg",queue:[],wel:W0,zero:true},pre:()=>{SUP={chat:false,had:false}},r:()=>page()},
+  supchat:{lvl:0,st:{act:"reg",queue:[],wel:W0,zero:true},pre:()=>{SUP={chat:true,had:false}},r:()=>supChat(page()),after:()=>supOpen()},
+  supgiven:{lvl:0,st:{act:"reg",queue:["pers"],wel:W0,zero:true},pre:()=>{SUP={chat:true,had:true}},r:()=>supChat(page())}
+});
+/* другие экраны сбрасывают чат */
+{const _go=go;go=function(s,a,reset){if(reset&&!S[s]?.pre?.toString().includes("SUP"))SUP={chat:false,had:false};return _go(s,a,reset)}}
+draw(true); /* первый экран отрисован до загрузки этого файла */
 
 </script>
 </body>
