@@ -822,7 +822,7 @@ svg.i.l{stroke-width:1.75}
 .of b .u,.tb-amt .u,.tile .v .u,.nx b .u,.cxb .v .u,.tile .v small{flex:none}
 .tb-nums b{white-space:nowrap}
 .bal span{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.f390 .bal span{max-width:92px}
+#frame.f390 .bal span{max-width:92px}
 .tb-nums>span{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .kv{min-width:0}.kv>span{flex:none}.kv>b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 /* FAQ как на живом сайте: открытый вопрос фиолетовый */
@@ -2634,6 +2634,37 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 /* 2. Списки с прокруткой обрезаются одинаково: внутри карточки, на 16 от её нижнего края (как список валют) */
 #dlg .regflow-list{overflow:hidden!important;display:flex!important;flex-direction:column;min-height:0}
 #dlg .regflow-list>.tiles{overflow-y:auto;min-height:0;flex:1 1 auto;overscroll-behavior:contain}
+/* 03.12: подарок «есть бонус» в балансе — ровно, вместе с суммой: [12][подарок 16][6][$215][12] */
+#frame .bal .bgift{display:inline-grid;place-items:center;width:16px;height:16px;margin:0 0 0 12px!important;padding:0!important;align-self:center;flex:none}
+#frame .bal .bgift svg{width:16px;height:16px}
+#frame .bal .bgift+.balb{padding-left:6px!important}
+#frame .bal .balb{padding-right:12px!important}
+#frame .bal>.balb:first-child{padding-left:12px!important}
+#frame.f390 .bal .bgift{margin-left:8px!important}#frame.f390 .bal .balb{padding-right:8px!important}#frame.f390 .bal>.balb:first-child{padding-left:8px!important}
+#frame.f390 .bal .bgift{margin-left:6px!important}#frame.f390 .bal .bgift+.balb{padding-left:4px!important}#frame.f390 .bal .balb{padding-right:6px!important}
+/* 03.12 (2): окно баланса — карточки с картинкой, крупная сумма, у бонусных полоса отыгрыша как в Клубе */
+#dlg .bdlg .bl2{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;row-gap:16px;align-items:center;padding:20px!important}
+#dlg .bdlg .bl2 .art{width:56px;height:56px;object-fit:contain}
+#dlg .bdlg .bl2-t{display:grid;gap:2px;min-width:0}
+#dlg .bdlg .bl2-t .eyebrow{margin:0}
+#dlg .bdlg .bl2-t b{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.56px;color:var(--title);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dlg .bdlg .bl2-t small{font-size:13px;line-height:20px;color:var(--muted)}
+#dlg .bdlg .bl2.bon .bl2-t b{color:#C9C5D6}
+#dlg .bdlg .bl2-p{grid-column:1/-1;margin:0}
+#dlg .bdlg .bl2-p .lvprog-t{display:flex;justify-content:space-between;font-size:13px;line-height:20px;color:var(--muted);margin-bottom:8px}
+#dlg .bdlg .bl2-p .lvprog-t b{color:var(--title);font-weight:600}
+#dlg .bdlg .bl2-p .lvprog-t em{font-style:normal;color:var(--title);font-weight:600}
+#dlg .bdlg .bl2-p .bar{height:6px;border-radius:999px;background:rgba(233,233,237,.08);overflow:hidden}
+#dlg .bdlg .bl2-p .bar i{display:block;height:100%;border-radius:999px;background:#A384D9}
+#dlg .bdlg .bl2-p{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;border-radius:0!important}
+#dlg .bdlg .bl2-p .lvprog-t{gap:12px;align-items:baseline}
+#dlg .bdlg .bl2-p .lvprog-t span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#dlg .bdlg .bl2-p .lvprog-t em{flex:none}
+#dlg .bdlg .bl2-p .lvprog-t{display:flex!important;flex-wrap:nowrap!important;margin:0 0 10px!important}#dlg .bdlg .bl2-p .bar{margin:0!important}
+#dlg .bdlg .bl2-p .lvprog-t{flex-direction:row!important;align-items:flex-start!important}#dlg .bdlg .bl2-p .lvprog-t span{white-space:normal!important;overflow:visible!important}
+#frame.f390 header .bal>b{padding-left:10px!important;padding-right:10px!important}#frame.f390 header .balb{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#frame.f390 header .balb{display:inline-block!important;max-width:100px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}#frame.f390 header .bal>b{padding-left:8px!important;padding-right:8px!important}
+#frame.f390 header .balb{max-width:84px!important}
 </style>
 </head>
 <body>
@@ -3382,8 +3413,13 @@ function openPromoDlg(){
    В шапке сумма двух, по нажатию окно с разбивкой; те же строки в профиле. Бонусных нет — строки «Бонусные» нет */
 const balReal=()=>ST.zero?0:215, balBon=()=>ST.act&&PB[ST.act]?PB[ST.act].amt:0, balTot=()=>balReal()+balBon();
 const balRows=()=>{const k=ST.act,a=k&&PB[k];return `<div class="kv bkv"><span>Реальные<small>Можно вывести</small></span><b data-f="Реальный баланс">${m(balReal())}</b></div>`+
-  (a?`<div class="kv bkv bkv-b" aria-disabled="true"><span><span class="bl"><i class="lk">${I.lock}</i>Бонусные</span><small>Станут реальными после отыгрыша: ${m(a.done)} из ${m(a.need)}</small></span><b data-f="Бонусный баланс: не для ставок, выбрать нельзя">${m(a.amt)}</b></div>`:"")};
-function openBal(){showDlg(`<div class="dlg prof bdlg" role="dialog" aria-modal="true" aria-label="Баланс"><div class="dcard pf-bal"><span class="eyebrow">Баланс</span>${balRows()}${ST.act?`<p class="bnote">Играть можно только на реальные</p>`:""}</div>
+  (a?`<div class="kv bkv bkv-b" aria-disabled="true"><span><span class="bl">Бонусные</span><small>Станут реальными после отыгрыша: ${m(a.done)} из ${m(a.need)}</small></span><b data-f="Бонусный баланс: не для ставок, выбрать нельзя">${m(a.amt)}</b></div>`:"")};
+/* 03.12 (2): окно баланса — две карточки. Реальные: на них играют и выводят. Бонусные: не для игры, прогресс отыгрыша полосой Клуба */
+function openBal(){const k=ST.act,a=k&&PB[k],pct=a?Math.min(100,Math.round(a.done/a.need*100)):0;
+  const real=`<div class="dcard bl2"><img class="art" src="${ASSET.wallet}" alt=""><div class="bl2-t"><span class="eyebrow">Реальные</span><b data-f="Реальный баланс">${m(balReal())}</b><small>Для игры и вывода</small></div></div>`;
+  const bon=a?`<div class="dcard bl2 bon" aria-disabled="true">${art(B[k])}<div class="bl2-t"><span class="eyebrow">Бонусные</span><b data-f="Бонусный баланс: не для ставок, выбрать нельзя">${m(a.amt)}</b><small>Станут реальными после отыгрыша</small></div>
+    <div class="lvprog bl2-p" data-f="Отыграно / нужно"><div class="lvprog-t"><span>Отыграно <b>${m(a.done)}</b> из ${m(a.need)}</span><em>${pct} %</em></div><div class="bar"><i style="width:${pct}%"></i></div></div></div>`:"";
+  showDlg(`<div class="dlg prof bdlg" role="dialog" aria-modal="true" aria-label="Баланс">${real}${bon}
   <div class="dlg-ft"><button class="btn s" onclick="closeDlg()">Закрыть</button><button class="btn p" onclick="closeDlg();go('cash')">Депозит</button></div></div>`,"#dlg .bdlg .btn.p")}
 function openProfile(){
   const k=ST.act,a=k&&PB[k],p=a?Math.min(100,Math.round(a.done/a.need*100)):0;
