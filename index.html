@@ -2842,7 +2842,7 @@ const promoEsc=v=>String(v).replaceAll("&","&amp;").replaceAll('"',"&quot;").rep
 const promoBox=(where="page")=>{const ok=["ok","inst"].includes(PROMO.st),err=!!PROMO.st&&!ok;
   const ck=`<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"/></svg>`;
   const key=PROMO.bonus||"promo10",credited=ST.act===key,amt=PROMO.amount||"";
-  const msg=err?(PROMO_MSG[PROMO.st]||PROMO_MSG.bad):ok&&where==="reg"?(PROMO.reg==="dep"?"Бонус появится в доступных после регистрации":"Бонус выбран. Начислится после регистрации"):PROMO.st==="ok"?"Бонус добавлен в доступные":PROMO.st==="inst"?(credited?"Бонус начислен":"Бонус в очереди")+(amt?": "+amt:""):"";
+  const msg=err?(PROMO_MSG[PROMO.st]||PROMO_MSG.bad):ok&&where==="reg"?(PROMO.reg==="dep"?"Бонус добавится в доступные":"Бонус выбран"+(amt?": "+amt:"")):PROMO.st==="ok"?"Бонус добавлен в доступные":PROMO.st==="inst"?(credited?"Бонус начислен":"Бонус в очереди")+(amt?": "+amt:""):"";
   return `<div class="pw2 ${where==="reg"?"rgf":where==="dlg"?"promo-dlg":where} ${err?"err":""} ${ok?"good":""}" data-f="Промокод: ответ сервера определяет вид бонуса и доступные валюты"><div class="pw2-r"><div class="pf"><input id="pc-${where}" aria-label="Промокод" placeholder="Промокод" value="${promoEsc(PROMO.v)}" maxlength="20" name="pc-${where}-nofill" autocomplete="off" autocorrect="off" autocapitalize="characters" data-lpignore="true" data-1p-ignore spellcheck="false" oninput="PROMO.v=this.value.toUpperCase();this.value=PROMO.v;if(PROMO.st){PROMO.st='';const w=this.closest('.pw2');w.classList.remove('err','good');w.querySelector('.pmsg')?.remove()}" onkeydown="if(event.key==='Enter')applyPromo('${where}')"></div><button class="btn p" onclick="applyPromo('${where}')">Активировать</button></div>${msg?`<p class="pmsg ${err?"bad":"good"}" role="status">${ok?ck:""}${msg}</p>`:""}</div>`;
 };
 function promoRender(where){const before=document.getElementById("pc-"+where),y=before?.getBoundingClientRect().top;
@@ -3188,11 +3188,11 @@ let REGPROMO=null;
 function regPromo(code){const offer=PROMO_CODES[code];
   if(!offer){PROMO.st="bad";REGPROMO=null;promoRender("reg");return}
   const key=offer.bonus,b=B[key];
-  if(key==="promo"){REGPROMO={code,key,dep:true};PROMO.st="ok";PROMO.reg="dep";promoRender("reg");return}
+  if(key==="promo"){REGPROMO={code,key,dep:true};PROMO.st="ok";PROMO.reg="dep";PROMO.amount="";promoRender("reg");return}
   const visible=regVis(),slot=REG!=="none"&&visible.includes(REG)?visible.indexOf(REG):Math.min(1,visible.length-1);
   claimSheet({art:art(b),title:b.name,sub:b.mult?"Вейджер ×"+b.mult:"Без отыгрыша",usd:b.val,only:offer.only||regAll(key).filter(c=>b.curs.includes(c)),pick:REGCUR||"USDT",verb:"Выбрать",
     cancel:()=>{PROMO.st="";const i=document.getElementById("pc-reg");if(i){i.value=PROMO.v;i.focus({preventScroll:true})}},
-    done:c=>{REGVISIBLE[slot]=key;REGCUR=c;REGPROMO={code,key};PROMO.st="ok";PROMO.reg="nodep";REG=key;FORCECUR=c;CUR=c;promoRender("reg");
+    done:(c,amount)=>{REGVISIBLE[slot]=key;REGCUR=c;REGPROMO={code,key};PROMO.st="ok";PROMO.reg="nodep";PROMO.amount=(amount||"").replace(/&nbsp;/g,NB);REG=key;FORCECUR=c;CUR=c;promoRender("reg");
       document.querySelector(`#ropts [data-reg="${key}"]`)?.focus({preventScroll:true})}});
 }
 function regCreate(){const r=REG,c=REGCUR,pr=REGPROMO;
