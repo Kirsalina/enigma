@@ -2608,6 +2608,14 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .states .scr-q{position:sticky;top:-12px;z-index:2;display:block;width:100%;box-sizing:border-box;height:36px;margin:0 0 6px;padding:0 12px;border:1px solid #26232f;border-radius:8px;background:#060509;color:#E9E9ED;font:13px Inter,system-ui;outline:none}
 .states .scr-q:focus{border-color:#6b5a99}
 .states small.scr-new{color:#C6ABFC}
+/* 03.12: ошибка зачисления — внутри карточки бонуса, под суммой (не между блоками окна) */
+#dlg .thc .clerr{display:flex;align-items:flex-start;gap:6px;margin:8px 0 0;padding:0;font-size:13px;line-height:20px;font-weight:500;color:#F28D92;text-align:left;width:auto}
+#dlg .thc .clerr svg{flex:none;width:16px;height:16px;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+/* история на всю ширину (отменяет D82) */
+#frame .hist{max-width:none!important}
+#dlg .thc{flex-wrap:wrap}
+#dlg .thc>.clerr{flex:0 0 100%;margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(233,233,237,.08)}
+#dlg .thc>.clerr{grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -3712,12 +3720,12 @@ function claimSheet(cfg){
   CLM={cfg,cur:pick,mode:CCX[pick][6]?"crypto":"fiat",q:cfg.q||""};
   const both=hasC&&hasF, many=all.length>8;
   showDlg(`<div class="dlg clm2 claimflow ${many?"many":"few"}" role="dialog" aria-modal="true" aria-labelledby="claimflow-title"><div class="dcard flowhead">${cfg.back?`<button class="btn s sq" aria-label="Назад к бонусам" onclick="CLM.cfg.back()">‹</button>`:""}<h3 id="claimflow-title">Валюта бонуса</h3><button class="btn s sq" aria-label="Закрыть" onclick="closeDlg()">${I.x}</button></div><div class="scroll">
-    <div class="dcard thc">${cfg.art}<div class="tx"><h3>${cfg.title}</h3><div class="am"><b data-fit id="clmA">${clmAmt(pick)}</b>${cfg.sub?`<span>${cfg.sub}</span>`:""}</div></div></div>
+    <div class="dcard thc">${cfg.art}<div class="tx"><h3>${cfg.title}</h3><div class="am"><b data-fit id="clmA">${clmAmt(pick)}</b>${cfg.sub?`<span>${cfg.sub}</span>`:""}</div></div>${cfg.err?`<p class="clerr" role="alert"><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.8v3.6M8 10.9v.1"/></svg>Не получилось зачислить. Попробуйте ещё раз</p>`:""}</div>
     <div class="dcard cl2"><span class="lbl">Валюта зачисления</span>
       ${both?`<span class="segm cl2seg" role="tablist" aria-label="Тип валюты"><button type="button" role="tab" data-m="crypto" onclick="clmMode('crypto')">${ARR.btc}Криптовалюта</button><button type="button" role="tab" data-m="fiat" onclick="clmMode('fiat')">${ARR.card}Фиат</button></span>`:""}
       ${many?`<label class="cl2q">${I.search||'<svg class="i" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5l3 3"/></svg>'}<input id="clmQ" type="search" placeholder="Поиск" autocomplete="off" spellcheck="false" value="${CLM.q}" oninput="clmSearch(this.value)" onkeydown="if(event.key==='Enter'){const r=document.querySelector('#dlg .clr');r&&r.click()}"></label>`:""}
       <div class="cl2l" role="radiogroup" aria-label="Валюта зачисления">${clmRows()}</div></div></div>
-    <div class="dlg-ft">${cfg.err?`<p class="clerr" role="alert">Не получилось зачислить. Попробуйте ещё раз</p>`:""}<button class="btn s" onclick="closeDlg()">Закрыть</button><button class="btn p" id="clgo" onclick="clmGo()">${cfg.verb||"Получить"}</button></div></div>`,"#dlg .clr.on");
+    <div class="dlg-ft"><button class="btn s" onclick="closeDlg()">Закрыть</button><button class="btn p" id="clgo" onclick="clmGo()">${cfg.verb||"Получить"}</button></div></div>`,"#dlg .clr.on");
   window.__dlgCancel=cfg.cancel||null;clmSeg(); const s=document.querySelector("#dlg .clr.on"); if(s) s.scrollIntoView({block:"nearest"}); fitAll();
 }
 function clmSeg(){document.querySelectorAll("#dlg .cl2seg>button").forEach(e=>{const on=!CLM.q&&e.dataset.m===CLM.mode;e.classList.toggle("on",on);e.setAttribute("aria-selected",on);e.tabIndex=on?0:-1;e.onkeydown=ev=>{if(["ArrowLeft","ArrowRight"].includes(ev.key)){ev.preventDefault();clmMode(e.dataset.m==="crypto"?"fiat":"crypto");document.querySelector(`#dlg .cl2seg>button[data-m="${CLM.mode}"]`)?.focus()}}})}
