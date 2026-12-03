@@ -2616,6 +2616,15 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #dlg .thc{flex-wrap:wrap}
 #dlg .thc>.clerr{flex:0 0 100%;margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(233,233,237,.08)}
 #dlg .thc>.clerr{grid-column:1/-1}
+/* 03.12: бонусный баланс не для игры и не выбирается: серый, с замком */
+.bkv-b{cursor:default}
+.bkv-b>span{position:relative}
+.bkv-b .lk{display:inline-grid;vertical-align:-2px;margin-right:6px;color:#78728C}
+.bkv-b .lk svg{width:14px;height:14px}
+.bkv-b>b{color:#9690AB!important}
+.bkv-b>span{color:#9690AB}
+.bkv-b .bl{display:inline-flex;align-items:center;gap:6px}.bkv-b .bl .lk{margin:0}
+#dlg .bkv-b span.bl{display:inline-flex!important;align-items:center;gap:6px;color:#9690AB}#dlg .bkv-b>b{color:#9690AB!important}#dlg .bkv-b>span{color:#9690AB}
 </style>
 </head>
 <body>
@@ -2989,7 +2998,7 @@ const histRow=([n,d,s,c,a,sg])=>`<div class="hrow"><div><b data-f="Назван�
 const hist=e=>`<div class="panel hist">${e?`<div class="empty">${I.hist}Бонусов пока нет</div>`:HIST.map(histRow).join("")}</div>`;
 
 const header=(o={})=>`<header class="site-h"><nav>${(o.nav||["Главная","by Enigma","Казино","Рилсы","Бонусы"]).map(n=>`<span class="${n===(o.navOn||"Бонусы")?"on":""}">${n}</span>`).join("")}</nav>
-  <div class="logo">Enigma</div><div class="r"><button class="chatb" aria-label="Чат" onclick="document.getElementById('frame').classList.toggle('chatopen')"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></button>${o.guest?`<button class="btn s sm">Войти</button><button class="btn p sm glow" onclick="go('reg')">Регистрация</button>`:`<button class="bell" aria-label="Уведомления" onclick="toggleNtf()">${I.bell}${o.unread?"<i></i>":""}</button><div class="bal">${ST.act?`<i class="bgift" title="Есть активный бонус" data-f="Есть бонус (как на сайте)">${I.gift}</i>`:""}<span class="balb" role="button" tabindex="0" title="Реальные и бонусные" onclick="openBal()">${m(balTot())}</span><b onclick="go('cash')">Депозит</b></div><button class="ava" aria-label="Профиль" onclick="openProfile()">E</button>`}</div></header>`;
+  <div class="logo">Enigma</div><div class="r"><button class="chatb" aria-label="Чат" onclick="document.getElementById('frame').classList.toggle('chatopen')"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></button>${o.guest?`<button class="btn s sm">Войти</button><button class="btn p sm glow" onclick="go('reg')">Регистрация</button>`:`<button class="bell" aria-label="Уведомления" onclick="toggleNtf()">${I.bell}${o.unread?"<i></i>":""}</button><div class="bal">${ST.act?`<i class="bgift" title="Есть активный бонус" data-f="Есть бонус (как на сайте)">${I.gift}</i>`:""}<span class="balb" role="button" tabindex="0" title="Баланс" onclick="openBal()">${m(balReal())}</span><b onclick="go('cash')">Депозит</b></div><button class="ava" aria-label="Профиль" onclick="openProfile()">E</button>`}</div></header>`;
 const dlgBg=`<div class="dlg-bg" id="dlg" onclick="if(event.target===this)closeDlg()"></div>`;
 const TABS=[["Обзор",I.grid],["Бонусы",I.gift],["Бусты и рейкбэк",I.bolt],["Розыгрыши",I.ticket],["Кейсы",I.box],["Клуб",I.crown],["История",I.hist]];
 const site=(inner,o={})=>{const tab=o.tab||"Бонусы";return `${header(o)}
@@ -3360,12 +3369,12 @@ function openPromoDlg(){
     <div class="dcard pd-h"><b>Промокод</b>${promoBox("dlg")}</div>
     <div class="dlg-ft">${ok?`<button class="btn s" onclick="closeDlg()">Закрыть</button><button class="btn p" onclick="closeDlg();go('main')">К бонусам</button>`:`<button class="btn s" onclick="closeDlg()">Закрыть</button>`}</div></div>`,"#pc-dlg");window.__opener=rootOp;
 }
-/* 02.12: реальные и бонусные — два отдельных баланса (так на бэке), ставка сначала тратит реальные.
+/* 02.12: реальные и бонусные — два отдельных баланса (так на бэке). 03.12: ставки только с реальных (Серёжа 18.11), бонусные нельзя выбрать для игры. В шапке только реальные.
    В шапке сумма двух, по нажатию окно с разбивкой; те же строки в профиле. Бонусных нет — строки «Бонусные» нет */
 const balReal=()=>ST.zero?0:215, balBon=()=>ST.act&&PB[ST.act]?PB[ST.act].amt:0, balTot=()=>balReal()+balBon();
 const balRows=()=>{const k=ST.act,a=k&&PB[k];return `<div class="kv bkv"><span>Реальные<small>Можно вывести</small></span><b data-f="Реальный баланс">${m(balReal())}</b></div>`+
-  (a?`<div class="kv bkv"><span>Бонусные<small>Отыграно ${m(a.done)} из ${m(a.need)}</small></span><b data-f="Бонусный баланс">${m(a.amt)}</b></div>`:"")};
-function openBal(){showDlg(`<div class="dlg prof bdlg" role="dialog" aria-modal="true" aria-label="Баланс"><div class="dcard pf-bal"><span class="eyebrow">Баланс</span>${balRows()}${ST.act?`<p class="bnote">Ставки сначала идут с реальных</p>`:""}</div>
+  (a?`<div class="kv bkv bkv-b" aria-disabled="true"><span><span class="bl"><i class="lk">${I.lock}</i>Бонусные</span><small>Станут реальными после отыгрыша: ${m(a.done)} из ${m(a.need)}</small></span><b data-f="Бонусный баланс: не для ставок, выбрать нельзя">${m(a.amt)}</b></div>`:"")};
+function openBal(){showDlg(`<div class="dlg prof bdlg" role="dialog" aria-modal="true" aria-label="Баланс"><div class="dcard pf-bal"><span class="eyebrow">Баланс</span>${balRows()}${ST.act?`<p class="bnote">Играть можно только на реальные</p>`:""}</div>
   <div class="dlg-ft"><button class="btn s" onclick="closeDlg()">Закрыть</button><button class="btn p" onclick="closeDlg();go('cash')">Депозит</button></div></div>`,"#dlg .bdlg .btn.p")}
 function openProfile(){
   const k=ST.act,a=k&&PB[k],p=a?Math.min(100,Math.round(a.done/a.need*100)):0;
