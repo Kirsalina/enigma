@@ -2625,6 +2625,15 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .bkv-b>span{color:#9690AB}
 .bkv-b .bl{display:inline-flex;align-items:center;gap:6px}.bkv-b .bl .lk{margin:0}
 #dlg .bkv-b span.bl{display:inline-flex!important;align-items:center;gap:6px;color:#9690AB}#dlg .bkv-b>b{color:#9690AB!important}#dlg .bkv-b>span{color:#9690AB}
+
+/* ===== 03.12: окна-шторки ровные везде ===== */
+/* 1. Между карточками окна и до кнопок 8 (было 6), между кнопками 8 */
+.drw .dlg,.dlg.prof,.drw .dlg-bd{gap:8px!important}
+.drw .dlg-ft,#dlg .dlg-ft{gap:8px!important}
+#dlg .claimflow .scroll{gap:8px!important}
+/* 2. Списки с прокруткой обрезаются одинаково: внутри карточки, на 16 от её нижнего края (как список валют) */
+#dlg .regflow-list{overflow:hidden!important;display:flex!important;flex-direction:column;min-height:0}
+#dlg .regflow-list>.tiles{overflow-y:auto;min-height:0;flex:1 1 auto;overscroll-behavior:contain}
 </style>
 </head>
 <body>
