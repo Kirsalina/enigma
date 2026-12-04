@@ -2665,6 +2665,21 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame.f390 header .bal>b{padding-left:10px!important;padding-right:10px!important}#frame.f390 header .balb{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #frame.f390 header .balb{display:inline-block!important;max-width:100px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}#frame.f390 header .bal>b{padding-left:8px!important;padding-right:8px!important}
 #frame.f390 header .balb{max-width:84px!important}
+/* 03.12 аудит отступов (D136) */
+/* очередь: у последней строки не было низа ровно как сверху (20 сверху / 30 снизу) */
+.nb-st .nb-q .nx:last-child{padding-bottom:0!important}
+/* окно условий: заголовок группы был ближе к верху (12), чем строки к низу (20) */
+#dlg .dlg-bd>.grp{padding-top:16px!important}
+/* активный бонус: верх 27, низ 20 — лишнее место уходит между шапкой и кнопками */
+.nb-st section.panel.nb-act:not(.nb-empty):not(.nb-pend){align-content:space-between!important}
+/* Клуб, телефон: «Персональная», «Недельный и месячный» обрезались */
+#frame.f390 .cltile{grid-template-rows:auto auto auto auto!important}
+#frame.f390 .cltile b{font-size:22px!important;line-height:28px!important;letter-spacing:-.4px!important;white-space:normal!important;overflow-wrap:anywhere}
+#frame.f390 .cltile small{white-space:normal!important;overflow:visible!important}
+#frame.f390 header.site-h>.r{margin-left:8px}#frame.f390 header .balb{max-width:76px!important}
+#frame.f390 .cltile{grid-template-rows:20px 20px 28px auto!important;align-content:start!important}
+#frame.f390 .cltile b{font-size:20px!important;line-height:28px!important;letter-spacing:-.3px!important;white-space:nowrap!important;overflow-wrap:normal!important;overflow:hidden;text-overflow:ellipsis!important}
+#frame.f390 .cltile{padding:16px!important}#frame.f390 .cltile b{font-size:18px!important;letter-spacing:-.2px!important}
 </style>
 </head>
 <body>
