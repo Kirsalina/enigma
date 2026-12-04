@@ -3433,7 +3433,7 @@ const balRows=()=>{const k=ST.act,a=k&&PB[k];return `<div class="kv bkv"><span>�
 function openBal(){const k=ST.act,a=k&&PB[k],pct=a?Math.min(100,Math.round(a.done/a.need*100)):0;
   const real=`<div class="dcard bl2"><img class="art" src="${ASSET.wallet}" alt=""><div class="bl2-t"><span class="eyebrow">Реальные</span><b data-f="Реальный баланс">${m(balReal())}</b><small>Для игры и вывода</small></div></div>`;
   const bon=a?`<div class="dcard bl2 bon" aria-disabled="true">${art(B[k])}<div class="bl2-t"><span class="eyebrow">Бонусные</span><b data-f="Бонусный баланс: не для ставок, выбрать нельзя">${m(a.amt)}</b><small>Станут реальными после отыгрыша</small></div>
-    <div class="lvprog bl2-p" data-f="Отыграно / нужно"><div class="lvprog-t"><span>Отыграно <b>${m(a.done)}</b> из ${m(a.need)}</span><em>${pct} %</em></div><div class="bar"><i style="width:${pct}%"></i></div></div></div>`:"";
+    ${a.done>0?`<div class="lvprog bl2-p" data-f="Отыграно / нужно"><div class="lvprog-t"><span>Отыграно <b>${m(a.done)}</b> из ${m(a.need)}</span><em>${pct} %</em></div><div class="bar"><i style="width:${pct}%"></i></div></div>`:""}</div>`:"";
   showDlg(`<div class="dlg prof bdlg" role="dialog" aria-modal="true" aria-label="Баланс">${real}${bon}
   <div class="dlg-ft"><button class="btn s" onclick="closeDlg()">Закрыть</button><button class="btn p" onclick="closeDlg();go('cash')">Депозит</button></div></div>`,"#dlg .bdlg .btn.p")}
 function openProfile(){
