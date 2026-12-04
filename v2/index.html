@@ -2741,6 +2741,15 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .wal .wl-bon2 .t small{font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wal .wl-bon2 .v{font-size:14px;font-weight:600;color:#C6ABFC;white-space:nowrap}
 .wal .wl-bon2 .t small{white-space:normal!important;overflow:visible!important}
+/* 04.12 (4): кошельки — один отступ слева/справа 12 у всего (поиск, заголовки групп, иконки, суммы), низ групп как верх, «Бонусные» ближе к своей валюте */
+.wal .wl-g{padding:8px 0 0!important}
+.wal .wl-g .eyebrow{margin:4px 12px 4px!important}
+.wal .wl-r{margin:0 4px;padding:0 8px!important}
+.wal .wl-g>:last-child{margin-bottom:4px}
+.wal .wl-bon2{margin:0 4px 0!important;padding:2px 8px 10px!important}
+.wal .wl-top{padding:12px!important}
+.wal .wl-g>:last-child{margin-bottom:0!important}.wal .wl-g>.wl-bon2:last-child{padding-bottom:14px!important}
+.wal{background:#0D0C16;border-radius:14px;box-shadow:0 0 0 1px rgba(233,233,237,.06),0 24px 60px rgba(0,0,0,.55)}.wal>*{box-shadow:none!important}
 </style>
 </head>
 <body>
