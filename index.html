@@ -2680,6 +2680,67 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 #frame.f390 .cltile{grid-template-rows:20px 20px 28px auto!important;align-content:start!important}
 #frame.f390 .cltile b{font-size:20px!important;line-height:28px!important;letter-spacing:-.3px!important;white-space:nowrap!important;overflow-wrap:normal!important;overflow:hidden;text-overflow:ellipsis!important}
 #frame.f390 .cltile{padding:16px!important}#frame.f390 .cltile b{font-size:18px!important;letter-spacing:-.2px!important}
+/* 04.12 кошельки как на живом сайте (D137) */
+#walbg{position:fixed;z-index:59;background:transparent}
+.wal{position:fixed;z-index:60;display:flex;flex-direction:column;gap:8px;font-family:inherit;color:var(--title)}
+.wal>*{background:rgba(26,24,34,.98);border-radius:12px;box-shadow:0 0 0 1px rgba(233,233,237,.08),0 24px 60px rgba(0,0,0,.5)}
+.wal .wl-top{display:grid;gap:12px;padding:12px}
+.wal .wl-q{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:8px;background:rgba(233,233,237,.05);color:var(--muted)}
+.wal .wl-q .i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5}
+.wal .wl-q input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--title);font:inherit;font-size:14px}
+.wal .wl-q:focus-within{box-shadow:0 0 0 1px rgba(163,132,217,.6)}
+.wal .wl-t{display:flex;align-items:center;gap:10px;font-size:13px;line-height:20px;color:var(--title);cursor:pointer;user-select:none}
+.wal .wl-t input{position:absolute;opacity:0;pointer-events:none}
+.wal .wl-t i{width:28px;height:16px;border-radius:999px;background:rgba(233,233,237,.16);position:relative;flex:none;transition:background .15s}
+.wal .wl-t i::after{content:"";position:absolute;left:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#E9E9ED;transition:transform .15s}
+.wal .wl-t input:checked+i{background:#A384D9}.wal .wl-t input:checked+i::after{transform:translateX(12px)}
+.wal .wl-t input:focus-visible+i{box-shadow:0 0 0 2px rgba(163,132,217,.6)}
+.wal .wl-list{display:flex;flex-direction:column;gap:8px;background:none!important;box-shadow:none!important;max-height:min(60vh,420px);overflow-y:auto;border-radius:0}
+.wal .wl-g{display:grid;padding:8px 4px 4px;border-radius:12px;background:rgba(26,24,34,.98);box-shadow:0 0 0 1px rgba(233,233,237,.08)}
+.wal .wl-g .eyebrow{margin:4px 12px 4px;font-size:11px;line-height:16px}
+.wal .wl-r{display:grid;grid-template-columns:24px minmax(0,1fr) auto auto;align-items:center;gap:10px;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.wal .wl-r+.wl-r{box-shadow:0 -1px 0 rgba(233,233,237,.06)}
+.wal .wl-r:hover{background:rgba(233,233,237,.04)}
+.wal .wl-r.on{background:rgba(163,132,217,.12)}
+.wal .wl-r:focus-visible{outline:2px solid rgba(163,132,217,.7);outline-offset:-2px}
+.wal .wl-r .coin{width:24px;height:24px;font-size:12px}
+.wal .wl-r .n{display:flex;gap:6px;align-items:baseline;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;line-height:20px}
+.wal .wl-r .n b{font-weight:600}.wal .wl-r .n span{color:var(--muted);font-size:13px}.wal .wl-r .n span::before{content:"· "}
+.wal .wl-r .v{font-weight:600;font-size:14px;white-space:nowrap}
+.wal .wl-b{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:999px;background:rgba(163,132,217,.16);color:#C6ABFC;font-style:normal;font-size:12px;font-weight:600;white-space:nowrap}
+.wal .wl-b svg{width:12px;height:12px}
+.wal .wl-none{margin:0;padding:16px;text-align:center;color:var(--muted);font-size:14px;background:rgba(26,24,34,.98);border-radius:12px}
+.wal .wl-ft{display:grid;grid-template-columns:auto 1fr;gap:8px;background:none!important;box-shadow:none!important}
+.wal .wl-ft .btn{height:44px}
+.wal>.wl-top,.wal .wl-g,.wal .wl-none{background:#1A1822!important}
+.wal .wl-r+.wl-r{box-shadow:none}
+/* 04.12 (2): блок бонуса в строке его валюты — картинка, название, крупная сумма, прогресс если отыгрыш начат, клик = условия */
+.wal .wl-r{grid-template-columns:24px minmax(0,1fr) auto}
+.wal .wl-bon{display:grid;grid-template-columns:40px minmax(0,1fr) 12px;align-items:center;gap:12px;margin:4px 8px 8px;padding:12px;border:0;border-radius:10px;background:rgba(163,132,217,.10);box-shadow:inset 0 0 0 1px rgba(163,132,217,.22);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.wal .wl-bon:hover{background:rgba(163,132,217,.16)}
+.wal .wl-bon:focus-visible{outline:2px solid rgba(163,132,217,.7);outline-offset:2px}
+.wal .wl-bon .art,.wal .wl-bon img{width:40px;height:40px;object-fit:contain;align-self:start}
+.wal .wl-bon .t{display:grid;gap:2px;min-width:0}
+.wal .wl-bon .h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;line-height:20px}
+.wal .wl-bon .h b{font-weight:600}.wal .wl-bon .h .v{font-size:16px;color:#C6ABFC;white-space:nowrap}
+.wal .wl-bon .nm{font-size:13px;line-height:18px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wal .wl-bon .pr{display:grid;gap:6px;margin-top:8px}
+.wal .wl-bon .bar{height:4px;border-radius:999px;background:rgba(233,233,237,.10);overflow:hidden}
+.wal .wl-bon .bar i{display:block;height:100%;border-radius:999px;background:#A384D9}
+.wal .wl-bon .pt{font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wal .wl-bon .pt b{color:var(--title);font-weight:600}
+.wal .wl-bon .ar{font-size:20px;line-height:1;color:var(--muted);align-self:center}
+.wal .wl-list{max-height:min(68vh,560px)!important}
+.wal .wl-bon .pt{white-space:normal!important;overflow:visible!important}
+.wal .wl-ft .btn.s{background:#1A1822!important}
+/* 04.12 (3): бонусные — компактная подстрока под своей валютой, не нажимается */
+.wal .wl-bon2{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:10px;margin:0 0 4px;padding:6px 12px 10px;color:var(--muted)}
+.wal .wl-bon2 svg{width:16px;height:16px;justify-self:center;color:#C6ABFC}
+.wal .wl-bon2 .t{display:grid;min-width:0}
+.wal .wl-bon2 .t b{font-size:13px;line-height:18px;font-weight:600;color:var(--title)}
+.wal .wl-bon2 .t small{font-size:12px;line-height:16px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wal .wl-bon2 .v{font-size:14px;font-weight:600;color:#C6ABFC;white-space:nowrap}
+.wal .wl-bon2 .t small{white-space:normal!important;overflow:visible!important}
 </style>
 </head>
 <body>
@@ -2860,7 +2921,7 @@ const B={
 const NB=String.fromCharCode(160);
 /* Точность показа = сколько знаков нужно, чтобы видеть сумму с точностью до цента (по курсу монеты):
    BTC 7, ETH 6, SOL 5, XRP 3, TRX 2, USDT 2. Самая длинная сумма бонуса от $1: BTC «0,0000105». */
-const CURS={USD:{sym:"$",pre:1,dp:2,rate:1},EUR:{sym:"€",dp:2,rate:0.92},RUB:{sym:"₽",dp:2,rate:100},USDT:{sym:"USDT",dp:2,rate:1,cr:1},BTC:{sym:"BTC",dp:7,rate:1/95000,cr:1}};
+const CURS={USD:{sym:"$",pre:1,dp:2,rate:1},EUR:{sym:"€",dp:2,rate:0.92},RUB:{sym:"₽",dp:2,rate:100},USDT:{sym:"USDT",dp:2,rate:1,cr:1},BTC:{sym:"BTC",dp:7,rate:1/95000,cr:1},ETH:{sym:"ETH",dp:6,rate:1/3500,cr:1},KZT:{sym:"KZT",dp:2,rate:480}};
 let CUR="USD", PAGECUR="USD", FORCECUR=null; const PC=()=>FORCECUR||PAGECUR;
 /* Сумма приходит строкой с точностью валюты. Здесь её имитирует пересчёт.
    Правила: только отбрасываем лишние знаки (никогда не округляем вверх), положительное никогда не становится 0,
@@ -3053,7 +3114,7 @@ const histRow=([n,d,s,c,a,sg])=>`<div class="hrow"><div><b data-f="Назван�
 const hist=e=>`<div class="panel hist">${e?`<div class="empty">${I.hist}Бонусов пока нет</div>`:HIST.map(histRow).join("")}</div>`;
 
 const header=(o={})=>`<header class="site-h"><nav>${(o.nav||["Главная","by Enigma","Казино","Рилсы","Бонусы"]).map(n=>`<span class="${n===(o.navOn||"Бонусы")?"on":""}">${n}</span>`).join("")}</nav>
-  <div class="logo">Enigma</div><div class="r"><button class="chatb" aria-label="Чат" onclick="document.getElementById('frame').classList.toggle('chatopen')"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></button>${o.guest?`<button class="btn s sm">Войти</button><button class="btn p sm glow" onclick="go('reg')">Регистрация</button>`:`<button class="bell" aria-label="Уведомления" onclick="toggleNtf()">${I.bell}${o.unread?"<i></i>":""}</button><div class="bal">${ST.act?`<i class="bgift" title="Есть активный бонус" data-f="Есть бонус (как на сайте)">${I.gift}</i>`:""}<span class="balb" role="button" tabindex="0" title="Баланс" onclick="openBal()">${m(balReal())}</span><b onclick="go('cash')">Депозит</b></div><button class="ava" aria-label="Профиль" onclick="openProfile()">E</button>`}</div></header>`;
+  <div class="logo">Enigma</div><div class="r"><button class="chatb" aria-label="Чат" onclick="document.getElementById('frame').classList.toggle('chatopen')"><svg class="i" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/></svg></button>${o.guest?`<button class="btn s sm">Войти</button><button class="btn p sm glow" onclick="go('reg')">Регистрация</button>`:`<button class="bell" aria-label="Уведомления" onclick="toggleNtf()">${I.bell}${o.unread?"<i></i>":""}</button><div class="bal">${ST.act?`<i class="bgift" title="Есть активный бонус" data-f="Есть бонус (как на сайте)">${I.gift}</i>`:""}<span class="balb" role="button" tabindex="0" title="Кошельки" aria-haspopup="true" onclick="event.stopPropagation();toggleWal()" onkeydown="if(event.key==='Enter'){event.preventDefault();toggleWal()}">${m(walReal(walSel()),walSel())}</span><b onclick="go('cash')">Депозит</b></div><button class="ava" aria-label="Профиль" onclick="openProfile()">E</button>`}</div></header>`;
 const dlgBg=`<div class="dlg-bg" id="dlg" onclick="if(event.target===this)closeDlg()"></div>`;
 const TABS=[["Обзор",I.grid],["Бонусы",I.gift],["Бусты и рейкбэк",I.bolt],["Розыгрыши",I.ticket],["Кейсы",I.box],["Клуб",I.crown],["История",I.hist]];
 const site=(inner,o={})=>{const tab=o.tab||"Бонусы";return `${header(o)}
@@ -3430,12 +3491,40 @@ const balReal=()=>ST.zero?0:215, balBon=()=>ST.act&&PB[ST.act]?PB[ST.act].amt:0,
 const balRows=()=>{const k=ST.act,a=k&&PB[k];return `<div class="kv bkv"><span>Реальные<small>Можно вывести</small></span><b data-f="Реальный баланс">${m(balReal())}</b></div>`+
   (a?`<div class="kv bkv bkv-b" aria-disabled="true"><span><span class="bl">Бонусные</span><small>Станут реальными после отыгрыша: ${m(a.done)} из ${m(a.need)}</small></span><b data-f="Бонусный баланс: не для ставок, выбрать нельзя">${m(a.amt)}</b></div>`:"")};
 /* 03.12 (2): окно баланса — две карточки. Реальные: на них играют и выводят. Бонусные: не для игры, прогресс отыгрыша полосой Клуба */
-function openBal(){const k=ST.act,a=k&&PB[k],pct=a?Math.min(100,Math.round(a.done/a.need*100)):0;
-  const real=`<div class="dcard bl2"><img class="art" src="${ASSET.wallet}" alt=""><div class="bl2-t"><span class="eyebrow">Реальные</span><b data-f="Реальный баланс">${m(balReal())}</b><small>Для игры и вывода</small></div></div>`;
-  const bon=a?`<div class="dcard bl2 bon" aria-disabled="true">${art(B[k])}<div class="bl2-t"><span class="eyebrow">Бонусные</span><b data-f="Бонусный баланс: не для ставок, выбрать нельзя">${m(a.amt)}</b><small>Станут реальными после отыгрыша</small></div>
-    ${a.done>0?`<div class="lvprog bl2-p" data-f="Отыграно / нужно"><div class="lvprog-t"><span>Отыграно <b>${m(a.done)}</b> из ${m(a.need)}</span><em>${pct} %</em></div><div class="bar"><i style="width:${pct}%"></i></div></div>`:""}</div>`:"";
-  showDlg(`<div class="dlg prof bdlg" role="dialog" aria-modal="true" aria-label="Баланс">${real}${bon}
-  <div class="dlg-ft"><button class="btn s" onclick="closeDlg()">Закрыть</button><button class="btn p" onclick="closeDlg();go('cash')">Депозит</button></div></div>`,"#dlg .bdlg .btn.p")}
+/* 04.12: кошельки как на живом сайте (решение Алины). Бонус лежит в одной валюте — в той, где его получили:
+   строка этой валюты показывает 🎁 бонусные рядом с реальными. Активный бонус один, значит 🎁 максимум на одной строке.
+   Выбор строки = выбор кошелька в шапке (играют только на реальные). Окно с карточками убрано. */
+const WGRP=[["Крипто",["ETH","USDT","BTC"]],["Фиат",["USD","KZT","RUB"]]];
+let WSEL=null, WQ="", WHIDE=false;
+const walHome=()=>PC();                       /* кошелёк игрока в этом состоянии: в нём реальные и бонус */
+const walSel=()=>WSEL&&CURS[WSEL]?WSEL:walHome();
+const walReal=c=>c===walHome()?balReal():0;
+const walBon=c=>c===walHome()?balBon():0;
+const walName={ETH:"Ethereum",USDT:"Tether",BTC:"Bitcoin",USD:"доллар",KZT:"тенге",RUB:"рубль"};
+function walRows(){const q=WQ.trim().toLowerCase();
+  const ok=c=>(!q||c.toLowerCase().includes(q)||walName[c].toLowerCase().includes(q))&&(!WHIDE||walReal(c)>0||walBon(c)>0);
+  const g=WGRP.map(([t,l])=>[t,l.filter(ok)]).filter(([,l])=>l.length);
+  /* 04.12 (3): компактно, без карточки и перехода — только что это и сколько. Бонусный баланс бывает только у бонуса с отыгрышем (без отыгрыша сразу в реальные) */
+  const bonBlock=c=>walBon(c)>0?`<div class="wl-bon2" aria-disabled="true">${I.gift}<span class="t"><b>Бонусные</b><small>Станут реальными после отыгрыша</small></span><span class="v" data-f="Бонусный баланс: не для ставок">${m(walBon(c),c)}</span></div>`:"";
+  return g.length?g.map(([t,l])=>`<div class="wl-g"><span class="eyebrow">${t}</span>${l.map(c=>`<button type="button" class="wl-r ${c===walSel()?"on":""}" onclick="walPick('${c}')">${coin(c)}<span class="n"><b>${c}</b><span>${walName[c]}</span></span><span class="v" data-f="Реальный баланс">${m(walReal(c),c)}</span></button>${bonBlock(c)}`).join("")}</div>`).join("")
+    :`<p class="wl-none">Ничего не найдено</p>`}
+function walHtml(){return `<div id="wal" class="wal" role="dialog" aria-label="Кошельки">
+  <div class="wl-top"><label class="wl-q"><svg class="i" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5l3 3"/></svg><input type="search" placeholder="Найти валюту или код" value="${WQ}" oninput="WQ=this.value;walUpd()" autocomplete="off" spellcheck="false"></label>
+  <label class="wl-t"><input type="checkbox" ${WHIDE?"checked":""} onchange="WHIDE=this.checked;walUpd()"><i></i>Скрыть пустые кошельки</label></div>
+  <div class="wl-list">${walRows()}</div>
+  <div class="wl-ft"><button class="btn s" onclick="closeWal();go('cash')">В кассу</button><button class="btn p" onclick="closeWal();go('cash')">Пополнить ${walSel()}</button></div></div>`}
+function walUpd(){const w=document.getElementById("wal");if(w)w.querySelector(".wl-list").innerHTML=walRows()}
+function toggleWal(){if(document.getElementById("wal")){closeWal();return}closeNtf&&document.getElementById("ntf")&&closeNtf();
+  document.body.insertAdjacentHTML("beforeend",'<div id="walbg" onclick="closeWal()"></div>'+walHtml());placeWal()}
+function placeWal(){const w=document.getElementById("wal"),fr=document.getElementById("frame"),bb=document.querySelector("#frame header .bal");if(!w||!bb)return;
+  const r=fr.getBoundingClientRect(),b=bb.getBoundingClientRect(),ph=fr.classList.contains("f390"),bg=document.getElementById("walbg");
+  Object.assign(bg.style,{left:r.left+"px",width:r.width+"px",top:r.top+"px",height:Math.min(r.height,innerHeight)+"px"});
+  if(ph)Object.assign(w.style,{left:(r.left+8)+"px",width:(r.width-16)+"px",top:(b.bottom+8)+"px"});
+  else{const W=360;Object.assign(w.style,{left:Math.min(b.right-W,r.right-12-W)+"px",width:W+"px",top:(b.bottom+8)+"px"})}}
+function closeWal(){document.getElementById("wal")?.remove();document.getElementById("walbg")?.remove()}
+function walPick(c){WSEL=c;closeWal();const h=document.querySelector("#frame header .balb");if(h)h.innerHTML=m(walReal(c),c)}
+function openBal(){toggleWal()}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("wal"))closeWal()});
 function openProfile(){
   const k=ST.act,a=k&&PB[k],p=a?Math.min(100,Math.round(a.done/a.need*100)):0;
   const tiles=[["gift","Бонусы","go('main')"],["chat","Чат",""],["heart","Донат",""],["wallet","Касса","go('cash')"]];
@@ -3534,7 +3623,7 @@ function go(s,arg,reset){
   if(reset) PROMO={v:S[s].pv||"",st:S[s].ps||""};
   if(reset) {CSEL=4;NBQ=false;NBC=false;}
   if(reset) {REGVISIBLE=[];REGSET="";REGTARGET=null;REGPROMO=null;S[s].pre?.(arg);}
-  closeDlg(); cur=s;ARG=arg; try{const u=new URL(location.href);u.searchParams.set("screen",s);history.replaceState(null,"",u)}catch(e){}
+  closeDlg(); if(typeof closeWal==="function")closeWal(); if(reset)WSEL=null; cur=s;ARG=arg; try{const u=new URL(location.href);u.searchParams.set("screen",s);history.replaceState(null,"",u)}catch(e){}
   document.querySelectorAll("#states button.dup").forEach(b=>b.classList.toggle("on",b.dataset.s===s)); document.querySelectorAll("#toast").forEach(t=>t.remove());
   const cb=document.getElementById("curbox"); if(cb) cb.style.display=s.startsWith("cash")?"none":"";
   document.querySelectorAll("#states button").forEach(b=>b.classList.toggle("on",b.dataset.s===s));
