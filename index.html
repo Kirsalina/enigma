@@ -2750,6 +2750,24 @@ body[data-g="b"] .states [data-g="c"],body[data-g="c"] .states [data-g="b"]{disp
 .wal .wl-top{padding:12px!important}
 .wal .wl-g>:last-child{margin-bottom:0!important}.wal .wl-g>.wl-bon2:last-child{padding-bottom:14px!important}
 .wal{background:#0D0C16;border-radius:14px;box-shadow:0 0 0 1px rgba(233,233,237,.06),0 24px 60px rgba(0,0,0,.55)}.wal>*{box-shadow:none!important}
+@media (hover:none) and (pointer:coarse){input,select,textarea{font-size:16px!important}}
+/* 05.12 (D138): телефон — без двойного тапа-зума (щипок остаётся), без «залипшего» hover на карточках */
+html,body,#frame{touch-action:manipulation}
+@media (hover:none){.cw.live:hover{transform:none!important}.cw.live:hover .bc-top .art{transform:none!important}}
+/* 05.12: кошельки, вариант B — плашка 🎁 у суммы + раскрытие */
+.wal .wl-r{grid-template-columns:24px minmax(0,1fr) auto auto!important}
+.wal .wl-chip{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 6px 0 8px;border:0;border-radius:999px;background:rgba(163,132,217,.16);color:#C6ABFC;font:inherit;font-size:12px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;transition:background .15s}
+.wal .wl-chip:hover{background:rgba(163,132,217,.26)}
+.wal .wl-chip:focus-visible{outline:2px solid rgba(163,132,217,.7);outline-offset:2px}
+.wal .wl-chip svg{width:12px;height:12px;flex:none}
+.wal .wl-chip .cv{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.wal .wl-chip[aria-expanded="true"] .cv{transform:rotate(180deg)}
+.wal .wl-r.open{border-radius:8px 8px 0 0}
+.wal .wl-x{display:grid;gap:2px;margin:0 4px 4px;padding:10px 12px 12px 44px;border-radius:0 0 8px 8px;background:rgba(163,132,217,.08);font-size:13px;line-height:18px}
+.wal .wl-r.on+.wl-x{background:rgba(163,132,217,.12)}
+.wal .wl-x b{font-weight:600;color:#C6ABFC}
+.wal .wl-x span{color:var(--muted);font-size:12px;line-height:16px}
+.wal .wl-q input{font-size:14px}
 </style>
 </head>
 <body>
@@ -3502,7 +3520,7 @@ const balRows=()=>{const k=ST.act,a=k&&PB[k];return `<div class="kv bkv"><span>�
    строка этой валюты показывает 🎁 бонусные рядом с реальными. Активный бонус один, значит 🎁 максимум на одной строке.
    Выбор строки = выбор кошелька в шапке (играют только на реальные). Окно с карточками убрано. */
 const WGRP=[["Крипто",["ETH","USDT","BTC"]],["Фиат",["USD","KZT","RUB"]]];
-let WSEL=null, WQ="", WHIDE=false;
+let WSEL=null, WQ="", WHIDE=false, WOPEN=false;
 const walHome=()=>PC();                       /* кошелёк игрока в этом состоянии: в нём реальные и бонус */
 const walSel=()=>WSEL&&CURS[WSEL]?WSEL:walHome();
 const walReal=c=>c===walHome()?balReal():0;
@@ -3511,9 +3529,10 @@ const walName={ETH:"Ethereum",USDT:"Tether",BTC:"Bitcoin",USD:"доллар",KZT
 function walRows(){const q=WQ.trim().toLowerCase();
   const ok=c=>(!q||c.toLowerCase().includes(q)||walName[c].toLowerCase().includes(q))&&(!WHIDE||walReal(c)>0||walBon(c)>0);
   const g=WGRP.map(([t,l])=>[t,l.filter(ok)]).filter(([,l])=>l.length);
-  /* 04.12 (3): компактно, без карточки и перехода — только что это и сколько. Бонусный баланс бывает только у бонуса с отыгрышем (без отыгрыша сразу в реальные) */
-  const bonBlock=c=>walBon(c)>0?`<div class="wl-bon2" aria-disabled="true">${I.gift}<span class="t"><b>Бонусные</b><small>Станут реальными после отыгрыша</small></span><span class="v" data-f="Бонусный баланс: не для ставок">${m(walBon(c),c)}</span></div>`:"";
-  return g.length?g.map(([t,l])=>`<div class="wl-g"><span class="eyebrow">${t}</span>${l.map(c=>`<button type="button" class="wl-r ${c===walSel()?"on":""}" onclick="walPick('${c}')">${coin(c)}<span class="n"><b>${c}</b><span>${walName[c]}</span></span><span class="v" data-f="Реальный баланс">${m(walReal(c),c)}</span></button>${bonBlock(c)}`).join("")}</div>`).join("")
+  /* 05.12: вариант B — у суммы кошелька 🎁-плашка с бонусными; по нажатию на неё раскрывается пояснение. Плашку не выбрать для игры */
+  const chip=c=>walBon(c)>0?`<button type="button" class="wl-chip" aria-expanded="${WOPEN?"true":"false"}" aria-controls="wlx" onclick="event.stopPropagation();WOPEN=!WOPEN;walUpd()" title="Бонусные">${I.gift}<span>${m(walBon(c),c)}</span><svg class="cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3"/></svg></button>`:"";
+  const more=c=>walBon(c)>0&&WOPEN?`<div class="wl-x" id="wlx"><b>Бонусные ${m(walBon(c),c)}</b><span>Станут реальными после отыгрыша</span></div>`:"";
+  return g.length?g.map(([t,l])=>`<div class="wl-g"><span class="eyebrow">${t}</span>${l.map(c=>`<div role="button" tabindex="0" class="wl-r ${c===walSel()?"on":""} ${walBon(c)>0&&WOPEN?"open":""}" onclick="walPick('${c}')" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();walPick('${c}')}">${coin(c)}<span class="n"><b>${c}</b>${walBon(c)>0?"":`<span>${walName[c]}</span>`}</span>${chip(c)}<span class="v" data-f="Реальный баланс">${m(walReal(c),c)}</span></div>${more(c)}`).join("")}</div>`).join("")
     :`<p class="wl-none">Ничего не найдено</p>`}
 function walHtml(){return `<div id="wal" class="wal" role="dialog" aria-label="Кошельки">
   <div class="wl-top"><label class="wl-q"><svg class="i" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5l3 3"/></svg><input type="search" placeholder="Найти валюту или код" value="${WQ}" oninput="WQ=this.value;walUpd()" autocomplete="off" spellcheck="false"></label>
@@ -3528,7 +3547,7 @@ function placeWal(){const w=document.getElementById("wal"),fr=document.getElemen
   Object.assign(bg.style,{left:r.left+"px",width:r.width+"px",top:r.top+"px",height:Math.min(r.height,innerHeight)+"px"});
   if(ph)Object.assign(w.style,{left:(r.left+8)+"px",width:(r.width-16)+"px",top:(b.bottom+8)+"px"});
   else{const W=360;Object.assign(w.style,{left:Math.min(b.right-W,r.right-12-W)+"px",width:W+"px",top:(b.bottom+8)+"px"})}}
-function closeWal(){document.getElementById("wal")?.remove();document.getElementById("walbg")?.remove()}
+function closeWal(){WOPEN=false;document.getElementById("wal")?.remove();document.getElementById("walbg")?.remove()}
 function walPick(c){WSEL=c;closeWal();const h=document.querySelector("#frame header .balb");if(h)h.innerHTML=m(walReal(c),c)}
 function openBal(){toggleWal()}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("wal"))closeWal()});
