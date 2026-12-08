@@ -3558,7 +3558,6 @@ function openProfile(){
   showDlg(`<div class="dlg prof" role="dialog" aria-modal="true" aria-label="Профиль">
     <div class="dcard pf-u"><span class="pf-av">E</span><div><b>Test</b><span>Профиль, публикации, друзья</span></div>
       <div class="pf-lv">${I.crown||""}<span>Silver</span><em>38 % до Gold</em></div><div class="bar"><i style="width:38%"></i></div></div>
-    <div class="dcard pf-bal">${balRows()}</div>
     <div class="pf-t">${tiles.map(([i,t,f])=>`<button class="dcard" onclick="closeDlg();${f}">${IC[i]}<span>${t}</span></button>`).join("")}</div>
     ${a?`<button class="dcard pf-b" data-f="Активный бонус игрока" onclick="closeDlg();go('main')"><span class="eyebrow">Активный бонус</span>
       <div class="r">${ring(B[k],p)}<div class="tx"><b data-fit>${mh(a.amt)}</b><span>${B[k].name}</span><span class="nm">Отыграно ${m(a.done)} <span class="nw">из ${m(a.need)}</span></span></div></div></button>`
